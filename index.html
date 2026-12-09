@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práce na míru</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<script>try{document.documentElement.classList.add(localStorage.getItem("pnm.theme")==="dark"?"td":"tl")}catch(e){document.documentElement.classList.add("tl")}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident career helper; light and airy, never a noisy job board.
+   IDEA: a personal shortlist: the three best-fitting offers float up as real 3D cards above a briefcase.
+   PICTURE: interactive three.js stage (drag to turn, click a card to jump to the offer).
+   COLOUR and TYPE: pale sky-blue and white paper, deep navy ink and buttons, one bright signal blue; Geist.
+   LAYOUT: light hero (copy + profile card + stats | 3D stage), filter row, best matches, sections per field. */
+:root,:root:root.tl,:root[data-theme]:root.tl{color-scheme:light !important;--bg:#f3f6fd;--card:#fff;--ink:#0d1b3e;--mut:#5a6687;--line:#dfe6f3;--navy:#0f2557;--good:#137a54;--bad:#b93a2a;--chip:#edf2fc;--hero:linear-gradient(180deg,#e3ecff 0%,#eef3fe 55%,#f3f6fd 100%);--navyb:#0f2557;--sig:#2f6bff}
+:root:root.td,:root[data-theme]:root.td{color-scheme:dark !important;--bg:#0a1124;--card:#111b35;--ink:#e8eefc;--mut:#9aa6c4;--line:#22304f;--navy:#cfdcff;--good:#4ccf96;--bad:#ff8a78;--chip:#18244a;--hero:linear-gradient(180deg,#101b3a,#0a1124);--navyb:#0f2557;--sig:#2f6bff}
+html,body{background:var(--bg)!important;color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:550;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--navyb);border-color:var(--navyb);color:#fff;box-shadow:0 6px 18px rgba(15,37,87,.22)}
+.btn.pri:hover{background:#163276}
+[hidden]{display:none!important}
+.score{flex:none}
+button,.pchips span{line-height:1.3;overflow:visible}
+.ptab,.link,.gchip{display:inline-flex;align-items:center;padding-block:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;white-space:nowrap;color:var(--navy)}
+.logo svg{flex:none}
+.status{font-size:13px;color:var(--mut);text-align:right}
+.hright{display:flex;align-items:center;gap:14px}
+:root.td .logo .lb{fill:#2f6bff}:root.td .logo .lh{stroke:#2f6bff}
+:root.td .btn.pri,:root.td .ptab[aria-pressed=true],:root.td .gchip[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#fff}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
+.theme .sun{display:none}:root.td .theme .sun{display:block}:root.td .theme .moon{display:none}
+@media(max-width:600px){.status{display:none}}
+.hero{background:var(--hero);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--sig) 18%,transparent) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,4vw,48px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#22c07a;box-shadow:0 0 0 4px rgba(34,192,122,.18)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.04;margin:0 0 14px;text-wrap:balance;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2f6bff,#6a8dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:0 0 22px;max-width:54ch;font-size:17px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 18px 40px -24px rgba(15,37,87,.35)}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ptabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ptabs .lab{font-size:14px;color:var(--mut);margin-right:4px}
+.ptab{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-weight:550;font-size:15px}
+.ptab[aria-pressed=true]{background:var(--navyb);border-color:var(--navyb);color:#fff}
+.link{border:0;background:none;color:var(--sig);font-weight:600;min-height:38px;padding:0 6px;font-size:15px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pchips span{font-size:13.5px;background:var(--chip);border-radius:8px;padding:4px 10px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:750;color:var(--navy)}
+.stat span{font-size:13.5px;color:var(--mut)}
+.stage{position:relative;aspect-ratio:7/6;width:100%}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%)}
+.stage canvas.hov{cursor:pointer}
+.cap{text-align:center;margin-bottom:6px}.cap span{display:inline-block;font-size:13.5px;line-height:1.4;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.stage.fbm{aspect-ratio:auto;max-height:none;padding:8px 0 18px}
+.fb{display:grid;align-content:center;gap:10px;padding:0 4%}
+.fb a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(15,37,87,.4)}
+.fb a:nth-child(2){margin-left:8%}.fb a:nth-child(3){margin-left:16%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stat:last-child{grid-column:1/-1}.stat b{font-size:22px}}
+</style>
+<header class="top">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="lb" x="3" y="8" width="22" height="15" rx="4" fill="#0f2557"/><path class="lh" d="M10 8V6.5A2.5 2.5 0 0 1 12.5 4h3A2.5 2.5 0 0 1 18 6.5V8" fill="none" stroke="#0f2557" stroke-width="2"/><path d="M9 15.5l3.2 3.2L19.5 11.5" fill="none" stroke="#7fa4ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Práce na míru</div>
+  <div class="hright"><div class="status" id="status">Načítám nabídky…</div><button class="theme" id="theme" type="button" aria-label="Přepnout světlý a tmavý režim"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button></div>
+</header>
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <div class="kick"><i></i><span id="kick">Nabídky z celé ČR, každé ráno čerstvé</span></div>
+      <h1>Najdi práci, která ti <em>opravdu sedí</em></h1>
+      <p class="lead">Nemusíš procházet stovky inzerátů. Aplikace je ohodnotí podle tvého profilu (oboru, platu, dojíždění, směn a praxe) a ty nejvhodnější ti dá nahoru.</p>
+      <div class="pcard">
+        <div class="ptop"><div class="ptabs" id="ptabs"></div><button class="link" id="addP">+ Nový profil</button></div>
+        <div class="pchips" id="pchips"></div>
+        <div class="pacts">
+          <button class="btn pri" id="go">Najít vhodnou práci</button>
+          <button class="btn" id="edit">Upravit profil</button>
+          <button class="btn" id="ai" hidden>Zeptat se AI</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="st1">–</b><span>aktuálních nabídek celkem</span></div>
+        <div class="stat"><b id="st2">–</b><span id="st2l">v dojezdové vzdálenosti</span></div>
+        <div class="stat"><b id="st3">–</b><span>nabídek se shodou nad&nbsp;75&nbsp;%</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="stage" role="img" aria-label="Tři nejvhodnější nabídky jako 3D karty"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{position:relative;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+@media(min-width:900px){.filters{position:sticky;top:0}#topSec,.job{scroll-margin-top:200px}}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow input[type=search]{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:16px}
+.frow select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-size:15px}
+.tog{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px}
+.tog input{width:18px;height:18px;accent-color:var(--sig)}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gchip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.gchip[aria-pressed=true]{background:var(--navyb);color:#fff;border-color:var(--navyb)}
+</style>
+<div class="filters">
+  <div class="wrap">
+    <div class="frow">
+      <input type="search" id="q" placeholder="Hledat: pozice, firma, město…" aria-label="Hledat">
+      <select id="fKm" aria-label="Vzdálenost"><option value="0">Celá ČR</option><option value="25">do 25 km</option><option value="50">do 50 km</option><option value="100">do 100 km</option><option value="200">do 200 km</option></select>
+      <select id="fPay" aria-label="Minimální plat"><option value="0">Jakýkoli plat</option><option value="30000">od 30 tis.</option><option value="40000">od 40 tis.</option><option value="50000">od 50 tis.</option><option value="60000">od 60 tis.</option></select>
+      <select id="fShift" aria-label="Směny"><option value="any">Jakékoli směny</option><option value="fixed">Jen jednosměnný / denní</option><option value="day">Bez nočních a vícesměnných</option></select>
+      <select id="fExp" aria-label="Praxe"><option value="any">Jakákoli praxe</option><option value="none">Vhodné bez praxe</option><option value="nosenior">Skrýt seniorní</option></select>
+      <select id="fSort" aria-label="Řazení"><option value="score">Řadit podle shody</option><option value="pay">podle platu</option><option value="km">podle vzdálenosti</option><option value="new">nejnovější</option></select>
+      <label class="tog"><input type="checkbox" id="fHO">z domova</label>
+      <label class="tog"><input type="checkbox" id="fAg">bez agentur</label>
+      <label class="tog"><input type="checkbox" id="fPayOnly">s platem</label>
+      <label class="tog"><input type="checkbox" id="fExcl">ukázat vyloučené</label>
+    </div>
+    <div class="gchips" id="gchips"></div>
+  </div>
+</div>
+
+<style>
+.sec{margin:0 0 36px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sech h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em;color:var(--navy)}
+.sech span{color:var(--mut);font-size:14px}
+.tophead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 16px}
+.tophead h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:0 0 6px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.tophead h2 em{font-style:normal;background:linear-gradient(90deg,#2f6bff,#6a8dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tophead p{margin:0;color:var(--mut)}
+.legend{max-width:380px;font-size:13.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.legend b{color:var(--ink)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -26px rgba(15,37,87,.35)}
+.thead{display:grid;grid-template-columns:64px minmax(0,1fr) 190px 130px;gap:14px;padding:10px 18px;background:var(--chip);font-size:13px;font-weight:600;color:var(--mut)}
+.thead span:last-child{text-align:right}
+@media(max-width:760px){.thead{display:none}}
+.job{display:grid;grid-template-columns:64px minmax(0,1fr) 190px 130px;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);transition:background .3s}
+.job:first-of-type,.thead+.job{border-top:0}
+.job:hover{background:color-mix(in srgb,var(--sig) 4%,var(--card))}
+.place{font-size:14px;line-height:1.35}.place small{display:block;color:var(--mut);font-size:13px}
+.job.ex{opacity:.55}
+.job.flash{background:color-mix(in srgb,var(--sig) 12%,var(--card))}
+.score{--p:50;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:17px;background:conic-gradient(var(--sig) calc(var(--p)*1%),var(--chip) 0);position:relative}
+.score::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.score b{position:relative}.score b small{font-size:.62em;font-weight:600;margin-left:1px}
+.jt{font-weight:650;font-size:16.5px;line-height:1.3;text-decoration:none}
+.jt:hover{text-decoration:underline}
+.meta{color:var(--mut);font-size:14px;margin-top:2px}
+.why{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13.5px}
+.why .g{color:var(--good)}.why .b{color:var(--bad)}.why .n{color:var(--mut)}
+.why span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
+.pay{text-align:right;font-weight:650;white-space:nowrap;font-size:15px}
+.pay small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.more{margin-top:8px}
+.top5 .list{border-color:color-mix(in srgb,var(--sig) 35%,var(--line))}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+.aibox{background:var(--card);border:1px solid color-mix(in srgb,var(--sig) 40%,var(--line));border-radius:14px;padding:18px 20px;white-space:pre-wrap;margin-bottom:36px}
+.note{color:var(--mut);font-size:13px;margin:8px 0 48px}
+@media(max-width:760px){.job{grid-template-columns:52px minmax(0,1fr);gap:10px 12px}.score{width:46px;height:46px;font-size:15px}.place,.pay{grid-column:2;text-align:left}.place{margin-top:-4px}}
+</style>
+<main class="band" style="padding-top:28px">
+  <div class="wrap">
+    <div id="aiOut" class="aibox" hidden></div>
+    <section class="sec top5" id="topSec">
+      <div class="tophead"><div><h2>Nejvhodnější práce <em>pro tebe</em></h2><p id="topSub">Pět nabídek s nejvyšší shodou s tvým profilem</p></div><div class="legend"><b>Shoda v %</b> ukazuje, jak moc nabídka sedí tvému profilu: obor, plat, dojíždění, směny a praxe.</div></div>
+      <div class="list" id="top"></div>
+    </section>
+    <div id="groups"></div>
+    <p class="note">Data: veřejné nabídky z jobs.cz, zachycené automaticky každé ráno. Shodu počítá aplikace podle profilu (obor, plat, vzdálenost vzdušnou čarou, směny, praxe, jazyky). Než odpovíš, otevři inzerát a ověř, že ještě platí.</p>
+  </div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,20,45,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.ov[hidden]{display:none}
+.dlg{background:var(--card);border-radius:18px;width:min(660px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px 22px 18px;border:1px solid var(--line)}
+.dlg h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
+.dlg .sub{margin:0 0 16px;color:var(--mut);font-size:14px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg>label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.fg input:not([type=checkbox]),.fg select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px;color:var(--ink);width:100%}
+.hint{font-size:13px;color:var(--mut)}.hint.err{color:var(--bad)}
+.full{grid-column:1/-1}
+.fg label.tog{display:inline-flex;align-items:center;color:var(--ink);font-size:15px;background:var(--bg)}
+.fg .tog input,.prow input{width:18px;height:18px;accent-color:var(--sig)}
+.prio{display:grid;gap:6px}
+.prow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;background:var(--bg);color:var(--ink)}
+.prow span{flex:1}.prow button{min-width:40px;min-height:40px;border:0;background:transparent;border-radius:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.gl{font-size:14px;color:var(--mut);margin-bottom:6px}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:18px}
+.dacts div{display:flex;gap:8px;margin-left:auto}
+@media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ov" id="ov" hidden>
+  <form class="dlg" id="pf" aria-labelledby="pfh" novalidate>
+    <h2 id="pfh">Profil</h2>
+    <p class="sub">Podle těchto údajů se nabídky hodnotí a řadí.</p>
+    <div class="fg">
+      <label>Název profilu<input id="pName" required maxlength="40" autocomplete="off"></label>
+      <label>Bydliště (obec nebo město)<input id="pHome" list="towns" autocomplete="off" maxlength="60"><span class="hint" id="pHomeHint">Napiš obec, třeba Cetkovice</span></label>
+      <label>Max. dojíždění (km)<input id="pKm" type="number" min="1" max="600" step="1" inputmode="numeric" list="kms"></label>
+      <label>Minimální hrubý plat (Kč)<input id="pPay" type="number" min="0" step="1000" inputmode="numeric"></label>
+      <label>Směny, které preferuju<select id="pShift">
+        <option value="ranni">Pevná ranní</option><option value="odpoledni">Pevná odpolední</option><option value="denni">Pevná denní (jednosměnný provoz)</option>
+        <option value="dve">Střídání ranní / odpolední</option><option value="tri">Třísměnný provoz</option><option value="nonstop">Nepřetržitý provoz (12h směny)</option>
+        <option value="nocni">Noční</option><option value="any">Je mi to jedno</option></select></label>
+      <label>Praxe v oboru<select id="pExp">
+        <option value="0">Bez praxe, začínám</option><option value="1">Do 1 roku</option><option value="2">1–2 roky</option><option value="5">2–5 let</option>
+        <option value="10">5–10 let</option><option value="15">10–15 let</option><option value="20">15+ let</option></select></label>
+      <div class="full"><div class="gl">Obory podle priority (zaškrtni, co tě zajímá, šipkami seřaď)</div><div class="prio" id="pGroups"></div></div>
+      <div class="full"><div class="gl">Jazyky, které umím</div><div class="checks" id="pLangs"></div></div>
+      <div class="full checks">
+        <label class="tog"><input type="checkbox" id="pVS">mám VŠ</label>
+        <label class="tog"><input type="checkbox" id="pCar">ŘP sk. B</label>
+        <label class="tog"><input type="checkbox" id="pAg">nechci agentury</label>
+        <label class="tog"><input type="checkbox" id="pFull">jen plný úvazek</label>
+        <label class="tog"><input type="checkbox" id="pMove">přestěhuju se</label>
+      </div>
+      <label class="full">Co mě baví (klíčová slova, čárkou)<input id="pKw" placeholder="např. AI, video, gastro"></label>
+      <label class="full">Nechci (slova v názvu pozice, čárkou)<input id="pEx" placeholder="např. lisař, noční"></label>
+    </div>
+    <div class="dacts">
+      <button type="button" class="btn" id="pDel">Smazat profil</button>
+      <div><button type="button" class="btn" id="pCancel">Zrušit</button><button type="submit" class="btn pri" id="pSave">Uložit</button></div>
+    </div>
+  </form>
+</div>
+<datalist id="towns"></datalist>
+<datalist id="kms"><option value="10"><option value="15"><option value="25"><option value="35"><option value="50"><option value="75"><option value="100"><option value="150"><option value="200"></datalist>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const GROUPS={obchod:"Obchod a obchodní zástupci",marketing:"Marketing, sociální sítě a obsah",podpora:"Zákaznická podpora a kancelář",gastro:"Gastro a hotely",provoz:"Výroba, sklad a řidiči"};
+const SHORT={obchod:"Obchod",marketing:"Marketing",podpora:"Podpora",gastro:"Gastro",provoz:"Výroba"};
+const GKEYS=Object.keys(GROUPS);
+const LANGS=["angličtina","němčina","polština","francouzština","slovenština"];
+const SHIFTS={ranni:"pevná ranní",odpoledni:"pevná odpolední",denni:"pevná denní",dve:"ranní/odpolední",tri:"třísměnný",nonstop:"nepřetržitý",nocni:"noční",any:"jakékoli směny"};
+const EXPL={0:"bez praxe",1:"praxe do 1 roku",2:"praxe 1–2 roky",5:"praxe 2–5 let",10:"praxe 5–10 let",15:"praxe 10–15 let",20:"praxe 15+ let"};
+const TOWNS=[["Cetkovice",49.578,16.722],["Boskovice",49.488,16.66],["Blansko",49.363,16.644],["Letovice",49.547,16.574],["Kunštát",49.507,16.517],["Jevíčko",49.632,16.711],["Velké Opatovice",49.613,16.68],["Lysice",49.451,16.538],["Černá Hora",49.414,16.581],["Rájec-Jestřebí",49.411,16.639],["Adamov",49.296,16.664],["Jedovnice",49.344,16.756],["Sloup",49.42,16.739],["Brno",49.195,16.608],["Kuřim",49.298,16.531],["Tišnov",49.349,16.424],["Šlapanice",49.169,16.727],["Modřice",49.128,16.614],["Slavkov u Brna",49.153,16.876],["Rousínov",49.201,16.882],["Vyškov",49.278,16.999],["Bučovice",49.149,17.002],["Ivančice",49.101,16.377],["Rosice",49.182,16.388],["Svitavy",49.755,16.469],["Polička",49.715,16.266],["Litomyšl",49.869,16.313],["Moravská Třebová",49.758,16.664],["Česká Třebová",49.902,16.447],["Ústí nad Orlicí",49.974,16.394],["Prostějov",49.472,17.111],["Konice",49.589,16.889],["Olomouc",49.594,17.251],["Přerov",49.455,17.451],["Šternberk",49.73,17.299],["Litovel",49.701,17.076],["Mohelnice",49.777,16.919],["Zábřeh",49.883,16.872],["Šumperk",49.965,16.971],["Zlín",49.226,17.667],["Otrokovice",49.21,17.53],["Kroměříž",49.298,17.393],["Holešov",49.333,17.578],["Vsetín",49.339,17.996],["Valašské Meziříčí",49.472,17.971],["Uherské Hradiště",49.07,17.46],["Uherský Brod",49.025,17.647],["Hodonín",48.849,17.132],["Kyjov",49.01,17.122],["Břeclav",48.759,16.882],["Mikulov",48.806,16.638],["Hustopeče",48.941,16.738],["Znojmo",48.855,16.049],["Moravský Krumlov",49.049,16.312],["Jihlava",49.396,15.591],["Třebíč",49.215,15.882],["Velké Meziříčí",49.355,16.012],["Žďár nad Sázavou",49.563,15.939],["Nové Město na Moravě",49.561,16.074],["Bystřice nad Pernštejnem",49.523,16.261],["Havlíčkův Brod",49.607,15.58],["Pelhřimov",49.431,15.223],["Opava",49.938,17.903],["Ostrava",49.835,18.29],["Frýdek-Místek",49.684,18.35],["Havířov",49.78,18.43],["Karviná",49.854,18.542],["Třinec",49.677,18.671],["Nový Jičín",49.594,18.01],["Kopřivnice",49.599,18.145],["Bruntál",49.988,17.465],["Jeseník",50.229,17.205],["Pardubice",50.034,15.781],["Chrudim",49.951,15.795],["Hradec Králové",50.209,15.833],["Trutnov",50.561,15.913],["Náchod",50.417,16.163],["Jičín",50.437,15.352],["Liberec",50.767,15.056],["Jablonec nad Nisou",50.724,15.171],["Mladá Boleslav",50.411,14.903],["Kolín",50.028,15.2],["Kutná Hora",49.948,15.268],["Praha",50.083,14.42],["Kladno",50.147,14.103],["Beroun",49.964,14.072],["Příbram",49.69,14.01],["Benešov",49.782,14.687],["Mělník",50.351,14.474],["Ústí nad Labem",50.661,14.032],["Teplice",50.64,13.824],["Děčín",50.773,14.196],["Most",50.503,13.636],["Chomutov",50.46,13.417],["Louny",50.357,13.797],["Litoměřice",50.534,14.132],["Karlovy Vary",50.231,12.871],["Cheb",50.08,12.374],["Sokolov",50.181,12.64],["Plzeň",49.738,13.373],["Klatovy",49.395,13.295],["Domažlice",49.44,12.93],["Rokycany",49.743,13.594],["České Budějovice",48.975,14.474],["Český Krumlov",48.811,14.315],["Tábor",49.414,14.658],["Písek",49.309,14.147],["Strakonice",49.261,13.902],["Jindřichův Hradec",49.144,15.003]];
+const DEFAULT={id:"jakub",name:"Jakub",home:"Brno",lat:49.195,lon:16.608,maxKm:30,minPay:40000,shift:"denni",exp:1,groups:["obchod","marketing","podpora","gastro","provoz"],langs:["angličtina"],vs:false,car:true,noAg:true,full:true,move:false,kw:["AI","video","obsah","content","social","sociální sítě","HoReCa","gastro"],ex:["pokovovací","manipulační dělník","lisař","logistik","provozní koordinátor","recepční"]};
+const $=id=>document.getElementById(id);
+const use=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const now=new Date(),TODAY=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const S={jobs:[],updated:null,profiles:[structuredClone(DEFAULT)],active:"jakub",db:null,uid:null,store:"local",editing:null,open:{},sample:null};
+const F={q:"",km:0,pay:0,shift:"any",exp:"any",sort:"score",ho:false,ag:false,payOnly:false,excl:false,groups:new Set()};
+
+function km(a,b,c,d){if(a==null||c==null)return null;const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(x)))}
+function findTown(n){const k=norm(n);return TOWNS.find(t=>norm(t[0])===k)}
+function fix(p){p={...structuredClone(DEFAULT),...p};
+  if(p.level&&p.exp==null)p.exp={start:1,mid:5,senior:10}[p.level]??1;
+  if(p.shift==="day")p.shift="denni";if(!SHIFTS[p.shift])p.shift="any";
+  if(p.lat==null){const t=findTown(p.home)||TOWNS[0];p.lat=t[1];p.lon=t[2]}
+  p.exp=+p.exp||0;return p}
+function prof(){return S.profiles.find(p=>p.id===S.active)||S.profiles[0]}
+function mid(j){return j.sMin&&j.sMax?(j.sMin+j.sMax)/2:(j.sMax||j.sMin||null)}
+function dday(s){const [y,m,d]=String(s).split("-").map(Number);return y?Math.round((TODAY-new Date(y,m-1,d))/864e5):null}
+function fmtPay(j){if(!j.sMin&&!j.sMax)return "plat neuveden";const k=v=>Math.round(v/1000);if(j.sMin&&j.sMax&&j.sMin!==j.sMax)return k(j.sMin)+"–"+k(j.sMax)+"\u00a0tis.\u00a0Kč";return (j.sMin?"":"až\u00a0")+k(j.sMax||j.sMin)+"\u00a0tis.\u00a0Kč"}
+function fmtDate(s){const [y,m,d]=String(s).split("-").map(Number);return d?d+". "+m+".":""}
+const SHIFT_CLS=t=>t.includes("noční")?"noc":t.includes("více směn")?"3":t.includes("2 směny")?"2":t.includes("odpolední")?"odp":t.includes("denní směna")?"den":null;
+const SHIFT_LAB={den:"denní směna",odp:"odpolední směny",2:"dvousměnný provoz",3:"vícesměnný provoz",noc:"noční směny"};
+const SHIFT_PTS={ranni:{den:8,odp:-8,2:-4,3:-12,noc:-14},odpoledni:{den:-2,odp:8,2:-2,3:-10,noc:-12},denni:{den:8,odp:2,2:-3,3:-12,noc:-12},dve:{den:5,odp:3,2:5,3:-6,noc:-10},tri:{den:2,odp:2,2:3,3:5,noc:-2},nonstop:{den:1,odp:1,2:2,3:6,noc:0},nocni:{den:0,odp:0,2:0,3:3,noc:8},any:{}};
+
+function score(j,p){
+  const tags=j.tags||[],pros=[],cons=[],info=[];let s=46;
+  const name=(j.t+" "+j.c).toLowerCase();
+  const gi=p.groups.indexOf(j.g);s+=gi<0?-22:[14,10,7,5,3][gi]??2;if(gi===0)pros.push("tvůj hlavní obor");
+  const m=mid(j);
+  if(m){s+=clamp((m-p.minPay)/1000*.7,-20,12);(m>=p.minPay?pros:cons).push(m>=p.minPay?"plat nad tvým minimem":"plat pod tvým minimem")}else info.push("plat neuveden");
+  const d=km(p.lat,p.lon,j.lat,j.lon),home=tags.includes("home office");
+  if(home){s+=10;pros.push("práce z domova")}
+  else if(d!=null){if(d<=p.maxKm){s+=4+14*(1-d/p.maxKm);pros.push(d<5?"přímo u tebe":d+"\u00a0km od domu")}else{s-=p.move?5:clamp(12+(d-p.maxKm)/5,12,40);cons.push(d+"\u00a0km od domu")}}
+  const sc=SHIFT_CLS(tags);if(sc){const v=(SHIFT_PTS[p.shift]||{})[sc]||0;s+=v;if(v>0)pros.push(SHIFT_LAB[sc]);else if(v<0)cons.push(SHIFT_LAB[sc])}
+  if(p.exp<=2){if(tags.includes("bez praxe")){s+=6;pros.push("vhodné bez praxe")}if(tags.includes("seniorní")){s-=14;cons.push("spíš pro zkušené")}}
+  else if(p.exp>=10){if(tags.includes("seniorní")){s+=6;pros.push("odpovídá tvé praxi")}if(tags.includes("bez praxe"))s-=5}
+  if(tags.includes("VŠ")&&!p.vs){s-=10;cons.push("chce VŠ")}
+  for(const L of LANGS)if(tags.includes(L)){const a=L.replace("ina","inu");if(p.langs.includes(L)){s+=5;pros.push("využiješ "+a)}else{s-=22;cons.push("chce "+a)}}
+  if(tags.includes("služební auto")){s+=4;pros.push("služební auto")}
+  if(tags.includes("náborový bonus"))info.push("náborový bonus");
+  if(tags.includes("agentura")){s-=p.noAg?8:2;cons.push("přes agenturu")}
+  if(tags.includes("zkrácený úvazek")&&p.full){s-=8;cons.push("zkrácený úvazek")}
+  let kw=0;for(const k of p.kw){if(k&&name.includes(k.toLowerCase())&&kw<12){kw+=6;pros.push("„"+k+"“")}}s+=kw;
+  const ex=p.ex.some(k=>k&&j.t.toLowerCase().includes(k.toLowerCase()));if(ex){s-=60;cons.unshift("na tvém seznamu „nechci“")}
+  const age=dday(j.seen);if(age>10){s-=4;info.push("zachyceno před "+age+" dny")}
+  if(tags.includes("brzy končí"))info.push("brzy končí");
+  return{j,s:clamp(Math.round(s),1,99),d:home?0:d,pros,cons,info,ex};
+}
+function passes(r){
+  const j=r.j,t=j.tags||[];
+  if(!F.excl&&r.ex)return false;
+  if(F.q){const q=norm(F.q);if(!norm(j.t+" "+j.c+" "+j.l).includes(q))return false}
+  if(F.km&&(r.d==null||r.d>F.km))return false;
+  if(F.pay&&!((j.sMax||j.sMin||0)>=F.pay))return false;
+  if(F.payOnly&&!j.sMin&&!j.sMax)return false;
+  const sc=SHIFT_CLS(t);
+  if(F.shift==="fixed"&&!(sc==="den"||sc==="odp"))return false;
+  if(F.shift==="day"&&(sc==="3"||sc==="noc"))return false;
+  if(F.exp==="none"&&!t.includes("bez praxe"))return false;
+  if(F.exp==="nosenior"&&t.includes("seniorní"))return false;
+  if(F.ho&&!t.some(x=>x.includes("z domova")||x==="home office"))return false;
+  if(F.ag&&t.includes("agentura"))return false;
+  if(F.groups.size&&!F.groups.has(j.g))return false;
+  return true;
+}
+const SORTS={score:(a,b)=>b.s-a.s,pay:(a,b)=>(mid(b.j)||0)-(mid(a.j)||0),km:(a,b)=>(a.d??1e4)-(b.d??1e4),new:(a,b)=>String(b.j.seen).localeCompare(String(a.j.seen))||b.s-a.s};
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
+
+function card(r){
+  const j=r.j;
+  const why=[...r.pros.slice(0,4).map(x=>'<span class="g">'+esc(x)+'</span>'),...r.cons.slice(0,3).map(x=>'<span class="b">'+esc(x)+'</span>'),...r.info.slice(0,2).map(x=>'<span class="n">'+esc(x)+'</span>')].join("");
+  return '<article class="job'+(r.ex?' ex':'')+'" data-id="'+esc(j.id)+'"><div class="score" style="--p:'+r.s+'" title="Shoda s profilem: '+r.s+' %"><b>'+r.s+'<small>%</small></b></div><div><a class="jt" href="'+esc(safeUrl(j.u))+'" target="_blank" rel="noopener">'+esc(j.t)+'</a><div class="meta">'+esc(j.c)+'</div><div class="why">'+why+'</div></div><div class="place">'+esc(j.l)+'<small>'+((j.tags||[]).includes("home office")?'práce z domova':(r.d!=null?r.d+'\u00a0km od domu':''))+'</small></div><div class="pay">'+esc(fmtPay(j))+'<small>'+esc(j.src||"")+', '+esc(fmtDate(j.seen))+'</small></div></article>';
+}
+
+let lastTop="";
+function render(){
+  const p=prof(),all=S.jobs.map(j=>score(j,p)),rows=all.filter(passes).sort(SORTS[F.sort]);
+  const best=rows.filter(r=>!r.ex).sort(SORTS.score);
+  $("top").innerHTML=best.length?'<div class="thead"><span>Shoda</span><span>Pozice a proč sedí</span><span>Místo</span><span>Plat · zachyceno</span></div>'+best.slice(0,5).map(card).join(""):'<div class="empty">Těmto filtrům nic neodpovídá. Zkus povolit větší vzdálenost nebo nižší plat.</div>';
+  $("topSub").textContent="Pět nabídek s nejvyšší shodou pro profil „"+p.name+"“ · po filtrech zbývá "+rows.length+" z "+S.jobs.length;
+  const order=[...p.groups,...GKEYS.filter(g=>!p.groups.includes(g))];
+  $("groups").innerHTML=order.map(g=>{const list=rows.filter(r=>r.j.g===g);if(!list.length)return "";const n=S.open[g]?list.length:6;
+    return '<section class="sec"><div class="sech"><h2>'+esc(GROUPS[g])+'</h2><span>'+list.length+' nabídek'+(p.groups.includes(g)?'':' · mimo tvůj profil')+'</span></div><div class="list">'+'<div class="thead"><span>Shoda</span><span>Pozice a proč sedí</span><span>Místo</span><span>Plat · zachyceno</span></div>'+list.slice(0,n).map(card).join("")+'</div>'+(list.length>n?'<button class="btn more" data-more="'+g+'">Zobrazit dalších '+(list.length-n)+'</button>':'')+'</section>'}).join("")||'<div class="empty">Nic nenalezeno.</div>';
+  const ok=all.filter(r=>!r.ex);
+  $("st1").textContent=S.jobs.length||"–";
+  $("st2").textContent=ok.filter(r=>r.d!=null&&r.d<=p.maxKm).length;$("st2l").textContent="nabídek do "+p.maxKm+"\u00a0km od domu";
+  $("st3").textContent=ok.filter(r=>r.s>75).length;
+  const top3=ok.sort(SORTS.score).slice(0,3),key=top3.map(r=>r.j.id+":"+r.s).join("|");
+  if(key!==lastTop){lastTop=key;Stage.set(top3)}
+}
+
+function renderProfiles(){
+  $("ptabs").innerHTML='<span class="lab">Hledám jako</span>'+S.profiles.map(p=>'<button class="ptab" data-p="'+esc(p.id)+'" aria-pressed="'+(p.id===S.active)+'">'+esc(p.name)+'</button>').join("");
+  const p=prof();
+  const chips=[p.home,"do "+p.maxKm+"\u00a0km","od "+p.minPay.toLocaleString("cs-CZ")+"\u00a0Kč",SHIFTS[p.shift],EXPL[p.exp]||("praxe "+p.exp+" let"),p.groups.map(g=>SHORT[g]).join(" › ")];
+  $("pchips").innerHTML=chips.map(c=>'<span>'+esc(c)+'</span>').join("");
+}
+function renderGChips(){$("gchips").innerHTML=GKEYS.map(g=>'<button class="gchip" data-g="'+g+'" aria-pressed="'+F.groups.has(g)+'">'+esc(GROUPS[g])+'</button>').join("")}
+
+/* ---------- 3D stage ---------- */
+const Stage=(()=>{
+  const box=$("stage");let narrow=false,lastSet=null,ok=false,T,renderer,scene,camera,group,cards=[],items=[],ray,mouse,hover=-1,drag=null,rotY=0,rotX=0,vY=0,raf=0,t0=performance.now();
+  function rr(w,h,r){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+  if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+  function wrap(ctx,text,max,lines){const words=String(text).split(/\s+/),out=[];let cur="";for(const w of words){const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>max&&cur){out.push(cur);cur=w;if(out.length===lines)break}else cur=t}if(out.length<lines&&cur)out.push(cur);if(out.length===lines&&words.join(" ").length>out.join(" ").length){let l=out[lines-1];while(ctx.measureText(l+"…").width>max&&l.length>1)l=l.slice(0,-1);out[lines-1]=l.replace(/[\s,–-]+$/,"")+"…"}return out}
+  function face(r,rank){
+    const c=document.createElement("canvas");c.width=1024;c.height=640;const g=c.getContext("2d");
+    g.fillStyle="#ffffff";g.fillRect(0,0,1024,640);
+    const grd=g.createLinearGradient(0,0,1024,0);grd.addColorStop(0,"#0f2557");grd.addColorStop(1,"#2f6bff");g.fillStyle=grd;g.fillRect(0,0,1024,16);
+    const F=(w,sz)=>w+" "+sz+"px Geist, system-ui, sans-serif";
+    g.fillStyle="#5a6687";g.font=F(600,32);g.fillText(rank+". nejlepší shoda",56,86);
+    const pill=r.s+" % shoda";g.font=F(750,34);const pw=g.measureText(pill).width+44;
+    g.fillStyle="#2f6bff";g.beginPath();g.roundRect(968-pw,44,pw,62,31);g.fill();g.fillStyle="#fff";g.fillText(pill,968-pw+22,87);
+    g.font=F(750,60);g.fillStyle="#0d1b3e";wrap(g,r.j.t,912,2).forEach((l,i)=>g.fillText(l,56,192+i*70));
+    g.font=F(500,36);g.fillStyle="#5a6687";
+    g.fillText(wrap(g,r.j.c+" · "+r.j.l.split(/ – | \+ /)[0]+(r.d?" · "+r.d+" km":""),912,1)[0]||"",56,372);
+    g.fillStyle="#0f2557";g.font=F(800,56);g.fillText(fmtPay(r.j),56,458);
+    g.fillStyle="#edf2fc";g.fillRect(0,520,1024,120);
+    g.fillStyle="#5a6687";g.font=F(500,30);g.fillText("jobs.cz · "+fmtDate(r.j.seen),56,590);
+    g.fillStyle="#2f6bff";g.font=F(650,32);g.textAlign="right";g.fillText("Otevřít nabídku ›",968,590);g.textAlign="left";
+    const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=renderer.capabilities.getMaxAnisotropy();return tx;
+  }
+  function briefcase(){
+    const b=new T.Group(),navy=new T.MeshPhysicalMaterial({color:0x0f2557,roughness:.35,metalness:.1,clearcoat:.8,clearcoatRoughness:.25});
+    const metal=new T.MeshStandardMaterial({color:0xc9d6ff,roughness:.25,metalness:.9});
+    const body=new T.Mesh(new T.ExtrudeGeometry(rr(2.6,1.8,.28),{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:4,curveSegments:10}),navy);body.position.z=-.45;b.add(body);
+    const strip=new T.Mesh(new T.BoxGeometry(2.78,.1,1.1),metal);strip.position.y=.22;b.add(strip);
+    const handle=new T.Mesh(new T.TorusGeometry(.42,.09,16,40,Math.PI),navy);handle.position.y=.98;b.add(handle);
+    for(const x of [-.75,.75]){const l=new T.Mesh(new T.BoxGeometry(.28,.2,.06),metal);l.position.set(x,.22,.53);b.add(l)}
+    return b;
+  }
+  function init(){
+    try{
+      T=window.THREE;if(!T)return false;
+      renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.outputEncoding=T.sRGBEncoding;
+      renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+      box.appendChild(renderer.domElement);
+      scene=new T.Scene();camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,.1,10.5);camera.lookAt(0,0,0);
+      scene.add(new T.HemisphereLight(0xffffff,0xb9c8ee,.95));
+      const key=new T.DirectionalLight(0xffffff,1.1);key.position.set(3,5,6);scene.add(key);
+      const rim=new T.DirectionalLight(0x7fa4ff,.7);rim.position.set(-5,2,-3);scene.add(rim);
+      group=new T.Group();scene.add(group);
+      const bc=briefcase();bc.position.set(-2.1,-1.85,-2.4);bc.rotation.set(.16,.5,-.03);bc.scale.setScalar(.95);group.add(bc);items.push({o:bc,base:-1.85,ph:0,amp:.08});
+      const deco=[[0x2f6bff,.36,2.2,1.9,-1.3],[0xffffff,.24,3,1,-.6],[0x9db6ff,.18,-3.3,.4,-.4],[0x0f2557,.15,.2,-2.75,.4]];
+      for(const [c,r,x,y,z] of deco){const m=new T.Mesh(new T.SphereGeometry(r,40,30),new T.MeshPhysicalMaterial({color:c,roughness:.15,clearcoat:1,clearcoatRoughness:.1}));m.position.set(x,y,z);group.add(m);items.push({o:m,base:y,ph:x,amp:.12})}
+      const ring=new T.Mesh(new T.TorusGeometry(.5,.07,20,60),new T.MeshPhysicalMaterial({color:0x2f6bff,roughness:.2,clearcoat:1}));ring.position.set(1.1,2.45,-1.8);ring.rotation.set(.9,.3,0);group.add(ring);items.push({o:ring,base:2.45,ph:2,amp:.1,spin:true});
+      const sh=document.createElement("canvas");sh.width=sh.height=128;const sg=sh.getContext("2d"),rg=sg.createRadialGradient(64,64,4,64,64,64);rg.addColorStop(0,"rgba(15,37,87,.28)");rg.addColorStop(1,"rgba(15,37,87,0)");sg.fillStyle=rg;sg.fillRect(0,0,128,128);
+      const shadow=new T.Mesh(new T.PlaneGeometry(7,2.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-2.75;shadow.position.z=-.6;shadow.scale.set(.85,.85,1);group.add(shadow);
+      ray=new T.Raycaster();mouse=new T.Vector2();
+      const cv=renderer.domElement;
+      cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:0,ry:rotY,rx:rotX};cv.setPointerCapture(e.pointerId)});
+      cv.addEventListener("pointermove",e=>{pick(e);if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));rotY=clamp(drag.ry+dx*.006,-.7,.7);rotX=clamp(drag.rx+dy*.004,-.25,.3)});
+      cv.addEventListener("pointerup",e=>{if(drag&&drag.moved<6){pick(e);if(hover>=0)Stage.onPick(cards[hover].r)}drag=null});
+      cv.addEventListener("pointerleave",()=>{hover=-1;cv.classList.remove("hov")});
+      new ResizeObserver(size).observe(box);size();
+      const loop=t=>{raf=requestAnimationFrame(loop);frame(t)};raf=requestAnimationFrame(loop);
+      return true;
+    }catch(e){return false}
+  }
+  function pick(e){const rc=renderer.domElement.getBoundingClientRect();mouse.set(((e.clientX-rc.left)/rc.width)*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(cards.map(c=>c.m),true)[0];hover=hit?cards.findIndex(c=>c.m===hit.object||c.m===hit.object.parent):-1;renderer.domElement.classList.toggle("hov",hover>=0)}
+  function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const tf=Math.tan(17*Math.PI/180)*2;const nr=w<520;camera.position.z=Math.max(6.6/tf,(nr?4.9:7.5)/(tf*camera.aspect))+.3;camera.updateProjectionMatrix();if(nr!==narrow){narrow=nr;if(lastSet)set(lastSet)}}
+  function frame(t){
+    const s=(t-t0)/1000,mo=RM?0:1;
+    if(!drag){rotY+=(Math.sin(s*.25)*.18*mo-rotY)*.02;rotX+=(0-rotX)*.03}
+    group.rotation.y+=(rotY-group.rotation.y)*.12;group.rotation.x+=(rotX-group.rotation.x)*.12;
+    for(const it of items){it.o.position.y=it.base+Math.sin(s*1.1+it.ph)*it.amp*mo;if(it.spin)it.o.rotation.z=s*.6*mo}
+    cards.forEach((c,i)=>{const lift=i===hover?.1:0;c.m.position.y+=(c.y+lift+Math.sin(s*1.3+i*1.7)*.06*mo-c.m.position.y)*.15;const sc=i===hover?1.05:1;c.m.scale.x+=(sc-c.m.scale.x)*.15;c.m.scale.y=c.m.scale.z=c.m.scale.x});
+    renderer.render(scene,camera);
+  }
+  const POS=[[-1.55,1.5,0,.1,.012],[0,0,.3,-.04,-.008],[1.55,-1.5,.6,-.12,.012]];
+  function set(top){
+    lastSet=top;if(!ok){fallback(top);return}
+    for(const c of cards){group.remove(c.m);c.m.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
+    cards=[];
+    top.forEach((r,i)=>{
+      const m=new T.Group(),[x0,y,z,ry,rz]=POS[i],x=narrow?x0*.32:x0;
+      const body=new T.Mesh(new T.ExtrudeGeometry(rr(3.2,2,.15),{depth:.05,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3,curveSegments:8}),new T.MeshPhysicalMaterial({color:0xffffff,roughness:.4,clearcoat:.6}));body.position.z=-.06;m.add(body);
+      const front=new T.Mesh(new T.ShapeGeometry(rr(3.14,1.94,.13),8),new T.MeshBasicMaterial({map:face(r,i+1),toneMapped:false}));
+      const pa=front.geometry.attributes.position,uv=front.geometry.attributes.uv;for(let k=0;k<pa.count;k++)uv.setXY(k,pa.getX(k)/3.14+.5,pa.getY(k)/1.94+.5);
+      front.position.z=.03;m.add(front);
+      m.position.set(x,y,z);m.rotation.set(0,ry,rz);group.add(m);cards.push({m,r,y});
+    });
+  }
+  function fallback(top){box.classList.add("fbm");box.innerHTML='<div class="fb">'+top.map(r=>'<a href="#" data-id="'+esc(r.j.id)+'"><div style="display:flex;gap:12px;align-items:center"><div class="score" style="--p:'+r.s+'"><b>'+r.s+'</b></div><div><div class="jt">'+esc(r.j.t)+'</div><div class="meta">'+esc(r.j.c)+' · '+esc(fmtPay(r.j))+'</div></div></div></a>').join("")+'</div>'}
+  box.addEventListener("click",e=>{const a=e.target.closest(".fb a");if(!a)return;e.preventDefault();Stage.onPick({j:{id:a.dataset.id}})});
+  const api={set,onPick:()=>{}};
+  if(document.fonts&&document.fonts.ready){ok=init();document.fonts.ready.then(()=>{if(ok){lastTop=""; if(S.jobs.length)render()}})}else ok=init();
+  if(!ok)fallback([]);
+  return api;
+})();
+Stage.onPick=r=>{let el=document.querySelector('#top .job[data-id="'+CSS.escape(r.j.id)+'"]')||document.querySelector('.job[data-id="'+CSS.escape(r.j.id)+'"]');if(!el)return;el.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800)};
+
+/* ---------- profile editor ---------- */
+let draftGroups=[];
+function openEditor(p){
+  S.editing=p;$("pfh").textContent=p.id?"Upravit profil":"Nový profil";
+  $("pName").value=p.name;$("pHome").value=p.home;$("pHomeHint").textContent="Napiš obec, třeba Cetkovice";$("pHomeHint").className="hint";
+  $("pKm").value=p.maxKm;$("pPay").value=p.minPay;$("pShift").value=p.shift;
+  const ev=[0,1,2,5,10,15,20].reduce((a,b)=>Math.abs(b-p.exp)<Math.abs(a-p.exp)?b:a,0);$("pExp").value=String(ev);
+  draftGroups=[...p.groups.map(g=>[g,true]),...GKEYS.filter(g=>!p.groups.includes(g)).map(g=>[g,false])];drawPrio();
+  $("pLangs").innerHTML=LANGS.map(L=>'<label class="tog"><input type="checkbox" value="'+L+'"'+(p.langs.includes(L)?' checked':'')+'>'+L+'</label>').join("");
+  $("pVS").checked=p.vs;$("pCar").checked=p.car;$("pAg").checked=p.noAg;$("pFull").checked=p.full;$("pMove").checked=p.move;
+  $("pKw").value=p.kw.join(", ");$("pEx").value=p.ex.join(", ");$("pDel").hidden=!p.id||S.profiles.length<2;
+  $("ov").hidden=false;$("pName").focus();
+}
+function drawPrio(){$("pGroups").innerHTML=draftGroups.map(([g,on],i)=>'<div class="prow"><input type="checkbox" data-gi="'+i+'"'+(on?' checked':'')+' aria-label="'+esc(GROUPS[g])+'"><span>'+esc(GROUPS[g])+'</span><button type="button" data-up="'+i+'" aria-label="Výš">↑</button><button type="button" data-dn="'+i+'" aria-label="Níž">↓</button></div>').join("")}
+$("pGroups").addEventListener("click",e=>{const u=e.target.closest("[data-up],[data-dn]");if(!u)return;const i=+(u.dataset.up??u.dataset.dn),k=u.dataset.up!=null?i-1:i+1;if(k<0||k>=draftGroups.length)return;[draftGroups[i],draftGroups[k]]=[draftGroups[k],draftGroups[i]];drawPrio()});
+$("pGroups").addEventListener("change",e=>{const i=e.target.dataset.gi;if(i!=null)draftGroups[+i][1]=e.target.checked});
+const list=s=>s.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20);
+async function locate(name,prev){
+  const t=findTown(name);if(t)return{home:t[0],lat:t[1],lon:t[2]};
+  if(prev&&norm(prev.home)===norm(name))return{home:prev.home,lat:prev.lat,lon:prev.lon};
+  if(!S.sample)return null;
+  try{const v=await S.sample.json('Vrať jen JSON {"name":string,"lat":number,"lon":number} se souřadnicemi středu obce nebo města v České republice zadaného uživatelem. Pokud takové místo v ČR neexistuje, vrať {"name":null}. Zadání: '+JSON.stringify(name.slice(0,60)),{modelTier:"quick"});
+    if(v&&v.name&&isFinite(v.lat)&&isFinite(v.lon)&&v.lat>48.5&&v.lat<51.1&&v.lon>12&&v.lon<18.9)return{home:String(v.name).slice(0,60),lat:+v.lat,lon:+v.lon}}catch(e){}
+  return null;
+}
+$("pf").addEventListener("submit",async e=>{e.preventDefault();
+  const hint=$("pHomeHint"),btn=$("pSave"),name=$("pHome").value.trim()||"Cetkovice";
+  btn.disabled=true;hint.className="hint";hint.textContent=findTown(name)?"":"Hledám obec…";
+  const loc=await locate(name,S.editing.id?S.editing:null);btn.disabled=false;
+  if(!loc){hint.className="hint err";hint.textContent="Tuhle obec neznám. Zkus nejbližší větší město.";$("pHome").focus();return}
+  const p=fix({id:S.editing.id||("p"+Date.now().toString(36)),name:$("pName").value.trim()||"Profil",...loc,maxKm:clamp(Math.round(+$("pKm").value||50),1,600),minPay:Math.max(0,+$("pPay").value||0),shift:$("pShift").value,exp:+$("pExp").value,
+    groups:draftGroups.filter(x=>x[1]).map(x=>x[0]),langs:[...$("pLangs").querySelectorAll("input:checked")].map(i=>i.value),vs:$("pVS").checked,car:$("pCar").checked,noAg:$("pAg").checked,full:$("pFull").checked,move:$("pMove").checked,kw:list($("pKw").value),ex:list($("pEx").value)});
+  if(!p.groups.length)p.groups=[...GKEYS];delete p.level;
+  const i=S.profiles.findIndex(x=>x.id===p.id);if(i<0)S.profiles.push(p);else S.profiles[i]=p;
+  S.active=p.id;$("ov").hidden=true;renderProfiles();render();await saveProfiles();});
+$("pCancel").onclick=()=>{$("ov").hidden=true};
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")$("ov").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").hidden=true});
+$("pDel").onclick=async()=>{S.profiles=S.profiles.filter(x=>x.id!==S.editing.id);if(!S.profiles.length)S.profiles=[structuredClone(DEFAULT)];S.active=S.profiles[0].id;$("ov").hidden=true;renderProfiles();render();await saveProfiles()};
+$("towns").innerHTML=TOWNS.map(t=>'<option value="'+esc(t[0])+'">').join("");
+
+/* ---------- persistence ---------- */
+async function saveProfiles(){
+  const body={list:S.profiles,active:S.active};
+  if(S.db&&S.uid&&S.store==="db"){try{await S.db.doc("data/users/"+S.uid+"/radar").set(body);return}catch(e){S.store="local"}}
+  try{localStorage.setItem("radar.profiles",JSON.stringify(body))}catch(e){}
+}
+function useProfiles(b){if(b&&Array.isArray(b.list)&&b.list.length){S.profiles=b.list.map(fix);S.active=S.profiles.some(p=>p.id===b.active)?b.active:S.profiles[0].id}}
+try{useProfiles(JSON.parse(localStorage.getItem("radar.profiles")||"null"))}catch(e){}
+function setStatus(){const n=S.jobs.length;$("status").textContent=n?("Aktualizováno "+(S.updated?fmtDate(S.updated):"")+" · zdroj jobs.cz"):"Nabídky se nepodařilo načíst";if(S.updated)$("kick").textContent=n+" nabídek z celé ČR · aktualizováno "+fmtDate(S.updated)}
+async function loadSnapshot(){try{const r=await fetch("snapshot.json",{cache:"no-cache"});const d=await r.json();if(!S.jobs.length&&Array.isArray(d.jobs)){S.jobs=d.jobs;S.updated=d.updated;setStatus();render()}}catch(e){setStatus()}}
+async function connect(){
+  const db=await use("db");if(!db)return;S.db=db;
+  const user=await use("user");try{S.uid=user?await user.id():null}catch(e){S.uid=null}
+  if(S.uid){try{const d=await db.doc("data/users/"+S.uid+"/radar").get();S.store="db";if(d.exists){useProfiles(d.data());renderProfiles();render()}}catch(e){S.store="local"}}
+}
+
+/* ---------- AI advice ---------- */
+async function setupAI(){
+  const sample=await use("sample");if(!sample)return;S.sample=sample;$("ai").hidden=false;
+  $("ai").onclick=async()=>{
+    const p=prof(),top=S.jobs.map(j=>score(j,p)).filter(r=>!r.ex&&passes(r)).sort(SORTS.score).slice(0,12);if(!top.length)return;
+    const box=$("aiOut");box.hidden=false;box.textContent="Přemýšlím…";$("ai").disabled=true;box.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+    const data=top.map((r,i)=>(i+1)+". "+r.j.t+" | "+r.j.c+" | "+r.j.l+" | "+fmtPay(r.j)+" | "+(r.d??"?")+" km | shoda "+r.s+" | plusy: "+r.pros.join(", ")+" | minusy: "+r.cons.join(", "));
+    const prompt="Jsi kariérní poradce. Odpovídej česky, stručně, bez nadpisů a bez markdownu, nejvýš 170 slov.\nProfil uchazeče: bydliště "+p.home+", max. dojíždění "+p.maxKm+" km, chce aspoň "+p.minPay+" Kč hrubého, směny: "+SHIFTS[p.shift]+", "+(EXPL[p.exp]||"")+", jazyky: "+(p.langs.join(", ")||"žádné")+", obory podle priority: "+p.groups.map(g=>GROUPS[g]).join(" > ")+", baví ho: "+p.kw.join(", ")+".\nNejlépe hodnocené nabídky:\n"+data.join("\n")+"\nVyber 3 nabídky, na které se má přihlásit jako první, a ke každé jednou větou proč a na co si dát pozor. Pak jedna věta, co by mu pomohlo získat lepší nabídky. Nevymýšlej fakta, která v datech nejsou.";
+    const ask=()=>sample(prompt,{modelTier:"default",onText:({text})=>{box.textContent=text}});
+    try{let r;try{r=await ask()}catch(e){if(e&&(e.code==="not_granted"||e.code==="rate_limited"))throw e;await new Promise(f=>setTimeout(f,1200));r=await ask()}box.textContent=r.text}
+    catch(e){if(e&&e.code==="not_granted"){box.hidden=true;return void($("ai").disabled=false)}box.textContent=e&&e.code==="rate_limited"?"AI má teď moc dotazů. Zkus to prosím za minutu znovu.":"Odpověď od AI se nepodařilo načíst. Klikni prosím na „Zeptat se AI“ znovu."}
+    $("ai").disabled=false;
+  };
+}
+
+/* ---------- events ---------- */
+$("ptabs").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;S.active=b.dataset.p;renderProfiles();render();saveProfiles()});
+$("addP").onclick=()=>openEditor({...structuredClone(DEFAULT),id:null,name:"",kw:[],ex:[]});
+$("edit").onclick=()=>openEditor(prof());
+$("go").onclick=()=>{render();$("topSec").scrollIntoView({behavior:RM?"auto":"smooth"})};
+$("gchips").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g;F.groups.has(g)?F.groups.delete(g):F.groups.add(g);renderGChips();render()});
+$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;S.open[b.dataset.more]=true;render()});
+let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim();render()},150)});
+for(const [id,k,num] of [["fKm","km",1],["fPay","pay",1],["fShift","shift"],["fExp","exp"],["fSort","sort"]])$(id).addEventListener("change",e=>{F[k]=num?+e.target.value:e.target.value;render()});
+for(const [id,k] of [["fHO","ho"],["fAg","ag"],["fPayOnly","payOnly"],["fExcl","excl"]])$(id).addEventListener("change",e=>{F[k]=e.target.checked;render()});
+
+function syncTheme(){const d=document.documentElement.classList.contains("td");const t=d?"Přepnout na světlý režim":"Přepnout na tmavý režim";$("theme").setAttribute("aria-label",t);$("theme").title=t;$("theme").setAttribute("aria-pressed",String(d))}
+$("theme").onclick=()=>{const r=document.documentElement,d=!r.classList.contains("td");r.classList.toggle("td",d);r.classList.toggle("tl",!d);try{localStorage.setItem("pnm.theme",d?"dark":"light")}catch(e){}syncTheme()};
+syncTheme();
+renderProfiles();renderGChips();render();loadSnapshot();connect();setupAI();
+}
+</script>
+</body>
+</html>
