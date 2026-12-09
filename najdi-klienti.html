@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>window.NK_API="/.netlify/functions/prover"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najdi klienty</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fresh, confident helper for freelancers hunting local clients; light, clean, a little playful.
+   IDEA: a 3D relief model of Czechia on the desk: you pick a place, the camera flies there and businesses that need you rise as columns.
+   PICTURE: interactive three.js model of the 14 regions beside the search form (drag to turn, click to pick a place).
+   COLOUR and TYPE: mint-white paper, deep green ink, emerald lead, lime highlight, warm amber for "medium"; Archivo + Instrument Sans.
+   LAYOUT: header, hero (copy + search card | 3D map), results (tiles + ranked table with contacts and message), my outreach history. */
+:root,:root[data-theme]{color-scheme:light!important;--bg:#F2F6F3;--paper:#FAFCFA;--card:#fff;--ink:#0E2B26;--mut:#56706A;--line:#D4E2DC;--em:#11795C;--em2:#0b5c46;--lime:#C6EF5B;--amber:#F5B84A;--soft:#E3F1EA}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)!important;color:var(--ink)}
+body{margin:0;font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;line-height:1.2;text-decoration:none}
+.btn.em{background:var(--em);border-color:var(--em);color:#fff;box-shadow:0 8px 20px -10px rgba(17,121,92,.7)}
+.btn.em:hover{background:var(--em2)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--paper)}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px/1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.logo svg{flex:none}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--em);color:#fff;font-size:12px}
+</style>
+<header class="top">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="9" fill="#11795C"/><path d="M9 21V14M15 21V9M21 21V16" stroke="#C6EF5B" stroke-width="3.2" stroke-linecap="round"/></svg>Najdi klienty</div>
+  <nav class="tnav" aria-label="Hlavní"><a href="#jak">Jak to funguje</a><a href="#results">Výsledky</a></nav>
+  <button class="btn sm" id="goHist" type="button">Moje oslovení <span class="count" id="histN">0</span></button>
+</header>
+
+<style>
+.hero{background:radial-gradient(1200px 500px at 85% 0%,#E1F4E9 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px;margin-bottom:16px;color:var(--mut)}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px var(--em)}
+.hero h1{font-size:clamp(36px,4.8vw,56px);line-height:1.03;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--em);text-decoration:underline;text-decoration-color:#F5B84A;text-decoration-thickness:.075em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.sub{font-size:18px;color:var(--mut);margin:0 0 22px;max-width:52ch}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 50px -30px rgba(14,43,38,.45);display:grid;gap:16px}
+.frow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.fl{display:grid;gap:6px;font-weight:700;font-size:14px}
+.fl input,.fl select{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);font-size:16px;font-weight:500}
+.fl input:focus,.fl select:focus{border-color:var(--em);outline:none}
+.ac{position:relative}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(14,43,38,.45);z-index:10;overflow:hidden;font-weight:500}
+.sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:10px 14px;text-align:left;font-size:15px}
+.sugg button small{color:var(--mut)}
+.sugg button[aria-selected=true],.sugg button:hover{background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:14px;padding:4px}
+.seg button{border:0;border-radius:10px;background:transparent;min-height:42px;padding:6px 4px;font-weight:700;font-size:14px;line-height:1.2;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(14,43,38,.15)}
+.factions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ck{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.ck input{width:18px;height:18px;accent-color:var(--em);margin:0}
+.dnote{font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.dnote b{color:var(--ink)}
+.linkb{border:0;background:none;padding:0;color:var(--em);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.stage{position:relative;aspect-ratio:1/0.92;width:100%;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#E6F3EC 0%,#F6FBF8 100%);border:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.stage canvas.hov{cursor:pointer}
+.mtip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%);z-index:2}
+.mchip{position:absolute;left:12px;top:12px;z-index:2;background:var(--ink);color:#fff;font-size:13.5px;padding:8px 14px;border-radius:999px;max-width:calc(100% - 200px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mchip b{font-family:Archivo,sans-serif;font-weight:800}
+.mlabel{position:absolute;pointer-events:none;background:var(--em);color:#fff;font:800 14px/1 Archivo,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;transform:translate(-50%,14px);box-shadow:0 6px 14px -6px rgba(14,43,38,.6);z-index:1}
+.mctl{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:2}
+.mctl button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);font-weight:700;font-size:13px}
+.mhint{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:var(--mut);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px;z-index:2}
+.mleg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:13.5px;font-weight:600;margin-top:10px;color:var(--mut)}
+.mleg i{display:inline-block;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin-right:8px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.fb2d{position:absolute;inset:0}.fb2d svg{width:100%;height:100%}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#offer{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.frow{grid-template-columns:minmax(0,1fr)}#offer{grid-template-columns:repeat(2,minmax(0,1fr))}.mhint{display:none}}
+</style>
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Najdi podniky, které <em>potřebují tvoji pomoc</em></h1>
+      <p class="sub">Vyber místo a obor. Aplikace projde podniky v okolí, zjistí, kdo nemá web nebo ho má slabý, seřadí je podle šance na zakázku a připraví ti zprávu na míru.</p>
+      <form class="form" id="form" novalidate>
+        <div class="frow">
+          <label class="fl ac">Kde hledáš<input id="town" autocomplete="off" placeholder="Začni psát obec nebo město" value="Brno" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div class="sugg" id="sugg" role="listbox" hidden></div></label>
+          <label class="fl">Okruh<select id="radius"><option value="3">do 3 km</option><option value="5" selected>do 5 km</option><option value="10">do 10 km</option><option value="20">do 20 km</option><option value="30">do 30 km</option><option value="50">do 50 km</option></select></label>
+        </div>
+        <div class="fl">Jaké podniky<div class="chips" id="groups"></div></div>
+        <div class="fl">Co nabízíš<div class="seg" id="offer" role="group" aria-label="Co nabízíš"></div></div>
+        <div class="factions">
+          <button class="btn em" type="submit">Najít podniky</button>
+          <label class="ck"><input type="checkbox" id="onlyContact" checked>jen s kontaktem</label>
+        </div>
+        <div class="dnote" id="dnote"></div>
+      </form>
+    </div>
+    <div>
+      <div class="stage" id="stage" role="img" aria-label="3D mapa Česka s vybraným místem a nalezenými podniky">
+        <div class="mctl"><button type="button" id="mAll">Celá ČR</button><button type="button" id="mHere">Na místo</button></div>
+        <div class="mleg"><span><i style="background:#11795C"></i>velká šance</span><span><i style="background:#F5B84A"></i>střední</span><span><i style="background:#E0533F"></i>malá</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{background:var(--paper);border-top:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:18px}
+.rhead h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.rhead h2 em{font-style:normal;color:var(--em)}
+.rhead p{margin:0;color:var(--mut)}
+.rhead select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;background:var(--card);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card);text-align:left;transition:transform .15s}
+.tile[aria-pressed=true]{border-color:var(--em);box-shadow:0 0 0 3px var(--lime)}
+.tile b{display:block;font:900 32px/1.1 Archivo,sans-serif}
+.tile span{font-size:14px;font-weight:600;color:var(--mut)}
+.t1 b{color:var(--em)}.t2 b{color:#2f8f6f}.t3 b{color:#c98a12}
+.table{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.th,.tr{display:grid;grid-template-columns:96px minmax(0,1.5fr) minmax(0,1.25fr) minmax(0,1fr) 118px;gap:14px;align-items:center;padding:12px 18px}
+.th{background:var(--soft);font-size:13px;font-weight:700;color:var(--mut)}
+.tr{border-top:1px solid var(--line)}
+.th+.tr{border-top:0}
+.tr:hover{background:#f7fbf9}
+.tr.open{background:#f3faf6}
+.chance{display:inline-grid;place-items:center;min-width:64px;padding:6px 10px;border-radius:14px;font:900 20px/1 Archivo,sans-serif}
+.chance small{display:block;font:600 11px/1.2 "Instrument Sans",sans-serif;margin-top:3px}
+.c-hi{background:var(--em);color:#fff}.c-mid{background:var(--amber);color:var(--ink)}.c-lo{background:#fbe1dc;color:#a8321f}
+.nm{font-weight:700;font-size:16.5px;line-height:1.3}
+.mt{font-size:14px;color:var(--mut)}
+.kit{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.kc{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:600;line-height:1;padding:3px 7px 3px 3px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);cursor:pointer}
+.kc i{font-style:normal;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-size:10px;font-weight:800;background:#E8ECEA;color:#6B7C77}
+.kc.k-ano{color:#0E5E47;border-color:#BFE3D3;background:#EEF8F3}.kc.k-ano i{background:#11795C;color:#fff}
+.kc.k-ne{color:#9A3324;border-color:#F3C9C1;background:#FDF1EE}.kc.k-ne i{background:#E0533F;color:#fff}
+.kc.k-mid{color:#8A5A0B;border-color:#F3DDB0;background:#FEF7E8}.kc.k-mid i{background:#F5B84A;color:#3B2A06}
+span.kc{cursor:default}
+.kc.man{box-shadow:inset 0 0 0 1px currentColor}
+.kc:hover{filter:brightness(.97)}.kc:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-bez{background:var(--ink);color:#fff}.b-soc{background:var(--lime);color:var(--ink)}.b-sab{background:#fdeac4;color:#7a4e00}.b-old{background:#fdf2dc;color:#7a4e00}.b-ok{background:var(--soft);color:var(--mut)}
+.new{background:var(--em);color:#fff;margin-left:6px}
+.wl{display:block;font-size:13px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}
+.ct{display:grid;gap:4px;font-size:14px}
+.ct button{border:0;background:none;padding:0;text-align:left;font-weight:600;text-decoration:underline dotted;text-underline-offset:3px;overflow-wrap:anywhere}
+.ct .none{color:var(--mut)}
+.why{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px;font-size:13px;font-weight:600}
+.why span::before{display:inline-block;width:14px;font-weight:800}
+.why .p{color:var(--em)}.why .p::before{content:"+"}.why .m{color:#b5402c}.why .m::before{content:"−"}.why .n{color:var(--mut)}.why .n::before{content:"·"}
+.how{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.how summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}
+.how p{margin:0 0 12px;color:var(--mut)}
+.done{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--em)}
+.msg{grid-column:1/-1;border:1.5px solid var(--em);border-radius:18px;padding:16px;background:var(--card);display:grid;gap:12px}
+.msg .seg{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
+.me{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.me input{min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--paper);font-size:15px}
+.mel{font-size:13px;font-weight:700;color:var(--mut)}
+.msg textarea{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);font-size:15px;line-height:1.55;resize:vertical;font-weight:400}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg select{min-height:38px;border:1.5px solid var(--line);border-radius:999px;padding:0 12px;background:var(--card);font-weight:600}
+.legal{font-size:13px;color:#6b4a00;background:#fdf2dc;border-radius:10px;padding:8px 12px}
+.mask{font-size:12.5px;color:var(--mut)}
+.more{margin-top:14px}
+.pickbar{margin:0 0 12px;padding:10px 16px;border-radius:14px;background:var(--lime);font-weight:600;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+@media(max-width:860px){.th{display:none}.tr{grid-template-columns:76px minmax(0,1fr);gap:8px 12px}.tr>.c3,.tr>.c4,.tr>.c5{grid-column:2}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.chance{min-width:56px;font-size:18px}.me{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(251,253,252,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.tnav{display:flex;gap:4px;margin-left:auto;margin-right:8px}
+.tnav a{padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mut);text-decoration:none}
+.tnav a:hover{background:var(--soft);color:var(--ink)}
+.hero{padding-top:clamp(36px,6vw,72px)!important;padding-bottom:clamp(36px,5vw,64px)!important}
+.hero .sub{font-size:19px;line-height:1.55}
+.stage{box-shadow:0 30px 70px -40px rgba(14,43,38,.55)}
+.mleg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;z-index:2;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);font-size:13px;white-space:nowrap}
+.mhint{left:auto;right:12px;bottom:auto;top:56px;font-size:12px}
+.feat{background:var(--ink);color:#fff;padding:30px 0}
+.feat .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.fi{display:flex;gap:14px;align-items:flex-start}
+.fic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--lime);color:var(--ink);font:900 17px/1 Archivo,sans-serif}
+.fi b{display:block;font:800 17px/1.25 Archivo,sans-serif;margin:2px 0 4px}
+.fi p{margin:0;color:#B9CCC6;font-size:15px;line-height:1.5}
+@media(max-width:820px){.tnav{display:none}.feat .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.mhint{display:none}}
+</style>
+<section class="feat" id="jak" aria-label="Jak to funguje">
+  <div class="wrap">
+    <div class="fi"><span class="fic">1</span><div><b>Vyber místo a obor</b><p>Obec, okruh a typ podniků, které chceš oslovit.</p></div></div>
+    <div class="fi"><span class="fic">2</span><div><b>Aplikace je ohodnotí</b><p>Zkontroluje web, e-shop, rezervace i sítě a dá každému šanci 0–100 s vysvětlením.</p></div></div>
+    <div class="fi"><span class="fic">3</span><div><b>Oslov ty nejlepší</b><p>Připraví zprávu na míru a hlídá, koho už jsi kontaktoval.</p></div></div>
+  </div>
+</section>
+<section class="res band" id="results">
+  <div class="wrap">
+    <div class="rhead"><div><h2 id="rTitle">Hledám…</h2><p id="rSub"></p></div><select id="sort" aria-label="Řazení"><option value="score">Řadit podle šance</option><option value="km">podle vzdálenosti</option><option value="name">podle názvu</option></select></div>
+    <details class="how" id="how"><summary>Jak počítáme šanci?</summary><p id="howText"></p></details>
+    <div class="tiles" id="tiles"></div>
+    <div class="pickbar" id="pickBar" hidden>Zobrazuju <b id="pickN"></b> podniků vybraných na mapě <button type="button" class="linkb" id="pickClear">Zobrazit všechny</button></div>
+    <div class="table" id="table"></div>
+    <button class="btn more" id="more" type="button" hidden></button>
+  </div>
+</section>
+
+<style>
+.hist .wrap{display:grid;gap:14px}
+.hist h2{font-size:clamp(26px,3vw,36px);margin:0;font-weight:900}
+.hlist{display:grid;gap:8px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.hrow select{min-height:40px;border:1.5px solid var(--line);border-radius:999px;padding:0 12px;background:var(--paper);font-weight:600}
+.foot{font-size:13px;color:var(--mut);padding:0 max(5vw,16px) 40px}
+</style>
+<section class="hist band" id="hist">
+  <div class="wrap">
+    <h2>Moje oslovení</h2>
+    <div class="hlist" id="hlist"></div>
+  </div>
+</section>
+<p class="foot wrap">Data o podnicích © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(14,43,38,.4);display:grid;place-items:center;padding:16px;z-index:30}
+.dlg{background:var(--paper);border-radius:22px;box-shadow:0 30px 60px -20px rgba(14,43,38,.5);width:min(580px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px;display:grid;gap:12px}
+.dlg h2{margin:0;font-size:26px;font-weight:900}
+.dlg p{margin:0;color:var(--mut);font-size:14.5px}
+.dacts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.prog{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--em);transition:width .2s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:40}
+
+.fl{gap:9px;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.005em}
+.fl input,.fl select{border-color:#C9D6D1;font-weight:600}
+.chip{min-height:40px;font-size:15px;font-weight:700;color:var(--ink);border-color:#C9D6D1;background:#fff}
+.chip:hover{border-color:var(--em)}
+.chip[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.seg{display:flex;gap:4px;background:#E3ECE8;border-radius:14px;padding:4px;max-width:none}
+.seg button{flex:1 1 0;min-width:min-content;min-height:46px;padding:6px 10px;font-size:14.5px;font-weight:700;color:var(--ink);background:transparent;border:0;border-radius:10px;overflow-wrap:normal;hyphens:none}
+.seg button:hover{background:rgba(255,255,255,.6)}
+.seg button[aria-pressed=true]{background:var(--em);color:#fff;box-shadow:0 3px 10px -3px rgba(17,121,92,.6)}
+.kit{gap:6px}
+.kc{font-size:13.5px;font-weight:800;padding:5px 12px 5px 5px;gap:6px;border:0;color:var(--ink);background:#E1E8E5}
+.kc i{width:19px;height:19px;font-size:11px;background:#fff;color:#5E716B}
+.kc.k-ano{background:#11795C;color:#fff}.kc.k-ano i{background:#fff;color:#11795C}
+.kc.k-ne{background:#C9412C;color:#fff}.kc.k-ne i{background:#fff;color:#C9412C}
+.kc.k-mid{background:#F2AE33;color:#2E2205}.kc.k-mid i{background:#fff;color:#B07510}
+.kc.man{box-shadow:0 0 0 2px #fff,0 0 0 3.5px currentColor}
+.kc.k-ano.man{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #11795C}.kc.k-ne.man{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C9412C}
+@media(max-width:560px){.seg{flex-wrap:wrap}.seg button{flex:1 1 40%}}
+
+.nmb{all:unset;cursor:pointer;font:inherit;font-weight:800;font-size:17px;color:var(--ink)}.nmb:hover{color:var(--em);text-decoration:underline;text-underline-offset:3px}.nmb:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:4px}
+.c5{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.btn.ghost2{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn.ghost2:hover{border-color:var(--em)}
+body.noscroll{overflow:hidden}
+.detwrap{position:fixed;inset:0;z-index:60}
+.detbg{position:absolute;inset:0;background:rgba(14,43,38,.38);backdrop-filter:blur(2px)}
+.det{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--paper);overflow:auto;padding:26px 28px 32px;box-shadow:-30px 0 60px -30px rgba(14,43,38,.5);outline:none}
+.dhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dk{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--em)}
+.det h3{font:900 28px/1.1 Archivo,sans-serif;margin:4px 0 6px;letter-spacing:-.02em}
+.dm{margin:0;color:var(--mut);font-size:14.5px}
+.dx{border:1px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;font-size:24px;line-height:1;flex:none}
+.dscore{display:flex;gap:14px;align-items:center;margin:18px 0 6px;padding:14px 16px;border-radius:18px;color:#fff}
+.dscore.c-hi{background:#11795C}.dscore.c-mid{background:#F5B84A;color:#2E2205}.dscore.c-lo{background:#C9412C}
+.dscore b{font:900 42px/1 Archivo,sans-serif}.dscore strong{display:block;font-size:17px}.dscore span{font-size:14px;opacity:.9}
+.det section{margin-top:22px}
+.det h4{margin:0 0 10px;font:800 16px/1.2 Archivo,sans-serif}
+.dwhy{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.dwhy li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.dwhy li:first-child{border-top:0}.dwhy li b{font-variant-numeric:tabular-nums}
+.dwhy li.p b{color:#11795C}.dwhy li.m b{color:#C9412C}.dwhy li.n{color:var(--mut)}
+.dnote2{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+.diss,.dgood{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.diss li,.dgood li{position:relative;padding:9px 12px 9px 36px;border-radius:12px;font-size:14.5px;line-height:1.45}
+.diss li{background:#FDF1EE}.diss li:before{content:"!";position:absolute;left:11px;top:9px;width:17px;height:17px;border-radius:50%;background:#C9412C;color:#fff;font:800 11px/17px system-ui;text-align:center}
+.dgood{margin-top:6px}.dgood li{background:#EEF8F3}.dgood li:before{content:"✓";position:absolute;left:11px;top:9px;width:17px;height:17px;border-radius:50%;background:#11795C;color:#fff;font:800 10px/17px system-ui;text-align:center}
+.doff{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.doff li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.doff li.top{border-color:#11795C;box-shadow:0 0 0 1px #11795C inset}
+.doff .ds{flex:none;min-width:44px;text-align:center;padding:6px 0;border-radius:10px;font:900 18px/1 Archivo,sans-serif;color:#fff}
+.ds.c-hi{background:#11795C}.ds.c-mid{background:#F5B84A;color:#2E2205}.ds.c-lo{background:#C9412C}
+.doff li>div{flex:1;min-width:0;text-align:left;display:block}.doff b{display:block;font-size:15px}.doff b em{font-style:normal;color:var(--mut);font-weight:600}.doff span{font-size:13.5px;color:var(--mut)}
+.dtip{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14.5px}
+.dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dact .btn{min-height:42px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--em);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<div class="ov" id="dataOv" hidden>
+  <div class="dlg" role="dialog" aria-labelledby="dataH">
+    <h2 id="dataH">Data podniků</h2>
+    <p>Nahraj podniky.json a klidně i nove_mapa.json z Radaru podniků. Nejdřív se načtou jen do tohoto prohlížeče.</p>
+    <input type="file" id="files" accept=".json,application/json" multiple class="chip" style="min-height:48px;padding:8px">
+    <p id="dataMsg"></p>
+    <div id="saveBox" hidden style="display:grid;gap:8px">
+      <p><b>Uložit do databáze aplikace:</b> data pak uvidíš na každém zařízení. Návštěvníci z portfolia uvidí podniky, ale telefony a e-maily budou mít částečně skryté.</p>
+      <button class="btn em" type="button" id="saveDb">Uložit do databáze aplikace</button>
+      <div class="prog" id="prog" hidden><i></i></div>
+    </div>
+    <div class="dacts"><button class="btn sm" type="button" id="useDemo">Použít ukázková data</button><button class="btn sm em" type="button" id="dataClose">Hotovo</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const use=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* ---------- categories ---------- */
+const GROUPS={gastro:"Restaurace a kavárny",ubyt:"Ubytování",krasa:"Krása a vlasy",auto:"Auta",obchod:"Obchody",sluzby:"Služby a řemesla",sport:"Sport a volný čas"};
+const T={restaurant:["gastro","Restaurace"],pub:["gastro","Hospoda"],cafe:["gastro","Kavárna"],fast_food:["gastro","Bistro"],bar:["gastro","Bar"],biergarten:["gastro","Pivní zahrádka"],ice_cream:["gastro","Zmrzlina"],confectionery:["gastro","Cukrárna"],
+ hotel:["ubyt","Hotel"],guest_house:["ubyt","Penzion"],hostel:["ubyt","Hostel"],motel:["ubyt","Motel"],apartment:["ubyt","Apartmány"],chalet:["ubyt","Chata"],camp_site:["ubyt","Kemp"],
+ hairdresser:["krasa","Kadeřnictví"],beauty:["krasa","Kosmetika"],cosmetics:["krasa","Kosmetika"],massage:["krasa","Masáže"],tattoo:["krasa","Tetování"],nail_salon:["krasa","Nehty"],
+ car_repair:["auto","Autoservis"],car:["auto","Autosalon"],tyres:["auto","Pneuservis"],car_parts:["auto","Autodíly"],car_wash:["auto","Myčka"],motorcycle:["auto","Motorky"],
+ fitness_centre:["sport","Fitness"],sports_centre:["sport","Sportovní areál"],sports:["obchod","Sportovní potřeby"],swimming_pool:["sport","Bazén"],dance:["sport","Taneční studio"],
+ bakery:["obchod","Pekárna"],butcher:["obchod","Řeznictví"],florist:["obchod","Květinářství"],clothes:["obchod","Oblečení"],shoes:["obchod","Obuv"],wine:["obchod","Vinotéka"],jewelry:["obchod","Klenotnictví"],optician:["obchod","Optika"],pet:["obchod","Chovatelské potřeby"],bicycle:["obchod","Kola"],electronics:["obchod","Elektro"],gift:["obchod","Dárky"],books:["obchod","Knihy"],toys:["obchod","Hračky"],furniture:["obchod","Nábytek"],hardware:["obchod","Železářství"],doityourself:["obchod","Hobby"],garden_centre:["obchod","Zahradnictví"],convenience:["obchod","Smíšené zboží"],alcohol:["obchod","Alkohol"],chemist:["obchod","Drogerie"],
+ veterinary:["sluzby","Veterina"],laundry:["sluzby","Prádelna"],dry_cleaning:["sluzby","Čistírna"],photo:["sluzby","Fotograf"],travel_agency:["sluzby","Cestovní kancelář"],estate_agent:["sluzby","Reality"],company:["sluzby","Firma"],insurance:["sluzby","Pojišťovna"]};
+const CATG={shop:["obchod","Obchod"],craft:["sluzby","Řemeslo"],office:["sluzby","Kancelář"],tourism:["ubyt","Turismus"],leisure:["sport","Volný čas"],amenity:["sluzby","Služby"]};
+const SKIP=/^(kindergarten|school|college|university|government|townhall|police|fire_station|post_office|place_of_worship|library|social_facility|doctors|dentist|clinic|hospital|pharmacy|bank|atm|fuel|parking|community_centre|childcare|prison|courthouse|grave_yard|toilets|recycling|charging_station)$/;
+const CHAIN=/lidl|albert|billa|penny|kaufland|tesco|globus|\bcoop\b|hruška|\bdm\b|rossmann|teta|benu|dr\.? ?max|mcdonald|kfc|shell|\bomv\b|\bmol\b|benzina|čsob|spořitelna|komerční banka|raiffeisen|moneta|air bank|\bfio\b|pepco|tedi|action|\bkik\b|takko|deichmann|\bccc\b|tchibo|\bo2\b|vodafone|t-mobile|česká pošta|zásilkovna|\bppl\b|alza|datart|\bokay\b|uniqa|kooperativa|allianz|generali|starbucks|costa coffee|expert/i;
+function cls(b){const t=T[b.type];if(t)return t;if(b.type&&SKIP.test(b.type))return null;return CATG[b.cat]||null}
+
+/* ---------- web status & opportunity ---------- */
+const WS={bez:["Bez webu","b-bez"],soc:["Jen sociální síť","b-soc"],sab:["Web na šabloně","b-sab"],old:["Starší web","b-old"],ok:["Má web","b-ok"]};
+function webStatus(w){if(!w)return"bez";const u=w.toLowerCase();
+  if(/facebook\.com|fb\.com|instagram\.com|tiktok\.com/.test(u))return"soc";
+  if(/webnode|wixsite|wix\.com|estranky|webgarden|blogspot|sweb\.cz|wz\.cz|mozello|weebly|jimdo|websnadno|sites\.google|webmium|ic\.cz|g6\.cz|unas\.cz|xf\.cz/.test(u))return"sab";
+  if(/^http:\/\//.test(u))return"old";return"ok"}
+const OFFERS={web:"Nový web",rez:"Rezervace online",shop:"E-shop",soc:"Sociální sítě",sw:"Software na míru"};
+const SWT=/^(car_repair|tyres|guest_house|hotel|hostel|restaurant|fitness_centre|sports_centre|beauty|hairdresser|veterinary|laundry|dry_cleaning|company|travel_agency|estate_agent|photo|bakery|butcher)$/;
+const REZ=/^(hairdresser|beauty|cosmetics|massage|tattoo|nail_salon|guest_house|hotel|hostel|motel|apartment|chalet|camp_site|restaurant|car_repair|tyres|fitness_centre|sports_centre|veterinary|dance|car_wash|photo)$/;
+const SOCT=/^(cafe|restaurant|pub|bar|fast_food|bakery|confectionery|ice_cream|florist|clothes|shoes|beauty|hairdresser|cosmetics|nail_salon|tattoo|fitness_centre|wine|jewelry|gift|guest_house|hotel|butcher)$/;
+const STT={bez:"nemá vlastní web",soc:"má jen Facebook nebo Instagram",sab:"web na šabloně (Webnode, Wix…)",old:"web bez HTTPS, nejspíš starší",ok:"už má vlastní web"};
+function withKit(list,v){if(v&&typeof v==="object")for(const b of list){const k=v[b.id];if(typeof k==="string"&&/^[an?]{4}$/.test(k))b.kit=k}return list}
+const KI={soc:0,shop:1,rez:2,sw:3};
+const KL={soc:"sociální sítě",shop:"e-shop",rez:"online rezervace",sw:"vlastní software"};
+const KIT=[["soc","Sítě"],["shop","E-shop"],["rez","Rezervace"],["sw","Software"]];
+const KITN={web:"vlastní web",soc:"sociální sítě",shop:"e-shop",rez:"online rezervace",sw:"vlastní software"};
+const RZU=/reservio|bookio|reservanto|noona|rezervace|rezervuj|booking\.com|bookingsystem|myfox|simplybook|calendly/i,SHU=/shop|obchod|e-?shop|shoptet|upgates|eshop-rychle/i;
+function have(b,k){const m=S.mk[b.id]&&S.mk[b.id][k];if(m)return[m,1];if(k!=="web"&&b.kit){const c=b.kit[KI[k]];if(c==="a")return["ano",2];if(c==="n")return["ne",2]}const st=b.ws,u=b.web||"";
+  if(k==="web")return[st==="bez"||st==="soc"?"ne":"ano",0];
+  if(k==="soc")return[st==="soc"?"ano":"?",0];
+  if(k==="shop")return[SHU.test(u)?"ano":st==="bez"||st==="soc"?"ne":"?",0];
+  if(k==="rez")return[RZU.test(u)?"ano":st==="bez"||st==="soc"?"ne":"?",0];
+  return[st==="bez"||st==="soc"?"ne":"?",0]}
+const KTIP={ano:"má",ne:"nemá","?":"nevíme"};
+const WCH={bez:["Bez webu","ne"],soc:["Jen sociální síť","mid"],sab:["Web na šabloně","mid"],old:["Starší web","mid"],ok:["Má vlastní web","ano"]};
+function kitHtml(b){const ks=Object.keys(OFFERS).filter(o=>S.offers.has(o));return '<div class="kit">'+ks.map(k=>{if(k==="web"){const [t,c]=WCH[b.ws];return '<span class="kc k-'+c+'" title="Web: '+esc(STT[b.ws])+'"><i>'+(c==="ano"?"✓":c==="ne"?"✕":"!")+'</i>'+t+'</span>'}
+  const l=KIT.find(x=>x[0]===k)[1];const [v,m]=have(b,k);
+  return '<button type="button" class="kc k-'+(v==="?"?"q":v)+(m===1?' man':'')+'" data-mk="'+esc(b.id)+'" data-k="'+k+'" title="'+esc(l+": "+KTIP[v]+(m===1?" (označil jsi ty)":m===2?" (zjištěno z webu podniku)":v==="?"?(b.web?" – web podniku se nepodařilo projít":" – podnik nemá web, sítě se nedají spolehlivě dohledat"):" (podle odkazu v datech)")+". Klikni a označ sám: má → nemá → zpět automaticky.")+'"><i>'+(v==="ano"?"✓":v==="ne"?"✕":"?")+'</i>'+(v==="ano"?"Má "+KL[k]:v==="ne"?"Nemá "+KL[k]:KL[k][0].toUpperCase()+KL[k].slice(1)+": nezjištěno")+'</button>'}).join("")+'</div>'}
+const FIT={
+ sw:{car_repair:[62,"autoservis: evidence zakázek, historie vozů a objednávky termínů"],tyres:[58,"pneuservis: objednávky přezutí a uskladnění pneu"],car_wash:[34,"myčka: maximálně věrnostní karty, jinak malá potřeba"],car:[48,"autosalon: evidence vozů a zájemců"],car_parts:[44,"autodíly: sklad a objednávky dílů"],motorcycle:[44,"motorky: servis a sklad"],
+  hotel:[62,"hotel: rezervace pokojů, obsazenost a fakturace"],guest_house:[58,"penzion: rezervace pokojů a přehled obsazenosti"],hostel:[52,"hostel: rezervace lůžek"],motel:[52,"motel: rezervace a obsazenost"],apartment:[46,"apartmány: kalendář obsazenosti"],chalet:[36,"chata: stačí jednoduchý kalendář"],camp_site:[44,"kemp: rezervace míst"],
+  restaurant:[50,"restaurace: objednávky, rozvoz, sklad surovin"],pub:[36,"hospoda: hlavně pokladna, vlastní software málokdy"],cafe:[34,"kavárna: většinou stačí pokladna"],fast_food:[42,"bistro: objednávky a rozvoz"],bar:[28,"bar: vlastní software skoro nepotřebuje"],biergarten:[22,"sezónní zahrádka: software nepotřebuje"],ice_cream:[22,"zmrzlinárna: software nepotřebuje"],confectionery:[44,"cukrárna: objednávky dortů a zakázek"],
+  hairdresser:[50,"kadeřnictví: kalendář klientů a připomínky termínů"],beauty:[52,"kosmetika: kalendář klientů a karty ošetření"],cosmetics:[46,"kosmetika: kalendář klientů"],massage:[48,"masáže: kalendář a permanentky"],tattoo:[42,"tetování: termíny a zálohy"],nail_salon:[46,"nehty: kalendář klientek"],
+  fitness_centre:[58,"fitko: permanentky, vstupy a členství"],sports_centre:[56,"sportovní areál: rezervace kurtů a sálů"],swimming_pool:[46,"bazén: vstupy a permanentky"],dance:[50,"taneční studio: kurzy, přihlášky a platby"],
+  bakery:[48,"pekárna: objednávky pro firmy a plánování výroby"],butcher:[42,"řeznictví: objednávky a sklad"],florist:[44,"květinářství: objednávky kytic a rozvoz"],wine:[36,"vinotéka: sklad, víc ale e-shop"],clothes:[30,"oblečení: stačí pokladna nebo e-shop"],shoes:[30,"obuv: stačí pokladna nebo e-shop"],jewelry:[34,"klenotnictví: zakázky a opravy"],optician:[50,"optika: karty klientů a zakázky brýlí"],pet:[30,"chovatelské potřeby: stačí pokladna"],bicycle:[48,"kola: servisní zakázky a sklad"],electronics:[44,"elektro: opravy a reklamace"],gift:[22,"dárky: software nepotřebuje"],books:[24,"knihy: stačí pokladna"],toys:[22,"hračky: stačí pokladna"],furniture:[46,"nábytek: zakázky na míru a dodávky"],hardware:[36,"železářství: sklad"],doityourself:[36,"hobby: sklad"],garden_centre:[38,"zahradnictví: sezónní objednávky"],convenience:[20,"smíšené zboží: vlastní software nepotřebuje"],alcohol:[22,"prodejna alkoholu: stačí pokladna"],chemist:[20,"drogerie: většinou řetězec s vlastním systémem"],
+  veterinary:[60,"veterina: karty zvířat, očkování a objednávky"],laundry:[48,"prádelna: evidence zakázek"],dry_cleaning:[48,"čistírna: evidence zakázek"],photo:[44,"fotograf: zakázky a galerie pro klienty"],travel_agency:[50,"cestovka: zájezdy a rezervace"],estate_agent:[50,"reality: nabídky a zájemci"],company:[38,"firma: záleží na velikosti, často už mají vlastní systém"],insurance:[16,"pojišťovna: má systém od centrály"]},
+ rez:{hairdresser:[64,"kadeřnictví: klienti se objednávají na čas"],beauty:[64,"kosmetika: objednávky na čas"],cosmetics:[60,"kosmetika: objednávky na čas"],massage:[62,"masáže: objednávky na čas"],nail_salon:[62,"nehty: objednávky na čas"],tattoo:[52,"tetování: termíny dopředu"],
+  hotel:[60,"hotel: rezervace pokojů online"],guest_house:[62,"penzion: rezervace pokojů online"],hostel:[56,"hostel: rezervace lůžek"],motel:[52,"motel: rezervace pokojů"],apartment:[58,"apartmány: rezervace termínů"],chalet:[54,"chata: rezervace termínů"],camp_site:[50,"kemp: rezervace míst"],
+  restaurant:[46,"restaurace: rezervace stolů, hlavně o víkendech"],pub:[24,"hospoda: stoly se rezervují málokdy"],cafe:[22,"kavárna: rezervace skoro nikdo nedělá"],bar:[22,"bar: rezervace málokdy"],
+  car_repair:[56,"autoservis: objednání do servisu"],tyres:[60,"pneuservis: objednání na přezutí"],car_wash:[34,"myčka: většinou bez objednání"],
+  fitness_centre:[50,"fitko: lekce a trenéři"],sports_centre:[60,"sportovní areál: rezervace kurtů a sálů"],swimming_pool:[34,"bazén: hlavně volný vstup"],dance:[52,"taneční studio: přihlášky na lekce"],veterinary:[56,"veterina: objednání na vyšetření"],photo:[48,"fotograf: termíny focení"],optician:[44,"optika: objednání na měření zraku"],bicycle:[38,"kola: objednání do servisu"]},
+ shop:{bakery:[50,"pekárna: objednávky pečiva a dortů"],butcher:[48,"řeznictví: objednávky masa a balíčky"],florist:[56,"květinářství: kytice s doručením"],wine:[60,"vinotéka: víno se online prodává dobře"],clothes:[62,"oblečení: typický online prodej"],shoes:[58,"obuv: typický online prodej"],jewelry:[56,"šperky: dobře se prodávají online"],optician:[34,"optika: brýle se kupují hlavně osobně"],pet:[52,"chovatelské potřeby: krmivo se objednává online"],bicycle:[50,"kola a doplňky: online prodej"],electronics:[46,"elektro: velká konkurence velkých e-shopů"],gift:[52,"dárky: online prodej"],books:[40,"knihy: velká konkurence"],toys:[50,"hračky: online prodej"],furniture:[46,"nábytek: online katalog a objednávky"],hardware:[30,"železářství: spíš osobní nákup"],doityourself:[32,"hobby: spíš osobní nákup"],garden_centre:[44,"zahradnictví: sezónní online objednávky"],convenience:[16,"smíšené zboží: e-shop nedává smysl"],alcohol:[40,"alkohol: online prodej omezený"],chemist:[18,"drogerie: většinou řetězec"],sports:[54,"sportovní potřeby: online prodej"],confectionery:[50,"cukrárna: objednávky dortů online"],car_parts:[54,"autodíly: díly se hledají online"],tyres:[46,"pneu: online objednávky"],motorcycle:[42,"motorky a doplňky: online prodej"],cosmetics:[46,"kosmetika: prodej produktů"]},
+ soc:{cafe:[64,"kavárna: fotky jídla a atmosféry fungují"],restaurant:[60,"restaurace: denní menu a akce"],pub:[46,"hospoda: akce a zápasy"],bar:[54,"bar: akce a večery"],fast_food:[54,"bistro: jídlo a akce"],bakery:[52,"pekárna: novinky z pece"],confectionery:[62,"cukrárna: dorty jsou na sítích vidět"],ice_cream:[56,"zmrzlina: sezóna a novinky"],florist:[62,"květiny: vizuální obor"],clothes:[62,"oblečení: ukázky kolekcí"],shoes:[52,"obuv: ukázky zboží"],beauty:[62,"kosmetika: výsledky před a po"],hairdresser:[62,"kadeřnictví: ukázky střihů"],cosmetics:[56,"kosmetika: produkty a výsledky"],nail_salon:[64,"nehty: ukázky prací"],tattoo:[64,"tetování: portfolio prací"],fitness_centre:[58,"fitko: motivace a lekce"],wine:[50,"vinotéka: degustace a akce"],jewelry:[54,"šperky: vizuální obor"],gift:[48,"dárky: ukázky zboží"],guest_house:[48,"penzion: fotky okolí a pokojů"],hotel:[50,"hotel: fotky a akce"],butcher:[40,"řeznictví: akce a speciality"],dance:[56,"taneční studio: videa z lekcí"],photo:[58,"fotograf: portfolio"],car_repair:[24,"autoservis: sítě moc nepomůžou"],car_wash:[30,"myčka: sítě moc nepomůžou"],insurance:[14,"pojišťovna: sítě řeší centrála"],chemist:[16,"drogerie: sítě řeší řetězec"]}};
+function fit(o,b){const f=FIT[o]&&FIT[o][b.type];return f||null}
+function rate(b,offer){const st=b.ws,why=[];let s=0;const add=(t,p,k)=>{why.push([t,p,k]);s+=p};
+  const good=st!=="ok";
+  if(offer==="web"){add(STT[st],{bez:90,soc:82,sab:68,old:56,ok:18}[st],good?"p":"m")}
+  else if(offer==="rez"){const f=fit("rez",b);f?add(f[1],f[0],f[0]>=45?"p":"m"):REZ.test(b.type)?add("obor, kde se online rezervace hodí",58,"p"):add("obor, kde se online rezervace moc nepoužívají",18,"m");add(STT[st],{bez:16,soc:12,sab:8,old:6,ok:0}[st],good?"p":"n")}
+  else if(offer==="shop"){const f=fit("shop",b);f?add(f[1],f[0],f[0]>=45?"p":"m"):b.cat==="shop"||/^(bakery|butcher|florist|wine|confectionery)$/.test(b.type)?add("prodává zboží, e-shop dává smysl",56,"p"):add("spíš služba než obchod",16,"m");add(STT[st],{bez:16,soc:12,sab:8,old:5,ok:0}[st],good?"p":"n")}
+  else if(offer==="soc"){const f=fit("soc",b);f?add(f[1],f[0],f[0]>=45?"p":"m"):SOCT.test(b.type)?add("obor, kterému sociální sítě hodně pomáhají",60,"p"):add("obor, kde sítě tolik nepomůžou",24,"m");st==="soc"?add("sociální síť už má",-14,"m"):add(STT[st],{bez:14,sab:6,old:6,ok:2}[st],st==="ok"?"n":"p")}
+  else{const f=fit("sw",b);f?add(f[1],f[0],f[0]>=45?"p":"m"):SWT.test(b.type)||b.cat==="craft"||b.cat==="office"?add("obor, kde se hodí evidence zakázek a objednávky",56,"p"):add("menší potřeba vlastního softwaru",28,"m");st==="ok"?(f&&f[0]<40?0:add("má vlastní web, digitál mu není cizí",10,"p")):add(STT[st],{bez:0,soc:2,sab:6,old:8}[st],"n")}
+  if(offer!=="web"){const [v,m]=have(b,offer);if(v==="ano")add("už má "+KITN[offer]+(m?" (ověřeno)":""),m?-45:-30,"m");else if(v==="ne"&&m&&!(fit(offer,b)&&fit(offer,b)[0]<40))add("ověřeno, že nemá "+KITN[offer],8,"p")}
+  if(offer==="web"&&b._chk&&b._chk.issues){const n=b._chk.issues.filter(x=>!/sociální|Facebook/.test(x)).length;if(n)add("na webu jsme našli "+n+(n===1?" nedostatek":n<5?" nedostatky":" nedostatků"),Math.min(12,n*4),"p")}
+  if(b.phone)add("má telefon",4,"p");if(b.mail)add("má e-mail",4,"p");if(!b.phone&&!b.mail)add("chybí telefon i e-mail",-10,"m");if(b.fresh)add("nově otevřený podnik",6,"p");
+  return{s:clamp(Math.round(s),3,98),why}}
+function score(b,offer){return rate(b,offer).s}
+function rateAll(b){let best=null;for(const o of S.offers){const r=rate(b,o);r.o=o;if(!best||r.s>best.s)best=r}
+  if(S.offers.size>1)best.why.unshift(["nejvíc se hodí: "+OFFERS[best.o],0,"n"]);return best}
+const offNames=()=>[...S.offers].map(o=>OFFERS[o]).join(" + ");
+const HOW={web:"Základ dává stav webu: bez webu 90 bodů, jen Facebook nebo Instagram 82, web na šabloně (Webnode, Wix…) 68, starší web bez HTTPS 56, vlastní web 18.",
+ rez:"Každý obor má vlastní hodnocení: kde se objednává na čas (kadeřnictví, kosmetika, penziony, pneuservis) až 64 bodů, restaurace 46, kavárny a hospody kolem 23, ostatní 18. K tomu podle webu: bez webu +16, jen sociální síť +12, šablona +8, starší web +6.",
+ shop:"Každý obor má vlastní hodnocení: oblečení, víno nebo květiny až 62 bodů, pekárny a řeznictví kolem 50, železářství 30, smíšené zboží a drogerie pod 20, služby 16. K tomu podle webu: bez webu +16, jen sociální síť +12, šablona +8, starší web +5.",
+ soc:"Každý obor má vlastní hodnocení: vizuální obory (kavárny, cukrárny, salony, nehty, tetování, květiny) až 64 bodů, hospody 46, autoservisy 24, pojišťovny a drogerie kolem 15. Bez webu +14, šablona nebo starší web +6, kdo už sociální síť má, −14.",
+ sw:"Každý obor má vlastní hodnocení podle toho, k čemu by mu software byl: autoservis, hotel, veterina nebo fitko až 62 bodů, kadeřnictví nebo pekárna kolem 50, hospoda nebo kavárna kolem 35, smíšené zboží nebo drogerie jen 20. Proč, vidíš u každého podniku v důvodech. Kdo má vlastní web, je zvyklý na digitál: +10, starší web +8, šablona +6."};
+const lvl=s=>s>=75?["c-hi","velká"]:s>=50?["c-mid","střední"]:["c-lo","malá"];
+
+/* ---------- state & data ---------- */
+const S={mk:{},all:[],towns:[],src:"demo",srcInfo:"",offer:"web",offers:new Set(["web"]),groups:new Set(["gastro","ubyt","krasa","auto"]),last:null,shown:25,open:null,tile:null,
+  sign:{name:"",phone:"",mail:"",web:""},hist:{},db:null,uid:null,owner:false,pending:null};
+function parse(rows,freshAll){return rows.filter(r=>Array.isArray(r)&&r.length>=11&&r[1]&&isFinite(r[4])&&isFinite(r[5])).map(r=>{
+  const b={id:String(r[0]),name:String(r[1]).slice(0,120),type:String(r[2]||""),cat:String(r[3]||""),lat:+r[4],lon:+r[5],town:String(r[6]||"").slice(0,80),addr:String(r[7]||"").slice(0,120),web:String(r[8]||"").slice(0,200),mail:String(r[9]||"").split(";")[0].trim().slice(0,120),phone:String(r[10]||"").split(";")[0].trim().slice(0,40),fresh:freshAll?!!r[11]:r[11]===1,kit:typeof r[12]==="string"&&/^[an?]{4}$/.test(r[12])?r[12]:""};
+  const c=cls(b);if(!c||CHAIN.test(b.name))return null;b.g=c[0];b.lab=c[1];b.ws=webStatus(b.web);return b}).filter(Boolean)}
+const pack=b=>[b.id,b.name,b.type,b.cat,b.lat,b.lon,b.town,b.addr,b.web,b.mail,b.phone,b.fresh?1:0,b.kit||""];
+function buildTowns(){const m=new Map();for(const b of S.all){if(!b.town)continue;const k=norm(b.town);const t=m.get(k)||{name:b.town,lat:0,lon:0,n:0};t.lat+=b.lat;t.lon+=b.lon;t.n++;m.set(k,t)}
+  S.towns=[...m.values()].map(t=>({name:t.name,lat:t.lat/t.n,lon:t.lon/t.n,n:t.n})).sort((a,b)=>b.n-a.n);
+}
+function setData(list,src,info){const seen=new Set();S.all=list.filter(b=>!seen.has(b.id)&&seen.add(b.id));S.src=src;S.srcInfo=info;applyAllChk();buildTowns();
+  const n=S.all.length.toLocaleString("cs-CZ");
+  $("dnote").innerHTML=(src==="full"?'Data: <b>'+n+' podniků</b> z jižní a střední Moravy (OpenStreetMap).':src==="demo"?'Ukázková data: <b>'+n+' podniků</b> z okolí Boskovic (OpenStreetMap).':src==="db"?'Databáze aplikace: <b>'+n+' podniků</b>'+(info?' · '+esc(info):''):'Tvoje data v tomto prohlížeči: <b>'+n+' podniků</b>')
+    +(src!=="full"&&(S.owner||src!=="db")?' <button type="button" class="linkb" id="openData">'+(src==="demo"?'Nahrát vlastní data':'Změnit data')+'</button>':'');
+  const od=$("openData");if(od)od.onclick=()=>{$("dataMsg").textContent="";$("saveBox").hidden=!(S.pending&&S.owner&&S.db);$("dataOv").hidden=false}}
+function km(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function findTown(q){const k=norm(q);if(!k)return null;return S.towns.find(t=>norm(t.name)===k)||S.towns.find(t=>norm(t.name).startsWith(k))}
+const masked=()=>S.src==="db"&&!S.owner;
+const mPhone=p=>masked()?String(p).replace(/\d(?=(?:\D*\d){3})/g,(d,i)=>i<5?d:"•"):p;
+const mMail=m=>masked()?String(m).replace(/^[^@]+/,s=>s[0]+"•••"):m;
+
+/* ---------- search ---------- */
+function search(scroll){
+  const t=findTown($("town").value),R=+$("radius").value,only=$("onlyContact").checked;
+  if(!t){S.last=null;$("rTitle").textContent="Tohle místo v datech nemám";$("rSub").textContent="Zkus jinou obec nebo větší město. Nabídka se ukáže při psaní, nebo klikni do mapy.";$("tiles").innerHTML="";$("table").innerHTML='<div class="empty">Žádné výsledky.</div>';$("more").hidden=true;Map3D.show(null,R,[],true);return}
+  const rows=[];for(const b of S.all){if(!S.groups.has(b.g))continue;if(only&&!b.phone&&!b.mail&&!b.web)continue;const d=km(t.lat,t.lon,b.lat,b.lon);if(d>R)continue;const rt=rateAll(b);rows.push({b,d,s:rt.s,why:rt.why,o:rt.o})}
+  S.last={t,R,rows};S.pick=null;S.shown=25;S.open=null;S.tile=null;render();Map3D.show(t,R,rows,!!S.booted);S.booted=true;
+  if(scroll)$("results").scrollIntoView({behavior:RM?"auto":"smooth"});
+}
+function render(){
+  if(!S.last)return;const {t,R,rows}=S.last;const sort=$("sort").value;
+  const list=rows.filter(r=>!S.pick||S.pick.has(r.b.id)).filter(r=>!S.tile||(S.tile==="mail"?r.b.mail:S.tile==="sab"?(r.b.ws==="sab"||r.b.ws==="old"):r.b.ws===S.tile)).sort(sort==="km"?(a,b)=>a.d-b.d:sort==="name"?(a,b)=>a.b.name.localeCompare(b.b.name,"cs"):(a,b)=>b.s-a.s||a.d-b.d);
+  $("rTitle").innerHTML='V okolí obce '+esc(t.name)+' je <em>'+rows.length+' podniků</em>';
+  $("rSub").textContent="Okruh "+R+" km · nabízíš: "+offNames()+" · seřazeno "+({score:"podle šance, že tvoji nabídku potřebují",km:"podle vzdálenosti",name:"podle názvu"})[sort]+(masked()?" · kontakty jsou v ukázce částečně skryté":"");
+  const c=k=>rows.filter(r=>r.b.ws===k).length;
+  const tiles=[["bez","t1",c("bez"),"bez webu"],["soc","t2",c("soc"),"jen Facebook nebo Instagram"],["sab","t3",c("sab")+c("old"),"web na šabloně nebo starší"],["mail","t4",rows.filter(r=>r.b.mail).length,"s e-mailem"]];
+  $("howText").textContent=[...S.offers].map(o=>(S.offers.size>1?OFFERS[o]+": ":"")+HOW[o]).join(" ")+(S.offers.size>1?" U každého podniku se počítá ta nabídka, která mu sedí nejvíc.":"")+" Potom +4 body za telefon, +4 za e-mail, −10 když chybí obojí a +6 za nově otevřený podnik. Když podnik už má to, co nabízíš (e-shop, rezervace, sítě, software), strhne se 30 bodů, a když je to ověřené na jeho webu (nebo to označíš ty), 45. Ověřené „nemá“ přidá 8. Výbava se zjišťuje z webů podniků; u podniků bez webu jsou e-shop, rezervace a software „nemá“, sítě zůstávají nezjištěné. 75 a víc je velká šance, 50–74 střední, pod 50 malá. Hodnotí se jen údaje o podniku, web samotný aplikace neotevírá.";
+  $("pickBar").hidden=!S.pick;if(S.pick)$("pickN").textContent=S.pick.size;
+  const tl=S.offers.has("web")?tiles:tiles.filter(x=>x[0]==="mail");if(S.tile&&S.tile!=="mail"&&!S.offers.has("web"))S.tile=null;$("tiles").innerHTML=tl.map(([k,cl,n,l])=>'<button type="button" class="tile '+cl+'" data-t="'+k+'" aria-pressed="'+(S.tile===k)+'"><b>'+n+'</b><span>'+l+'</span></button>').join("");
+  if(!list.length){$("table").innerHTML='<div class="empty">Nic nenalezeno. Zkus větší okruh nebo přidej další typy podniků.</div>';$("more").hidden=true;return}
+  autoCheck(list);
+  $("table").innerHTML='<div class="th"><span>Šance</span><span>Podnik</span><span>Co už mají</span><span>Kontakt</span><span></span></div>'+list.slice(0,S.shown).map(row).join("");
+  const rest=list.length-S.shown;$("more").hidden=rest<=0;$("more").textContent="Zobrazit dalších "+Math.min(rest,25)+" (zbývá "+rest+")";
+}
+const safeUrl=u=>{u=String(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u))u="https://"+u;return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:""};
+const host=u=>String(u).replace(/^https?:\/\/(www\.)?/i,"").replace(/\/.*$/,"");
+function row(r){
+  const b=r.b,[lc,ll]=lvl(r.s),w=WS[b.ws],u=safeUrl(b.web),h=S.hist[b.id];
+  const where=[esc(b.lab),[esc(b.town),esc(b.addr)].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  return '<div class="tr'+(S.open===b.id?' open':'')+'" data-id="'+esc(b.id)+'">'
+   +'<div class="c1"><span class="chance '+lc+'">'+r.s+'<small>'+ll+'</small></span></div>'
+   +'<div class="c2"><button type="button" class="nm nmb" data-det="'+esc(b.id)+'">'+esc(b.name)+'</button><div class="mt">'+where+' · '+r.d.toFixed(r.d<10?1:0).replace(".",",")+'&nbsp;km</div>'+'<div class="why" title="Body: '+esc(r.why.map(w=>(w[1]>0?'+':'')+w[1]+' '+w[0]).join(', '))+'">'+r.why.map(w=>'<span class="'+w[2]+'">'+esc(w[0])+'</span>').join('')+'</div>'+(h?'<span class="done">'+esc(STAV[h.stav]||"Osloveno")+'</span>':'')+'</div>'
+   +'<div class="c3">'+(b.fresh?'<span class="badge new">nově otevřeno</span>':'')+kitHtml(b)+(u?'<a class="wl" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(host(u))+' ↗</a>':'<a class="wl" href="https://www.google.com/search?q='+encodeURIComponent(b.name+" "+b.town)+'" target="_blank" rel="noopener">hledat na Googlu ↗</a>')+'</div>'
+   +'<div class="c4 ct">'+(b.phone?(masked()?'<span>'+esc(mPhone(b.phone))+'</span>':'<button type="button" data-copy="'+esc(b.phone)+'">'+esc(b.phone)+'</button>'):'')+(b.mail?(masked()?'<span>'+esc(mMail(b.mail))+'</span>':'<button type="button" data-copy="'+esc(b.mail)+'">'+esc(b.mail)+'</button>'):'')+(!b.phone&&!b.mail?'<span class="none">kontakt chybí</span>':'')+'</div>'
+   +'<div class="c5"><button class="btn sm ghost2" type="button" data-det="'+esc(b.id)+'">Rozbor</button><button class="btn sm'+(S.open===b.id?'':' em')+'" type="button" data-open="'+esc(b.id)+'">'+(S.open===b.id?'Zavřít':'Oslovit')+'</button></div>'
+   +(S.open===b.id?composer(b):'')+'</div>'}
+
+/* ---------- rozbor podniku + automatická kontrola webu ---------- */
+const API=(typeof window!=="undefined"&&window.NK_API)||null;
+let CHK={};try{CHK=JSON.parse(localStorage.getItem("nk_chk")||"{}")||{}}catch(e){CHK={}}
+const saveChk=()=>{try{localStorage.setItem("nk_chk",JSON.stringify(CHK))}catch(e){}};
+function applyChk(b){const c=CHK[b.id];if(!c||c.err)return;b._chk=c;if(b.ws!=="bez"&&b.ws!=="soc"&&c.ok){b.ws=c.builder?"sab":c.https===false?"old":"ok"}const v=x=>x===true?"a":x===false?"n":"?";b.kit=v(c.soc)+v(c.shop)+v(c.rez)+v(c.sw)}
+function applyAllChk(){for(const b of S.all)applyChk(b)}
+let apiDown=false;const busy=new Set();const queue=[];let running=0,rerenderT=0;
+function rerenderSoon(){clearTimeout(rerenderT);rerenderT=setTimeout(()=>{if(S.last){for(const r of S.last.rows){if(r.b._chk&&!r._chkd){const q=rateAll(r.b);r.s=q.s;r.why=q.why;r.o=q.o;r._chkd=1}}render()}if(S.det)openDetail(S.det,true)},250)}
+async function checkWeb(b){
+  if(!API||apiDown||!b.web||busy.has(b.id)||CHK[b.id])return;busy.add(b.id);
+  try{const res=await fetch(API+"?url="+encodeURIComponent(safeUrl(b.web)),{headers:{accept:"application/json"}});
+    if(res.status===404){apiDown=true;return}
+    const j=await res.json();CHK[b.id]=Object.assign({t:Date.now()},j);saveChk();applyChk(b);rerenderSoon()}
+  catch(e){CHK[b.id]={err:1,t:Date.now()};saveChk()}finally{busy.delete(b.id)}}
+function pump(){while(running<3&&queue.length){const b=queue.shift();running++;checkWeb(b).finally(()=>{running--;pump()})}}
+function autoCheck(list){if(!API||apiDown)return;for(const r of list.slice(0,S.shown)){const b=r.b;if(b.web&&!CHK[b.id]&&!busy.has(b.id)&&!queue.includes(b))queue.push(b)}pump()}
+
+function issuesOf(b){const out=[],good=[],c=b._chk;
+  if(b.ws==="bez")out.push("Nemá vlastní web, na Googlu ho lidé najdou jen v mapách nebo katalozích.");
+  if(b.ws==="soc")out.push("Místo webu má jen profil na sociální síti. Kdo ho tam nesleduje, nenajde otevírací dobu ani nabídku.");
+  if(c){(c.issues||[]).forEach(x=>out.push(x));(c.good||[]).forEach(x=>good.push(x))}
+  else if(b.web){if(b.ws==="sab")out.push("Web běží na šablonovém systému (Webnode, Wix…), často vypadá zastarale a hůř funguje na mobilu.");if(b.ws==="old")out.push("Web nemá zabezpečené připojení (HTTPS), prohlížeč ho může označit jako nezabezpečený.")}
+  if(!b.phone&&!b.mail)out.push("V datech není telefon ani e-mail, oslovení bude složitější.");
+  return {out,good}}
+function offerRank(b){return Object.keys(OFFERS).map(o=>{const r=rate(b,o),f=fit(o,b);const [v]=o==="web"?[null]:have(b,o);
+  const line=o==="web"?STT[b.ws]:f?f[1]:"";return {o,s:r.s,line,has:v}}).sort((a,b)=>b.s-a.s)}
+function detailHtml(r){const b=r.b,[lc,ll]=lvl(r.s),u=safeUrl(b.web),q=encodeURIComponent(b.name+" "+(b.town||""));
+  const where=[esc(b.lab),[esc(b.town),esc(b.addr)].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  const tot=r.why.reduce((a,w)=>a+(w[1]||0),0);
+  const {out,good}=issuesOf(b);const c=b._chk;
+  const kitAll='<div class="kit">'+(()=>{const [t,cl]=WCH[b.ws];return '<span class="kc k-'+cl+'"><i>'+(cl==="ano"?"✓":cl==="ne"?"✕":"!")+'</i>'+t+'</span>'})()+KIT.map(([k])=>{const [v]=have(b,k);return '<span class="kc k-'+(v==="?"?"q":v)+'"><i>'+(v==="ano"?"✓":v==="ne"?"✕":"?")+'</i>'+(v==="ano"?"Má "+KL[k]:v==="ne"?"Nemá "+KL[k]:KL[k][0].toUpperCase()+KL[k].slice(1)+": nezjištěno")+'</span>'}).join("")+'</div>';
+  const chkLine=!b.web?'<p class="dnote2">Podnik nemá web, který by šel projít. Sociální sítě si ověř přes odkazy dole.</p>'
+    :c?'<p class="dnote2">Web prošla aplikace automaticky '+new Date(c.t).toLocaleDateString("cs-CZ")+(c.ms?' · načtení trvalo '+(c.ms/1000).toFixed(1).replace(".",",")+' s':'')+'.</p>'
+    :API&&!apiDown?'<p class="dnote2"><span class="spin"></span> Procházím web podniku…</p>'
+    :'<p class="dnote2">Web podniku zatím nikdo neprošel. Údaje vycházejí z adresy webu v datech.</p>';
+  const offers=offerRank(b);
+  const best=offers[0];
+  return '<div class="dhead"><div><div class="dk">Rozbor podniku</div><h3>'+esc(b.name)+'</h3><p class="dm">'+where+' · '+r.d.toFixed(1).replace(".",",")+' km</p></div><button type="button" class="dx" data-dclose aria-label="Zavřít">×</button></div>'
+   +'<div class="dscore '+lc+'"><b>'+r.s+'</b><div><strong>'+ll.charAt(0).toUpperCase()+ll.slice(1)+' šance</strong><span>pro nabídku: '+esc(OFFERS[r.o]||offNames())+'</span></div></div>'
+   +'<div class="dact"><button type="button" class="btn em" data-dopen="'+esc(b.id)+'">Oslovit</button>'
+   +(u?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">Otevřít web ↗</a>':'')
+   +'<a class="btn" href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener">Google ↗</a>'
+   +'<a class="btn" href="https://www.facebook.com/search/pages/?q='+q+'" target="_blank" rel="noopener">Facebook ↗</a>'
+   +'<a class="btn" href="https://www.instagram.com/explore/search/keyword/?q='+q+'" target="_blank" rel="noopener">Instagram ↗</a></div>'
+   +'<section><h4>Proč má hodnocení '+r.s+'</h4><ul class="dwhy">'+r.why.map(w=>'<li class="'+w[2]+'"><span>'+esc(w[0])+'</span><b>'+(w[1]>0?'+':'')+(w[1]||'')+'</b></li>').join('')+'</ul><p class="dnote2">Součet bodů '+tot+', výsledek je oříznutý na 0–100. 75 a víc je velká šance, 50–74 střední, pod 50 malá.</p></section>'
+   +'<section><h4>Co už mají</h4>'+kitAll+chkLine+'</section>'
+   +'<section><h4>Co jsme našli</h4>'+(out.length?'<ul class="diss">'+out.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="dnote2">Žádné výrazné nedostatky jsme nenašli.</p>')+(good.length?'<ul class="dgood">'+good.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</section>'
+   +'<section><h4>Co jim můžeš nabídnout</h4><ol class="doff">'+offers.map((x,i)=>{const [cl]=lvl(x.s);return '<li'+(i===0?' class="top"':'')+'><span class="ds '+cl+'">'+x.s+'</span><div><b>'+OFFERS[x.o]+(x.has==="ano"?' <em>(už mají)</em>':'')+'</b><span>'+esc(x.line||"")+'</span></div></li>'}).join('')+'</ol>'
+   +'<p class="dtip"><b>Tip:</b> '+esc(best.has==="ano"?"Nejlíp vychází nabídka, kterou už mají, zkus spíš vylepšení nebo jinou službu ze seznamu.":"Začni nabídkou „"+OFFERS[best.o]+"“"+(out[0]?" a v první větě zmiň, co jsi u nich našel: "+out[0].charAt(0).toLowerCase()+out[0].slice(1):"."))+'</p></section>'
+}
+function openDetail(id,keep){const r=S.last&&S.last.rows.find(x=>x.b.id===id);if(!r)return;S.det=id;
+  const p=$("det");p.innerHTML=detailHtml(r);$("detWrap").hidden=false;document.body.classList.add("noscroll");
+  if(!keep){p.scrollTop=0;p.focus()}if(r.b.web&&!CHK[r.b.id])checkWeb(r.b)}
+function closeDetail(){S.det=null;$("detWrap").hidden=true;document.body.classList.remove("noscroll")}
+
+/* ---------- messages ---------- */
+const STAV={osloveno:"Osloveno",zajem:"Má zájem",nezajem:"Nemá zájem",zakazka:"Získaná zakázka"};
+let chan="tel",dirty=false;
+function pitch(b){const n=b.name,w=b.ws;
+  const bestO=(b._o&&S.offers.has(b._o))?b._o:[...S.offers][0];const why=bestO==="sw"?{bez:"hledám místní podniky, kterým by se hodil software na míru, a narazil jsem na "+n,soc:"hledám místní podniky, kterým by se hodil software na míru, a narazil jsem na "+n,sab:"jsem narazil na "+n+" a napadlo mě, že by vám mohl ušetřit práci jednoduchý software na míru",old:"jsem narazil na "+n+" a napadlo mě, že by vám mohl ušetřit práci jednoduchý software na míru",ok:"jsem narazil na "+n+" a napadlo mě, že by vám mohl ušetřit práci jednoduchý software na míru"}[w]:{bez:"jsem si všiml, že "+n+" zatím nemá vlastní webové stránky",soc:"jsem si všiml, že "+n+" má na internetu hlavně profil na sociální síti, ale vlastní web zatím ne",sab:"jsem si prohlížel váš web a napadlo mě, jak by mohl vypadat moderněji a lépe fungovat na mobilu",old:"jsem si prohlížel váš web a napadlo mě, jak by mohl být modernější, rychlejší a bezpečnější",ok:"jsem narazil na váš podnik "+n}[w];
+  const what={web:"Dělám jednoduché a přehledné weby pro místní podniky: s otevírací dobou, kontaktem, mapou a fotkami, aby vás lidé snadno našli na Googlu.",rez:"Pomáhám podnikům se zavedením online rezervací, aby se k vám zákazníci mohli objednat kdykoli, i když zrovna nemůžete k telefonu.",shop:"Pomáhám malým obchodům rozjet jednoduchý e-shop, aby u vás mohli lidé nakupovat i online.",soc:"Starám se o sociální sítě místních podniků: fotky, krátká videa a příspěvky, které přivedou nové zákazníky.",sw:"Vyvíjím jednoduchý software na míru pro menší podniky, třeba evidenci zakázek a zákazníků, objednávky nebo přehledy, které ušetří čas s papíry a tabulkami."};
+  const whatTxt=[bestO,...[...S.offers].filter(o=>o!==bestO&&rate(b,o).s>=50)].map(o=>what[o]).join(" ");
+  return {why,what:whatTxt}}
+function message(b){const p=pitch(b),s=S.sign,sig=[s.name,s.phone,s.mail,s.web].filter(Boolean).join("\n")||"[tvoje jméno a kontakt]";
+  if(chan==="tel")return "Dobrý den, tady "+(s.name||"[tvoje jméno]")+". Volám, protože "+p.why+".\n\n"+p.what+"\n\nNechci vás zdržovat. Mohl bych vám poslat dvě tři ukázky, jak by to u vás mohlo vypadat? Kam by se vám to hodilo, na e-mail, nebo se můžu zastavit osobně?\n\n(Když nemají zájem: Rozumím, děkuji za váš čas a přeji hezký den.)";
+  return "Dobrý den,\n\n"+p.why.charAt(0).toUpperCase()+p.why.slice(1)+". "+p.what+"\n\nPokud by vás to zajímalo, rád vám pošlu pár ukázek nebo se zastavím osobně. Když ne, stačí odepsat a víc se ozývat nebudu.\n\nS pozdravem\n"+sig}
+function composer(b){const subj="Nabídka: "+offNames().toLowerCase()+" pro "+b.name,s=S.sign;
+  return '<div class="msg"><div class="seg" role="group" aria-label="Způsob oslovení"><button type="button" data-chan="tel" aria-pressed="'+(chan==="tel")+'">Telefonát</button><button type="button" data-chan="mail" aria-pressed="'+(chan==="mail")+'">E-mail</button></div>'
+   +'<div class="mel">Tvoje jméno a kontakt (doplní se do textu a zapamatují se)</div><div class="me"><input data-sg="name" placeholder="Jméno a příjmení" value="'+esc(s.name)+'" aria-label="Tvoje jméno"><input data-sg="phone" placeholder="Telefon" value="'+esc(s.phone)+'" aria-label="Tvůj telefon" inputmode="tel"><input data-sg="mail" placeholder="E-mail" value="'+esc(s.mail)+'" aria-label="Tvůj e-mail" inputmode="email"><input data-sg="web" placeholder="Web / portfolio" value="'+esc(s.web)+'" aria-label="Tvůj web"></div>'
+   +(chan==="mail"?'<label class="fl">Předmět<input id="mSubj" value="'+esc(subj)+'"></label>':'')
+   +'<label class="fl">'+(chan==="tel"?"Co říct do telefonu":"Text zprávy")+' (můžeš upravit)<textarea id="mText">'+esc(message(b))+'</textarea></label>'
+   +(chan==="mail"?'<div class="legal">Tip: obchodní nabídku e-mailem posílej jen tam, kde ti to podnik dovolil, třeba po telefonátu. Napoprvé je lepší zavolat nebo se zastavit osobně.</div>':'')
+   +(masked()?'<div class="mask">Toto je ukázka aplikace, kontakty podniků jsou proto částečně skryté.</div>':'')
+   +'<div class="acts"><button class="btn sm em" type="button" data-copytext="1">Kopírovat text</button><a class="btn sm" href="https://mapy.com/cs/?q='+encodeURIComponent(b.name+" "+b.town)+'" target="_blank" rel="noopener">Na mapě ↗</a>'
+   +'<select data-stav="'+esc(b.id)+'" aria-label="Stav oslovení"><option value="">Označit jako…</option>'+Object.entries(STAV).map(([k,l])=>'<option value="'+k+'"'+(S.hist[b.id]&&S.hist[b.id].stav===k?' selected':'')+'>'+l+'</option>').join("")+'</select></div></div>'}
+
+/* ---------- 3D map of Czechia (schematic relief) ---------- */
+const PINC={"c-hi":"#11795C","c-mid":"#F5B84A","c-lo":"#E0533F"};
+const Map3D=(()=>{
+  const box=$("stage"),LAT0=49.8,LON0=15.47,K=1/40,COS=Math.cos(LAT0*Math.PI/180),BASE=.13;
+  const X=lo=>(lo-LON0)*111.32*COS*K,Z=la=>(LAT0-la)*110.57*K;
+  const lonOf=x=>x/(111.32*COS*K)+LON0,latOf=z=>LAT0-z/(110.57*K);
+  /* schematic mountain ranges: [lat, lon, strength, spread km] */
+  const HILLS=[[50.73,15.74,1,16],[50.83,15.25,.55,13],[50.25,16.42,.55,13],[50.1,17.2,.85,20],[50.43,12.9,.6,13],[50.55,13.3,.6,13],[50.66,13.7,.5,12],[48.98,13.45,.8,18],[48.85,13.85,.7,16],[49.15,13.15,.55,15],[49.6,12.6,.38,15],[49.75,13.9,.32,13],[49.55,15.85,.42,32],[49.3,15.4,.32,28],[49.62,16.1,.38,14],[49.5,18.42,.8,16],[49.25,18.1,.48,14],[48.95,17.8,.42,14],[48.65,14.72,.45,11],[49.45,16.8,.3,15],[50.0,14.9,-.12,40],[49.05,16.7,-.14,30],[49.3,17.3,-.12,25]];
+  function hAt(la,lo){let h=.06;for(const [a,b,s,sg] of HILLS){const dy=(la-a)*110.57,dx=(lo-b)*111.32*COS;h+=s*Math.exp(-(dx*dx+dy*dy)/(2*sg*sg))}return BASE+Math.max(0,h)*.3}
+  let spider=null,spiderLines=null,nameS=null,items=[],ok=false,T,R3,scene,cam,terrain,tColor,vK=[],vH=[],geo=null,boxes=[],sel=-1,hov=-1,pins=[],center,ring,disc,ray,mouse,drag=null,CX=0,CZ=0,last=null;
+  const want={tx:0,tz:0,d:15.5,yaw:0,pitch:1.5},cur={...want};
+  const tip=document.createElement("div");tip.className="mtip";tip.hidden=true;box.appendChild(tip);
+  const chip=document.createElement("div");chip.className="mchip";chip.hidden=true;box.appendChild(chip);
+  function pip(lo,la,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)c=!c}return c}
+  function krajAt(lo,la){for(let k=0;k<geo.length;k++){const b=boxes[k];if(lo<b[0]||lo>b[2]||la<b[1]||la>b[3])continue;if(pip(lo,la,geo[k].r[0])&&!geo[k].r.slice(1).some(h=>pip(lo,la,h)))return k}return -1}
+  const TINT=[[.957,.98,.965],[.925,.965,.94],[.9,.95,.92]];
+  function colorize(){const c=tColor.array;for(let i=0;i<vK.length;i++){const k=vK[i];if(k<0)continue;const t=Math.min(1,Math.max(0,(vH[i]-BASE-.02)/.22));let r,g,b;
+      [r,g,b]=TINT[k%3];
+      const e=t*t*(3-2*t);c[i*3]=r-.17*e;c[i*3+1]=g-.09*e;c[i*3+2]=b-.15*e}tColor.needsUpdate=true}
+  function pinTex(col){const c=document.createElement("canvas");c.width=64;c.height=96;const g=c.getContext("2d");
+    g.beginPath();g.moveTo(32,94);g.bezierCurveTo(26,74,6,58,6,34);g.arc(32,34,26,Math.PI,0);g.bezierCurveTo(58,58,38,74,32,94);g.closePath();
+    g.fillStyle=col;g.fill();g.lineWidth=4;g.strokeStyle="#0E2B26";g.stroke();g.beginPath();g.arc(32,34,10,0,Math.PI*2);g.fillStyle="#fff";g.fill();
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
+  function dotTex(){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.beginPath();g.arc(32,32,24,0,Math.PI*2);g.fillStyle="#0E2B26";g.fill();g.lineWidth=7;g.strokeStyle="#fff";g.stroke();const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
+  let TEX={};
+  async function init(){
+    try{
+      T=window.THREE;if(!T)throw 0;if(!geo)geo=await (await fetch("kraje.json")).json();
+      boxes=geo.map(k=>{let a=[99,99,-99,-99];for(const [lo,la] of k.r[0]){a[0]=Math.min(a[0],lo);a[1]=Math.min(a[1],la);a[2]=Math.max(a[2],lo);a[3]=Math.max(a[3],la)}return a});
+      R3=new T.WebGLRenderer({antialias:true,alpha:true});R3.setPixelRatio(Math.min(2,devicePixelRatio||1));R3.outputEncoding=T.sRGBEncoding;box.prepend(R3.domElement);
+      scene=new T.Scene();cam=new T.PerspectiveCamera(32,1,.01,200);
+      scene.add(new T.HemisphereLight(0xffffff,0xb7d4c6,.85));const sun=new T.DirectionalLight(0xffffff,1.1);sun.position.set(-6,5,-4);scene.add(sun);
+      /* base slabs */
+      const slabMat=new T.MeshStandardMaterial({color:0xe4efe9,roughness:.9});
+      for(const k of geo){const sh=new T.Shape(k.r[0].map(([lo,la])=>new T.Vector2(X(lo),-Z(la))));for(const h of k.r.slice(1))sh.holes.push(new T.Path(h.map(([lo,la])=>new T.Vector2(X(lo),-Z(la)))));
+        const g=new T.ExtrudeGeometry(sh,{depth:BASE*.95,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);scene.add(new T.Mesh(g,slabMat))}
+      /* terrain grid clipped to the country */
+      let mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;for(const k of geo)for(const [lo,la] of k.r[0]){const x=X(lo),z=Z(la);mnx=Math.min(mnx,x);mxx=Math.max(mxx,x);mnz=Math.min(mnz,z);mxz=Math.max(mxz,z)}
+      CX=(mnx+mxx)/2;CZ=(mnz+mxz)/2;want.tx=cur.tx=CX;want.tz=cur.tz=CZ;
+      const NX=240,NZ=Math.round(NX*(mxz-mnz)/(mxx-mnx)),pos=new Float32Array((NX+1)*(NZ+1)*3),col=new Float32Array(pos.length);
+      for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const n=j*(NX+1)+i,x=mnx+(mxx-mnx)*i/NX,z=mnz+(mxz-mnz)*j/NZ,lo=lonOf(x),la=latOf(z),k=krajAt(lo,la),h=hAt(la,lo);
+        vK[n]=k;vH[n]=h;pos[n*3]=x;pos[n*3+1]=k<0?BASE:h;pos[n*3+2]=z}
+      const idx=[];for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;if(vK[a]>=0&&vK[b]>=0&&vK[c]>=0)idx.push(a,c,b);if(vK[b]>=0&&vK[c]>=0&&vK[d]>=0)idx.push(b,c,d)}
+      const tg=new T.BufferGeometry();tg.setAttribute("position",new T.BufferAttribute(pos,3));tColor=new T.BufferAttribute(col,3);tg.setAttribute("color",tColor);tg.setIndex(idx);tg.computeVertexNormals();
+      terrain=new T.Mesh(tg,new T.MeshStandardMaterial({vertexColors:true,roughness:.95}));scene.add(terrain);colorize();
+      /* region borders draped on the relief */
+      const bm=new T.LineBasicMaterial({color:0x7fa596});
+      for(const k of geo)for(const r of k.r){const pts=[];for(let i=0;i<=r.length;i++){const [lo,la]=r[i%r.length];pts.push(new T.Vector3(X(lo),hAt(la,lo)+.006,Z(la)))}scene.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),bm))}
+      TEX={"c-hi":pinTex(PINC["c-hi"]),"c-mid":pinTex(PINC["c-mid"]),"c-lo":pinTex(PINC["c-lo"]),dot:dotTex()};
+      center=new T.Sprite(new T.SpriteMaterial({map:TEX.dot,depthTest:false}));center.renderOrder=1;center.visible=false;scene.add(center);
+      ray=new T.Raycaster();mouse=new T.Vector2();
+      const cv=R3.domElement;
+      cv.addEventListener("contextmenu",e=>e.preventDefault());
+      cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,yaw:want.yaw,pitch:want.pitch,m:0,rot:e.button===2||e.shiftKey||e.ctrlKey};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"});
+      cv.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));
+          if(drag.m>4){if(drag.rot){want.yaw=drag.yaw-dx*.006;want.pitch=clamp(drag.pitch+dy*.004,.4,1.52)}
+            else{const mx=e.clientX-drag.lx,my=e.clientY-drag.ly,k=2*want.d*Math.tan(16*Math.PI/180)/Math.max(1,box.clientHeight),cy=Math.cos(want.yaw),sy=Math.sin(want.yaw),kz=k/Math.max(.45,Math.sin(want.pitch));
+              want.tx+=-mx*k*cy-my*kz*sy;want.tz+=mx*k*sy-my*kz*cy;cur.tx=want.tx;cur.tz=want.tz}}
+          drag.lx=e.clientX;drag.ly=e.clientY;tip.hidden=true;return}hover(e)});
+      cv.addEventListener("pointerup",e=>{if(drag&&drag.m<6)click(e);drag=null;cv.style.cursor=""});
+      cv.addEventListener("pointerleave",()=>{tip.hidden=true;if(hov!==-1){hov=-1;colorize()}});
+      cv.addEventListener("wheel",e=>{e.preventDefault();const nd=clamp(want.d*(e.deltaY>0?1.12:.89),.05,32),hit=cast(e,[terrain]);
+        if(hit&&nd<want.d){const f=1-nd/want.d;want.tx+=(hit.point.x-want.tx)*f;want.tz+=(hit.point.z-want.tz)*f}
+        else if(nd>want.d&&nd>8){const f=Math.min(1,(nd-want.d)/Math.max(1,allD()-want.d));want.tx+=(CX-want.tx)*f;want.tz+=(CZ-want.tz)*f}
+        want.d=nd},{passive:false});
+      new ResizeObserver(size).observe(box);size();
+      const loop=()=>{requestAnimationFrame(loop);frame()};loop();
+      ok=true;if(last)show(...last);
+    }catch(e){ok=false;fallback()}
+  }
+  function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!last||!last[3]){want.d=allD();if(!ok)cur.d=want.d}}
+  function cast(e,list){const rc=R3.domElement.getBoundingClientRect();mouse.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(mouse,cam);return ray.intersectObjects(list,false)[0]}
+  function hover(e){if(!ok)return;const rc=R3.domElement.getBoundingClientRect();let text="",nh=-1;
+    const hp=pins.length?cast(e,pins.map(p=>p.s)):null;
+    if(hp&&pins.find(p=>p.s===hp.object).hub){}else if(hp){const m=pins.find(p=>p.s===hp.object);text=m.items.length>1?m.items.length+" podniků · klikni pro přiblížení":m.items[0].b.name+" · šance "+m.items[0].s+" %"}
+    else{const ht=cast(e,[terrain]);if(ht){nh=krajAt(lonOf(ht.point.x),latOf(ht.point.z));if(nh>=0){const n=geo[nh].n;text=n==="Praha"?"Praha":n==="Vysočina"?"Kraj Vysočina":n+" kraj"}}}
+    if(nh!==hov){hov=nh;colorize()}
+    tip.textContent=text;tip.hidden=!text;tip.style.left=(e.clientX-rc.left)+"px";tip.style.top=(e.clientY-rc.top)+"px";R3.domElement.classList.toggle("hov",!!text)}
+  function click(e){const hp=pins.length?cast(e,pins.filter(p=>!p.hub).map(p=>p.s)):null;if(hp){const m=pins.find(p=>p.s===hp.object);if(m.items.length>1){const sp=Math.max(...m.items.map(q=>Math.hypot(q._x-m.x,q._z-m.z)));
+        if(want.d<=.056){const H=box.clientHeight,cell=Math.max(72,H*.063/.5735*1.3),wpp=2*cur.d*Math.tan(16*Math.PI/180)/H,c=cell*1.2*wpp/1.6;
+          m.items.forEach((q,i)=>{const a=i*2.39996,r=c*Math.sqrt(i+.5);q._x=m.x+Math.cos(a)*r;q._z=m.z+Math.sin(a)*r;q._y=hAt(latOf(q._z),lonOf(q._x))});camSig="";cluster()}
+        else{want.tx=m.x;want.tz=m.z;want.d=clamp(Math.min(want.d*.6,sp*4.2),.05,32);if(want.pitch>1.2)want.pitch=1.1;camSig=""}}else Map3D.onBar(m.items[0]);return}
+    if(spider){spider=null;camSig="";cluster();return}
+    if(want.d<3)return;
+    const ht=cast(e,[terrain]);if(!ht)return;const la=latOf(ht.point.z),lo=lonOf(ht.point.x);let best=null,bd=1e9;
+    for(const t of S.towns){if(t.n<2)continue;const d=km(la,lo,t.lat,t.lon);if(d<bd){bd=d;best=t}}
+    if(best&&bd<25){if(!(S.last&&S.last.t===best))Map3D.onPick(best)}else toast("Tady v datech nemám žádnou obec. Nahraj data pro celé Česko.")}
+  function frame(){const f=RM?1:.09;for(const k of ["tx","tz","d","yaw","pitch"])cur[k]+=(want[k]-cur[k])*f;
+    const hT=hAt(latOf(cur.tz),lonOf(cur.tx)),y=Math.sin(cur.pitch)*cur.d,h=Math.cos(cur.pitch)*cur.d;cam.position.set(cur.tx+Math.sin(cur.yaw)*h,hT+y,cur.tz+Math.cos(cur.yaw)*h);cam.up.set(-Math.sin(cur.yaw),0,-Math.cos(cur.yaw)).lerp(new T.Vector3(0,1,0),cur.pitch<1.3?1:clamp((1.52-cur.pitch)/.22,0,1));cam.lookAt(cur.tx,hT,cur.tz);
+    if(items.length&&++frameN%12===0){const sig=[cur.tx,cur.tz,cur.d,cur.yaw,cur.pitch].map(n=>n.toFixed(cur.d<1?3:2)).join("|")+box.clientWidth;if(sig!==camSig){camSig=sig;cluster()}}
+    const u=cur.d;for(const m of pins){if(m.hub){m.s.scale.set(u*.025,u*.025,1);continue}if(m.items.length>1){const k=u*(.062+Math.min(.018,m.items.length*.0008));m.s.scale.set(k,k,1)}else m.s.scale.set(u*.042,u*.063,1)}
+    center.scale.set(u*.03,u*.03,1);if(disc&&center.userData.r)disc.material.opacity=.35*clamp(u/(center.userData.r*3.5),.15,1);
+    if(center.userData.on){const near=cur.d<Math.max(center.userData.r*14,.8);center.visible=near;if(nameS){nameS.visible=near;nameS.scale.set(u*.03*nameS.userData.ar,u*.03,1)}}
+    R3.render(scene,cam)}
+  function clearPins(){for(const p of pins){scene.remove(p.s);p.s.material.dispose()}pins=[];if(spiderLines){scene.remove(spiderLines);spiderLines.geometry.dispose();spiderLines.material.dispose();spiderLines=null}}
+  function clusterTex(n,lc){const key=lc+n;if(TEX[key])return TEX[key];const c=document.createElement("canvas");c.width=c.height=96;const g=c.getContext("2d");
+    g.beginPath();g.arc(48,48,40,0,Math.PI*2);g.fillStyle=PINC[lc];g.fill();g.lineWidth=7;g.strokeStyle="#fff";g.stroke();g.beginPath();g.arc(48,48,44,0,Math.PI*2);g.lineWidth=3;g.strokeStyle="#0E2B26";g.stroke();
+    g.fillStyle=lc==="c-mid"?"#0E2B26":"#fff";g.font="800 "+(n>99?30:36)+"px Archivo, sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(String(n),48,51);
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return TEX[key]=t}
+  let camSig="",frameN=0;
+  function cluster(){clearPins();if(!items.length)return;const skip=spider?new Set(spider.items.map(q=>q.b.id)):null;const W=box.clientWidth,H=box.clientHeight,pinH=H*.063/.5735,cell=Math.max(72,pinH*1.3),groups=new Map(),v=new T.Vector3();
+    for(const q of items){if(q._x==null){q._x=X(q.b.lon);q._z=Z(q.b.lat);q._y=hAt(q.b.lat,q.b.lon)}if(skip&&skip.has(q.b.id))continue;
+      v.set(q._x,q._y,q._z).project(cam);if(v.z>1||v.x<-1.2||v.x>1.2||v.y<-1.2||v.y>1.2)continue;
+      const sx=(v.x+1)/2*W,sy=(1-v.y)/2*H-pinH*.45,k=Math.floor(sx/cell)+":"+Math.floor(sy/cell);let g=groups.get(k);if(!g){g={x:0,z:0,sx:0,sy:0,items:[]};groups.set(k,g)}g.x+=q._x;g.z+=q._z;g.sx+=sx;g.sy+=sy;g.items.push(q)}
+    let G=[...groups.values()];let merged=true;
+    while(merged){merged=false;outer:for(let a=0;a<G.length;a++)for(let b=a+1;b<G.length;b++){const A=G[a],B=G[b],na=A.items.length,nb=B.items.length;
+      if(Math.hypot(A.sx/na-B.sx/nb,A.sy/na-B.sy/nb)<cell*.95){A.x+=B.x;A.z+=B.z;A.sx+=B.sx;A.sy+=B.sy;A.items=A.items.concat(B.items);G.splice(b,1);merged=true;break outer}}}
+    let i=0;for(const g of G){g.x/=g.items.length;g.z/=g.items.length;const best=Math.max(...g.items.map(q=>q.s)),[lc]=lvl(best),multi=g.items.length>1;
+      const sp=new T.Sprite(new T.SpriteMaterial({map:multi?clusterTex(g.items.length,lc):TEX[lc],depthTest:false}));
+      sp.center.set(.5,multi?.5:0);sp.position.set(g.x,hAt(latOf(g.z),lonOf(g.x))+(multi?.01:.003),g.z);sp.renderOrder=2+best/1000+(i++)/1e6;scene.add(sp);pins.push({s:sp,items:g.items,x:g.x,z:g.z})}
+    if(spider){const n=spider.items.length,rad=cur.d*(.07+.007*Math.min(n,30)),cy=hAt(latOf(spider.z),lonOf(spider.x))+.01,seg=[];
+      const hub=new T.Sprite(new T.SpriteMaterial({map:TEX.dot,depthTest:false}));hub.position.set(spider.x,cy,spider.z);hub.renderOrder=3;scene.add(hub);pins.push({s:hub,items:[],x:spider.x,z:spider.z,hub:true});
+      [...spider.items].sort((a,b)=>b.s-a.s).forEach((q,j)=>{const a=-Math.PI/2+j/n*Math.PI*2,px=spider.x+Math.cos(a)*rad,pz=spider.z+Math.sin(a)*rad,[lc]=lvl(q.s);
+        const sp=new T.Sprite(new T.SpriteMaterial({map:TEX[lc],depthTest:false}));sp.center.set(.5,0);sp.position.set(px,cy,pz);sp.renderOrder=4+j/1000;scene.add(sp);pins.push({s:sp,items:[q],x:px,z:pz});
+        seg.push(new T.Vector3(spider.x,cy,spider.z),new T.Vector3(px,cy,pz))});
+      spiderLines=new T.LineSegments(new T.BufferGeometry().setFromPoints(seg),new T.LineBasicMaterial({color:0x0e2b26,transparent:true,opacity:.55,depthTest:false}));spiderLines.renderOrder=2.5;scene.add(spiderLines)}}
+  function nameTex(n){const c=document.createElement("canvas"),g=c.getContext("2d");g.font="800 40px Archivo, sans-serif";const w=Math.ceil(g.measureText(n).width)+48;c.width=w;c.height=64;
+    g.beginPath();g.moveTo(32,4);g.arcTo(w-4,4,w-4,60,28);g.arcTo(w-4,60,4,60,28);g.arcTo(4,60,4,4,28);g.arcTo(4,4,w-4,4,28);g.closePath();g.fillStyle="#0E2B26";g.fill();
+    g.font="800 40px Archivo, sans-serif";g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(n,w/2,34);
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return [t,w/64]}
+  function clear(){spider=null;if(nameS){scene.remove(nameS);nameS.material.map.dispose();nameS.material.dispose();nameS=null}clearPins();items=[];for(const o of [ring,disc])if(o){scene.remove(o);o.geometry.dispose();o.material.dispose()}ring=disc=null}
+  function show(t,R,rows,fly){last=[t,R,rows,fly];if(!ok){fallback();return}
+    clear();
+    if(!t){center.visible=false;center.userData={on:false};chip.hidden=true;sel=-1;colorize();if(fly)viewAll();return}
+    sel=krajAt(t.lon,t.lat);colorize();
+    const x=X(t.lon),z=Z(t.lat),r=R*K,ps=Math.max(r*.13,.02);
+    center.position.set(x,hAt(t.lat,t.lon)+.004,z);center.userData={on:true,r};center.visible=false;
+    
+    const dg=new T.RingGeometry(.001,1,72,8);dg.rotateX(-Math.PI/2);const dp=dg.attributes.position;
+    for(let i=0;i<dp.count;i++){const wx=x+dp.getX(i)*r,wz=z+dp.getZ(i)*r;dp.setXYZ(i,wx,hAt(latOf(wz),lonOf(wx))+.004,wz)}
+    disc=new T.Mesh(dg,new T.MeshBasicMaterial({color:0xc6ef5b,transparent:true,opacity:.35,depthWrite:false,side:T.DoubleSide}));scene.add(disc);
+    const rp=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,wx=x+Math.cos(a)*r,wz=z+Math.sin(a)*r;rp.push(new T.Vector3(wx,hAt(latOf(wz),lonOf(wx))+.006,wz))}
+    ring=new T.Line(new T.BufferGeometry().setFromPoints(rp),new T.LineBasicMaterial({color:0x11795c}));scene.add(ring);
+    items=rows.slice(0,3000);scatter(items);camSig="";
+    if(fly){want.tx=x;want.tz=z;want.d=Math.max(r*5,.5);spider=null;want.pitch=1.05;want.yaw=0}}
+  function scatter(list){const g=new Map();for(const q of list){const k=q.b.lat.toFixed(4)+","+q.b.lon.toFixed(4);(g.get(k)||g.set(k,[]).get(k)).push(q)}
+    for(const arr of g.values()){if(arr.length<2){const q=arr[0];q._x=X(q.b.lon);q._z=Z(q.b.lat);q._y=hAt(q.b.lat,q.b.lon);continue}
+      arr.sort((a,b)=>a.b.id<b.b.id?-1:1);arr.forEach((q,i)=>{let h=0;for(const c of q.b.id)h=(h*31+c.charCodeAt(0))|0;const j=((h>>>0)%1000)/1000;
+        const ang=i*2.39996+j*.9,rk=.32*Math.sqrt(i+.6)*(.85+.3*j),la=q.b.lat+Math.cos(ang)*rk/110.57,lo=q.b.lon+Math.sin(ang)*rk/(111.32*COS);
+        q._x=X(lo);q._z=Z(la);q._y=hAt(la,lo)})}}
+  function allD(){const a=(box.clientWidth/box.clientHeight)||1.1;return Math.max(13.4/(.5735*a),7.8/.5735)}
+  function viewAll(){want.tx=CX;want.tz=CZ;want.d=allD();want.pitch=1.5;want.yaw=0}
+  function fallback(){box.querySelectorAll("canvas").forEach(c=>c.remove());let f=box.querySelector(".fb2d");if(!f){f=document.createElement("div");f.className="fb2d";box.prepend(f)}
+    if(!geo){f.innerHTML="";return}
+    const W=600,H=380,sx=x=>W/2+x*48,sy=z=>H/2+z*48;let o='<svg viewBox="0 0 '+W+' '+H+'">';
+    for(const k of geo)o+='<path d="'+k.r.map(r=>"M"+r.map(([lo,la])=>sx(X(lo)).toFixed(1)+" "+sy(Z(la)).toFixed(1)).join("L")+"Z").join("")+'" fill="#fff" stroke="#8fb3a5" stroke-width="1.2" fill-rule="evenodd"/>';
+    if(last&&last[0]){const t=last[0],cx=sx(X(t.lon)),cy=sy(Z(t.lat));o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(4,last[1]*K*48)+'" fill="#C6EF5B" fill-opacity=".5" stroke="#11795C" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#0E2B26"/><text x="'+cx+'" y="'+(cy-12)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#0E2B26">'+esc(t.name)+'</text>'}
+    f.innerHTML=o+'</svg>'}
+  fetch("kraje.json").then(r=>r.json()).then(g=>{geo=g}).catch(()=>{}).finally(init);
+  $("mAll").onclick=viewAll;
+  $("mHere").onclick=()=>{if(last&&last[0])show(last[0],last[1],last[2],true)};
+  return {show,onPick:()=>{},onBar:()=>{},onGroup:()=>{}};
+})();
+Map3D.onPick=t=>{$("town").value=t.name;search()};
+Map3D.onGroup=items=>{S.pick=new Set(items.map(q=>q.b.id));S.tile=null;S.open=null;S.shown=items.length;render();$("results").scrollIntoView({behavior:RM?"auto":"smooth"})};
+Map3D.onBar=r=>{S.pick=null;r.b._o=r.o;S.open=r.b.id;S.tile=null;const idx=[...S.last.rows].sort((a,b)=>b.s-a.s).findIndex(x=>x.b.id===r.b.id);$("sort").value="score";S.shown=Math.max(25,idx+1);render();
+  const el=document.querySelector('.tr[data-id="'+CSS.escape(r.b.id)+'"]');if(el)el.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})};
+
+/* ---------- persistence ---------- */
+async function save(){const body={sign:S.sign,hist:S.hist,mk:S.mk};
+  if(S.db&&S.uid){try{await S.db.doc("data/users/"+S.uid+"/klienti").set(body);return}catch(e){}}
+  try{localStorage.setItem("klienti.state",JSON.stringify(body))}catch(e){}}
+let saveT;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(save,700)};
+function useState(b){if(!b)return;if(b.sign)S.sign={...S.sign,...b.sign};if(b.hist&&typeof b.hist==="object")S.hist=b.hist;if(b.mk&&typeof b.mk==="object")S.mk=b.mk}
+try{useState(JSON.parse(localStorage.getItem("klienti.state")||"null"))}catch(e){}
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open("najdi-klienty",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function idbSet(k,v){try{const d=await idb();await new Promise((ok,no)=>{const tx=d.transaction("kv","readwrite");v==null?tx.objectStore("kv").delete(k):tx.objectStore("kv").put(v,k);tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}catch(e){}}
+async function idbGet(k){try{const d=await idb();return await new Promise(ok=>{const r=d.transaction("kv").objectStore("kv").get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)})}catch(e){return null}}
+async function loadDb(){try{const m=await S.db.doc("biz/meta").get();if(!m.exists)return false;const meta=m.data();if(!meta.chunks)return false;
+  let rows=[];for(let i=0;i<meta.chunks;i++){const c=await S.db.doc("biz/c"+i).get();if(c.exists&&Array.isArray(c.data().r))rows=rows.concat(c.data().r.map(s=>{try{return JSON.parse(s)}catch(e){return null}}))}
+  const list=parse(rows.filter(Boolean),false);if(!list.length)return false;setData(list,"db",meta.info||"");return true}catch(e){return false}}
+async function saveDb(){const list=S.pending;if(!list||!S.db)return;const N=1200,chunks=Math.ceil(list.length/N),bar=$("prog");bar.hidden=false;$("saveDb").disabled=true;
+  try{let oldN=0;try{const m=await S.db.doc("biz/meta").get();if(m.exists)oldN=m.data().chunks||0}catch(e){}
+    for(let i=0;i<chunks;i++){await S.db.doc("biz/c"+i).set({r:list.slice(i*N,(i+1)*N).map(b=>JSON.stringify(pack(b)))});bar.firstChild.style.width=((i+1)/chunks*100)+"%"}
+    for(let i=chunks;i<oldN;i++){try{await S.db.doc("biz/c"+i).delete()}catch(e){}}
+    await S.db.doc("biz/meta").set({chunks,count:list.length,info:S.pendingInfo||"",updated:new Date().toISOString()});
+    setData(list,"db",S.pendingInfo||"");S.pending=null;$("saveBox").hidden=true;$("dataMsg").textContent="Uloženo do databáze aplikace: "+list.length.toLocaleString("cs-CZ")+" podniků.";search()}
+  catch(e){$("dataMsg").textContent=e&&e.code==="quota_exceeded"?"Databáze je plná, zkus nahrát méně dat.":"Uložení se nepovedlo. Zkus to prosím znovu."}
+  $("saveDb").disabled=false}
+async function connect(){const db=await use("db");if(!db)return false;const u=await use("user");let id=null,own=false;
+  try{id=u?await u.id():null}catch(e){}try{own=u&&u.isOwner?!!(await u.isOwner()):false}catch(e){}
+  S.db=db;S.uid=id;S.owner=own;
+  if(id){try{const d=await db.doc("data/users/"+id+"/klienti").get();if(d.exists){useState(d.data());renderHist()}}catch(e){}}
+  return await loadDb()}
+
+/* ---------- history ---------- */
+function renderHist(){const L=Object.entries(S.hist).sort((a,b)=>String(b[1].kdy).localeCompare(String(a[1].kdy)));$("histN").textContent=L.length;
+  $("hlist").innerHTML=L.length?L.map(([id,h])=>'<div class="hrow"><div><div class="nm">'+esc(h.nazev)+'</div><div class="mt">'+esc(h.mesto||"")+' · '+esc(OFFERS[h.nabidka]||h.nabidka||"")+' · '+esc(new Date(h.kdy).toLocaleDateString("cs-CZ"))+'</div></div><select data-hstav="'+esc(id)+'" aria-label="Stav">'+Object.entries(STAV).map(([k,l])=>'<option value="'+k+'"'+(h.stav===k?' selected':'')+'>'+l+'</option>').join("")+'<option value="__del">Smazat ze seznamu</option></select></div>').join(""):'<div class="empty" style="border:1.5px dashed var(--line);border-radius:16px">Zatím jsi nikoho neoslovil. U podniku klikni na „Oslovit“ a pak ho označ jako osloveného.</div>'}
+function setStav(id,stav){const b=S.all.find(x=>x.id===id);if(!stav)return;
+  if(stav==="__del")delete S.hist[id];else S.hist[id]={...(S.hist[id]||{}),stav,kdy:new Date().toISOString(),nazev:(S.hist[id]&&S.hist[id].nazev)||(b?b.name:id),mesto:(S.hist[id]&&S.hist[id].mesto)||(b?b.town:""),nabidka:(S.hist[id]&&S.hist[id].nabidka)||offNames()};
+  renderHist();render();save()}
+
+/* ---------- ui ---------- */
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast("Zkopírováno")}catch(e){toast("Kopírování se nepovedlo, označ text ručně")}}
+function drawGroups(){const all=S.groups.size===Object.keys(GROUPS).length;$("groups").innerHTML='<button type="button" class="chip" data-g="__all" aria-pressed="'+all+'">Vše</button>'+Object.entries(GROUPS).map(([k,l])=>'<button type="button" class="chip" data-g="'+k+'" aria-pressed="'+(!all&&S.groups.has(k))+'">'+esc(l)+'</button>').join("")}drawGroups();
+$("offer").innerHTML=Object.entries(OFFERS).map(([k,l])=>'<button type="button" data-o="'+k+'" aria-pressed="'+S.offers.has(k)+'">'+esc(l).replace("-","\u2011")+'</button>').join("");
+$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g,keys=Object.keys(GROUPS),all=S.groups.size===keys.length;
+  if(g==="__all")S.groups=new Set(all?["gastro","ubyt","krasa","auto"]:keys);else if(all)S.groups=new Set([g]);else{S.groups.has(g)?S.groups.delete(g):S.groups.add(g);if(!S.groups.size)S.groups.add(g)}
+  drawGroups();search()});
+$("offer").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;const o=b.dataset.o;if(S.offers.has(o)){if(S.offers.size>1)S.offers.delete(o)}else S.offers.add(o);
+  S.offer=[...S.offers][0];for(const x of $("offer").children)x.setAttribute("aria-pressed",S.offers.has(x.dataset.o));search()});
+$("form").addEventListener("submit",e=>{e.preventDefault();search(true)});
+$("radius").addEventListener("change",()=>search());$("onlyContact").addEventListener("change",()=>search());let sIdx=-1,sList=[];
+function suggest(){const q=norm($("town").value),box=$("sugg");if(!q){closeSugg();return}
+  sList=S.towns.filter(t=>norm(t.name).startsWith(q)).slice(0,8);if(sList.length<8)sList=sList.concat(S.towns.filter(t=>!norm(t.name).startsWith(q)&&norm(t.name).includes(q)).slice(0,8-sList.length));
+  if(!sList.length){box.innerHTML='<button type="button" disabled>Takovou obec v datech nemám</button>';box.hidden=false;return}
+  sIdx=-1;box.innerHTML=sList.map((t,i)=>'<button type="button" role="option" data-i="'+i+'" aria-selected="false">'+esc(t.name)+'<small>'+t.n+' podniků</small></button>').join("");box.hidden=false;$("town").setAttribute("aria-expanded","true")}
+function closeSugg(){$("sugg").hidden=true;$("town").setAttribute("aria-expanded","false")}
+function choose(i){const t=sList[i];if(!t)return;$("town").value=t.name;closeSugg();search()}
+$("town").addEventListener("input",suggest);$("town").addEventListener("focus",()=>{if($("town").value)suggest()});
+$("town").addEventListener("keydown",e=>{const box=$("sugg");if(box.hidden)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sIdx=clamp(sIdx+(e.key==="ArrowDown"?1:-1),0,sList.length-1);[...box.children].forEach((b,i)=>b.setAttribute("aria-selected",i===sIdx))}
+  else if(e.key==="Enter"&&sIdx>=0){e.preventDefault();choose(sIdx)}else if(e.key==="Escape")closeSugg()});
+$("sugg").addEventListener("mousedown",e=>{const b=e.target.closest("[data-i]");if(b){e.preventDefault();choose(+b.dataset.i)}});
+$("town").addEventListener("blur",()=>setTimeout(closeSugg,120));
+$("sort").addEventListener("change",()=>{S.shown=25;render()});
+$("tiles").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;S.tile=S.tile===b.dataset.t?null:b.dataset.t;S.shown=25;render()});
+$("more").onclick=()=>{S.shown+=25;render()};
+$("pickClear").onclick=()=>{S.pick=null;S.shown=25;render()};
+$("table").addEventListener("click",e=>{
+  const dd=e.target.closest("[data-det]");if(dd){openDetail(dd.dataset.det);return}
+  const o=e.target.closest("[data-open]");if(o){S.open=S.open===o.dataset.open?null:o.dataset.open;const rr=S.last&&S.last.rows.find(x=>x.b.id===S.open);if(rr)rr.b._o=rr.o;dirty=false;render();return}
+  const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
+  const k=e.target.closest("[data-mk]");if(k){const id=k.dataset.mk,key=k.dataset.k,b=S.all.find(x=>x.id===id);if(!b)return;const mm=S.mk[id]&&S.mk[id][key],nx=!mm?"ano":mm==="ano"?"ne":"?";
+    const m=S.mk[id]||(S.mk[id]={});if(nx==="?")delete m[key];else m[key]=nx;if(!Object.keys(m).length)delete S.mk[id];
+    if(S.last)S.last.rows.forEach(r=>{if(r.b.id===id){const q=rateAll(r.b);r.s=q.s;r.why=q.why;r.o=q.o}});render();saveSoon();return}
+  const ch=e.target.closest("[data-chan]");if(ch){chan=ch.dataset.chan;dirty=false;render();return}
+  if(e.target.closest("[data-copytext]")){const s=$("mSubj"),t=$("mText");copy((chan==="mail"&&s?"Předmět: "+s.value+"\n\n":"")+t.value);if(S.open&&!S.hist[S.open])setStav(S.open,"osloveno")}});
+$("table").addEventListener("input",e=>{if(e.target.id==="mText"){dirty=true;return}
+  const f=e.target.closest("[data-sg]");if(!f)return;S.sign[f.dataset.sg]=f.value.trim().slice(0,120);saveSoon();
+  if(!dirty){const b=S.all.find(x=>x.id===S.open);if(b)$("mText").value=message(b)}});
+$("table").addEventListener("change",e=>{const s=e.target.closest("[data-stav]");if(s&&s.value){setStav(s.dataset.stav,s.value);toast("Uloženo do Moje oslovení")}});
+$("hlist").addEventListener("change",e=>{const s=e.target.closest("[data-hstav]");if(s)setStav(s.dataset.hstav,s.value)});
+$("goHist").onclick=()=>$("hist").scrollIntoView({behavior:RM?"auto":"smooth"});
+$("dataOv").addEventListener("click",e=>{if(e.target.id==="dataOv")$("dataOv").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("dataOv").hidden=true});
+$("dataClose").onclick=()=>$("dataOv").hidden=true;
+$("useDemo").onclick=async()=>{await idbSet("data",null);S.pending=null;$("saveBox").hidden=true;await loadDemo();$("dataMsg").textContent="Používáš ukázková data (jen v tomto prohlížeči).";search()};
+$("files").addEventListener("change",async e=>{const fs=[...e.target.files];if(!fs.length)return;$("dataMsg").textContent="Načítám…";
+  try{let list=[],info=[];for(const f of fs){const j=JSON.parse(await f.text());const rows=Array.isArray(j)?j:(j.podniky||[]);const p=withKit(parse(rows,!!(j&&j.od)),j&&j.vybava);list=list.concat(p);info.push(f.name)}
+    if(!list.length)throw new Error("empty");
+    await idbSet("data",{list,info:info.join(", ")});setData(list,"own",info.join(", "));S.pending=S.all;S.pendingInfo=info.join(", ");
+    $("dataMsg").textContent="Načteno "+S.all.length.toLocaleString("cs-CZ")+" podniků do tohoto prohlížeče.";$("saveBox").hidden=!(S.owner&&S.db);$("prog").hidden=true;$("prog").firstChild.style.width="0";search()}
+  catch(err){$("dataMsg").textContent="Tenhle soubor neumím přečíst. Nahraj podniky.json nebo nove_mapa.json z Radaru podniků."}});
+$("saveDb").onclick=saveDb;
+
+async function loadDemo(){try{const r=await fetch("data.json");if(!r.ok)throw 0;const j=await r.json();setData(withKit(parse(j.podniky,false),j.vybava),"full","")}catch(e){$("dnote").textContent="Ukázková data se nepodařilo načíst."}}
+(async()=>{const own=await idbGet("data");if(own&&Array.isArray(own.list)&&own.list.length)setData(own.list,"own",own.info||"");else await loadDemo();
+  renderHist();search();
+  const fromDb=await connect();const hasOwn=own&&Array.isArray(own.list)&&own.list.length;
+  if(hasOwn&&S.owner&&S.db){S.pending=parse(own.list.map(pack),false);S.pendingInfo=own.info||""}
+  if(fromDb){S.booted=false;search()}else setData(S.all,S.src,S.srcInfo);
+  renderHist()})();
+}
+</script>
+<div class="detwrap" id="detWrap" hidden><div class="detbg" data-dclose></div><aside class="det" id="det" role="dialog" aria-modal="true" aria-label="Rozbor podniku" tabindex="-1"></aside></div>
+<script>
+document.addEventListener("click",e=>{if(e.target.closest("[data-dclose]")){closeDetail();return}const o=e.target.closest("[data-dopen]");if(o){const id=o.dataset.dopen;closeDetail();S.open=id;const rr=S.last&&S.last.rows.find(x=>x.b.id===id);if(rr)rr.b._o=rr.o;render();const el=document.querySelector('.tr[data-id="'+CSS.escape(id)+'"]');if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.det)closeDetail()});
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakub Táborský – Portfolio</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jakub Táborský – Portfolio">
+<meta property="og:description" content="Videos, web apps and marketing made with AI. Work samples, CV and contact.">
+<meta property="og:url" content="https://jakub-taborsky.netlify.app/en.html">
+<meta property="og:image" content="https://jakub-taborsky.netlify.app/og-en.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317171A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23F5F2EC' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Jakub Táborský: AI videos, web apps and a background in hospitality and events.">
+<style>
+:root{--bg:#F5F2EC;--card:#FFFFFF;--ink:#17171A;--mut:#5F5B55;--line:#E4DED3;--acc:#D2502A;--acc2:#1F4E79;--soft:#EFE9DF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,242,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+nav ul a:hover{background:var(--soft);color:var(--ink)}
+nav ul a.cta{background:var(--ink);color:var(--bg)}
+header{padding:88px 0 64px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mut);margin-bottom:22px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.18)}
+h1{font-size:clamp(44px,7vw,86px);line-height:.98;letter-spacing:-.035em;margin:0 0 26px;font-weight:850;max-width:none}
+h1 span{color:var(--acc)}
+.lead{font-size:clamp(18px,2.1vw,22px);color:var(--mut);max-width:58ch;margin:0 0 30px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px;padding:0;list-style:none}
+.tags li{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-weight:650;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:750;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sh small{display:block;font-weight:800;color:var(--acc);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0}
+.sh p{margin:0;color:var(--mut);max-width:46ch}
+.case{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-bottom:26px;box-shadow:0 30px 60px -45px rgba(23,23,26,.45)}
+.case:nth-of-type(even){grid-template-columns:1fr 1.15fr}
+.case:nth-of-type(even) .shot{order:2}
+.shot{background:var(--soft);padding:26px;display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:auto;object-fit:contain}
+.shot img{border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(23,23,26,.5)}
+.body{padding:34px 34px 30px;display:flex;flex-direction:column;gap:16px}
+.body h3{font-size:30px;letter-spacing:-.02em;line-height:1.1;margin:0}
+.body .one{margin:0;font-size:18px;color:var(--mut)}
+dl{margin:0;display:grid;gap:12px}
+dt{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2)}
+dd{margin:2px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;font-weight:650;padding:4px 10px;border-radius:8px;background:var(--soft)}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:var(--acc);border-bottom:2px solid currentColor;padding-bottom:2px}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vid{display:flex;flex-direction:column;gap:14px}
+.phone{background:var(--ink);border-radius:30px;padding:9px;box-shadow:0 30px 50px -30px rgba(23,23,26,.6)}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:22px;background:#fff;object-fit:cover}
+.vid h3{margin:0;font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.vid p{margin:0;color:var(--mut);font-size:15.5px}
+.how{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s;padding:0;list-style:none}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;counter-increment:s}
+.how li:before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:10px;font-size:15px}
+.how b{display:block;margin-bottom:4px}
+.how span{color:var(--mut);font-size:15px}
+.note{margin:18px 0 0;font-size:14.5px;color:var(--mut)}
+.school{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.paper .y{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--mut)}
+.paper .y em{font-style:normal;color:var(--acc2)}
+.paper h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.paper p{margin:0}
+.paper ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.big{display:flex;gap:28px;flex-wrap:wrap;padding:14px 0 4px;border-top:1px dashed var(--line);margin-top:auto}
+.big div{font-size:14px;color:var(--mut)}
+.big b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.about p{margin:0 0 16px;font-size:18px}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fact b{min-width:118px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc2)}
+.fact span{font-size:16px}
+footer{background:var(--ink);color:var(--bg);padding:72px 0 40px;margin-top:40px}
+footer h2{max-width:16ch}
+footer .btns{margin-top:28px}
+footer .btn{border-color:var(--bg)}
+footer .btn.p{background:var(--bg);color:var(--ink)}
+footer .btn:not(.p){color:var(--bg)}
+footer small{display:block;margin-top:56px;color:#A9A49B;font-size:14px}
+@media (max-width:900px){
+  nav ul li:not(:last-child){display:none}
+  .case,.case:nth-of-type(even){grid-template-columns:1fr}
+  .case:nth-of-type(even) .shot{order:0}
+  .vids{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+  .how{grid-template-columns:1fr 1fr}
+  .school,.about{grid-template-columns:1fr}
+  header{padding:56px 0 44px}
+  .body{padding:26px 24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hi{font-weight:700;font-size:18px;margin:0 0 14px;color:var(--mut)}
+h1{font-size:clamp(42px,5.6vw,72px)}
+.collage{position:relative;aspect-ratio:1/0.92}
+.win{background:#fff;border:1px solid var(--line);border-radius:14px;padding-top:26px;position:relative;box-shadow:0 30px 60px -32px rgba(23,23,26,.5);overflow:hidden}
+.win i{position:absolute;top:9px;width:9px;height:9px;border-radius:50%;background:#E4DED3}
+.win i:nth-child(1){left:12px}.win i:nth-child(2){left:26px}.win i:nth-child(3){left:40px}
+.win img{width:100%;height:auto;border:0!important;border-radius:0!important;box-shadow:none!important}
+.collage .win{position:absolute;left:0;top:4%;width:88%}
+.collage .ph{position:absolute;width:30%;background:var(--ink);border-radius:20px;padding:6px;box-shadow:0 26px 40px -22px rgba(23,23,26,.7)}
+.collage .ph img{border-radius:15px;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.collage .ph.a{right:14%;bottom:0;transform:rotate(-4deg)}
+.collage .ph.b{right:0;bottom:7%;transform:rotate(5deg)}
+.shot{padding:30px;align-items:center;justify-content:center}
+.shot .win{width:100%}
+.case{grid-template-columns:1.25fr 1fr}
+.case:nth-of-type(even){grid-template-columns:1fr 1.25fr}
+.body{padding:32px 32px 30px;gap:14px}
+.body .foot{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:auto}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.collage{max-width:520px;width:100%}.case,.case:nth-of-type(even){grid-template-columns:1fr}.shot{padding:18px}}
+
+.btn.ghost{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.brief div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.brief b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2);margin-bottom:4px}
+.brief span{font-size:15.5px}.brief em{color:var(--mut);font-style:normal}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.post>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.ainote{margin-top:28px;display:grid;grid-template-columns:200px 1fr;gap:20px;background:var(--ink);color:var(--bg);border-radius:20px;padding:24px 28px}
+.ainote b{font-size:18px}.ainote p{margin:0;color:#D9D3C9}
+@media (max-width:900px){.ainote{grid-template-columns:1fr;gap:8px}}
+.art{aspect-ratio:1/1;position:relative;padding:26px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.tagp{position:absolute;top:18px;left:18px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:#3B2418}
+.a1{background:#3B2418;color:#F7E9D7}
+.a1:after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:#C8732F;opacity:.9}
+.a1 .big1{font:850 44px/0.98 system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 18px;position:relative;z-index:1}
+.a1 .pr{margin:0;font-size:17px;position:relative;z-index:1}.a1 .pr b{display:block;font-size:46px;letter-spacing:-.03em;color:#FFC98B;line-height:1.05}
+.a1 .tm{margin:14px 0 0;font-weight:700;font-size:14px;opacity:.85;position:relative;z-index:1}
+.a2{background:#F2E3CF;color:#3B2418;align-items:flex-start}
+.a2 .big2{font:900 96px/1 system-ui,sans-serif;letter-spacing:-.05em;margin:10px 0 8px;color:#C8732F}
+.a2 .sm2{margin:0;font-size:19px;font-weight:650;max-width:15ch;line-height:1.3}
+.a3{background:#7A8F4E;color:#fff;text-align:center;align-items:center}
+.a3 .vs{margin:0;display:grid;gap:4px;font:850 36px/1.05 system-ui,sans-serif;letter-spacing:-.02em}
+.a3 .vs em{font-style:normal;font-size:16px;font-weight:800;opacity:.8;text-transform:uppercase;letter-spacing:.1em}
+.a3 .sm3{margin:18px 0 0;font-size:15px;font-weight:650;opacity:.92;max-width:22ch}
+.cap{padding:16px 18px 0;font-size:14.5px;line-height:1.5}.cap b{margin-right:6px}
+.why{margin:14px 18px 18px;padding:14px;border-radius:14px;background:var(--soft);font-size:14.5px;line-height:1.5}
+.why b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:4px}
+.why i{display:block;margin-top:8px;font-style:normal;color:var(--mut);font-size:13.5px}
+@media (max-width:900px){.brief{grid-template-columns:1fr 1fr}.posts{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+@media (max-width:600px){.fact{flex-direction:column;gap:4px}.fact b{min-width:0}.how{grid-template-columns:1fr}}
+.collage .ph.st{right:2%;bottom:-2%;width:34%;transform:rotate(4deg);border-radius:26px;padding:7px}
+.collage .ph.st img{border-radius:20px}
+.collage .ph.vl{left:-4%;right:auto;bottom:-12%;width:26%;transform:rotate(-6deg);border-radius:26px;padding:7px;z-index:1}
+.collage .ph.vl img{border-radius:20px}
+.collage .win{left:6%}
+.collage .ph.st{z-index:2}
+
+.collage{margin-bottom:0}
+.collage .ph.st{right:2%;bottom:-2%;top:auto;width:34%;transform:rotate(4deg);border-radius:26px;padding:7px;z-index:2}
+.collage .ph.st img{border-radius:20px}
+.collage .ph.vl{left:-2%;right:auto;bottom:auto;top:56%;width:34%;transform:rotate(-7deg);z-index:1;padding:7px;border-radius:26px}
+.collage .ph.vl .scr{position:relative;border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:9/16}
+.collage .ph.vl .scr img{position:absolute;left:0;right:0;top:5.5%;width:100%;height:auto;border-radius:0}
+.sb{position:absolute;left:0;right:0;top:0;height:5.5%;display:flex;align-items:center;justify-content:space-between;padding:0 8% 0 11%;font:700 clamp(7px,.72vw,10px)/1 system-ui,sans-serif;color:#111;background:#fff;z-index:1}
+.sb .isl{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:24%;height:52%;border-radius:999px;background:#0b0b0b}
+.sb .ic{display:flex;gap:3px;align-items:center}.sb svg{height:.8em;width:auto;fill:currentColor}
+
+.tr{font-weight:500;color:var(--mut);font-size:.6em}.cap i.en{font-style:italic;color:var(--mut)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><b>JT</b>Jakub Táborský</a>
+  <ul><li><a href="#projekty">Projects</a></li><li><a href="#videa">Videos</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#skola">School</a></li><li><a href="#ja">About</a></li><li><a href="index.html" lang="cs">CZ</a></li><li><a class="cta" href="#kontakt">Contact</a></li></ul>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+  <div>
+    <p class="hi">Hi, I'm Jakub Táborský</p>
+    <h1>I create videos and apps <span>with AI.</span></h1>
+    <p class="lead">Explainer videos, web apps and content that makes sense. My background is in hospitality and large events, so I know how much the customer and the deadline matter.</p>
+    <ul class="tags"><li>AI video &amp; scripts</li><li>Web apps</li><li>Marketing</li><li>English B2</li></ul>
+    <div class="btns"><a class="btn p" href="#projekty">See my work</a><a class="btn" href="mailto:taborskykuba7@gmail.com">Email me</a><a class="btn ghost" href="Jakub_Taborsky_CV.pdf" data-dl="Jakub_Taborsky_CV.pdf" data-name="Jakub_Taborsky_CV.pdf" download="Jakub_Taborsky_CV.pdf">CV (PDF) ↓</a></div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <div class="win"><i></i><i></i><i></i><img src="prace.jpg" alt=""></div>
+    <div class="ph st"><img src="story.jpg" alt=""></div></div>
+  </div>
+</div></header>
+
+<section id="projekty"><div class="wrap">
+  <div class="sh"><div><small>Selected projects</small><h2>Web apps</h2></div><p>I built both with Claude. The brief, the scoring rules, the design and the testing are my work. Both apps are in Czech.</p></div>
+
+  <article class="case">
+    <div class="shot"><div class="win"><i></i><i></i><i></i><img src="klienti.jpg?3" alt="Najdi klienty app: search form on the left, 3D map of the Czech Republic with coloured pins on the right" loading="lazy" width="1600" height="1000"></div></div>
+    <div class="body">
+      <h3>Najdi klienty <span class="tr">(Find Clients)</span></h3>
+      <p class="one">For web designers and marketers: finds local businesses that need help with their website or online sales.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>Finding companies with no website, or a bad one, means hours of clicking through maps and directories.</dd></div>
+        <div><dt>What I did</dt><dd>The app loads businesses from OpenStreetMap and checks whether they have a website, e-shop, online booking and social media. It ranks them by their chance of becoming a client and explains why, e.g. “car repair shop: job tracking and appointment booking”.</dd></div>
+        <div><dt>Features</dt><dd>Interactive 3D map of Czechia, 5 types of offer (website, booking, e-shop, social media, software), scoring by industry, a ready-to-send first message.</dd></div>
+      </dl>
+      <div class="foot"><div class="chips"><span>Claude</span><span>three.js</span><span>OpenStreetMap</span><span>UX design</span></div><a class="go" href="najdi-klienti.html" target="_blank" rel="noopener">Try the app ↗</a></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="shot"><div class="win"><i></i><i></i><i></i><img src="prace.jpg" alt="Práce na míru app: candidate profile and the three best job matches" loading="lazy" width="1600" height="1000"></div></div>
+    <div class="body">
+      <h3>Práce na míru <span class="tr">(Tailored Jobs)</span></h3>
+      <p class="one">Instead of scrolling through hundreds of ads, it shows the jobs that actually fit you.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>Job portals are full of offers that don’t match your pay, shifts or commute.</dd></div>
+        <div><dt>What I did</dt><dd>The app collects job ads from across the Czech Republic and scores them against your profile: field, salary, distance from home, shift type and experience. It updates itself every day.</dd></div>
+        <div><dt>Features</dt><dd>Multiple profiles, a match percentage for every job, commute and shift filters, light and dark mode.</dd></div>
+      </dl>
+      <div class="foot"><div class="chips"><span>Claude</span><span>Daily auto-update</span><span>Match scoring</span></div><a class="go" href="prace-na-miru.html" target="_blank" rel="noopener">Try the app ↗</a></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="videa"><div class="wrap">
+  <div class="sh"><div><small>Videos</small><h2>Explainer videos with an animated character</h2></div><p>Short, fun vertical videos (in Czech) where an animated “doctor” explains everyday topics with a wink. They show how I take a complicated subject and turn it into content people watch to the end.</p></div>
+  <div class="vids">
+    <div class="vid"><div class="phone"><video controls playsinline preload="none" poster="ibuprofen_na_lacno.jpg?2" src="ibuprofen_na_lacno.mp4"></video></div><h3>Why not to take ibuprofen on an empty stomach</h3><p>A myth almost everyone believes, and what’s actually true. 50 s</p></div>
+    <div class="vid"><div class="phone"><video controls playsinline preload="none" poster="paralen_vs_ibalgin.jpg?2" src="paralen_vs_ibalgin.mp4"></video></div><h3>Paracetamol or ibuprofen?</h3><p>The two most common painkillers compared in one minute. 62 s</p></div>
+    <div class="vid"><div class="phone"><video controls playsinline preload="none" poster="antibiotika_chripka.jpg?2" src="antibiotika_chripka.mp4"></video></div><h3>Antibiotics don’t work on the flu</h3><p>Why it doesn’t work, and what follows from that. 61 s</p></div>
+  </div>
+  <ol class="how">
+    <li><b>Idea and hook</b><span>I find a question people really ask and an angle that grabs them in the first 2 seconds.</span></li>
+    <li><b>Research</b><span>I look up and check the facts so the video is fun but true.</span></li>
+    <li><b>Script and pacing</b><span>Short sentences, a new scene every few seconds and chapters on top so viewers stay.</span></li>
+    <li><b>Production</b><span>Voice in ElevenLabs, character animation, a visual for every sentence and captions with highlighted words.</span></li>
+  </ol>
+  <p class="note">The videos are work samples, not medical advice or a collaboration with the drug makers mentioned.</p>
+</div></section>
+
+<section id="marketing"><div class="wrap">
+  <div class="sh"><div><small>Marketing</small><h2>Instagram campaign for a café</h2></div><p>Brief, visual style and three finished posts (in Czech). Each one has a different job: an offer, a person and a seasonal product.</p></div>
+  <div class="brief">
+    <div><b>Client</b><span>Kavárna Mlýnek <em>(fictional brand)</em></span></div>
+    <div><b>Problem</b><span>Busy in the mornings and at weekends, half-empty on weekdays 2–5 pm.</span></div>
+    <div><b>Goal</b><span>Bring in more guests during the quiet hours within 4 weeks.</span></div>
+    <div><b>Audience</b><span>Local students and remote workers, aged 18–35.</span></div>
+  </div>
+  <div class="posts">
+    <article class="post"><img src="post1.jpg" alt="Post: Afternoon break, coffee and homemade cake for 89 CZK, Mon–Fri 2–5 pm" loading="lazy" width="1080" height="1350">
+      <div class="cap"><b>kavarna.mlynek</b> <i class="en">“Afternoon break”</i> Every weekday from 2 to 5 pm: coffee and homemade cake for 89 CZK. Bring your laptop, our wifi is fast. Valid until the end of the month.</div>
+      <div class="why"><b>Why it works</b>One clear offer with a price and a time slot, aimed exactly at the quiet hours, gives people a reason to come now.<i>I measure: how many people say the code word “pauza” at the till.</i></div></article>
+    <article class="post"><img src="post2.jpg?2" alt="Post: barista Tereza pouring latte art, text Every latte is hand-poured" loading="lazy" width="1080" height="1350">
+      <div class="cap"><b>kavarna.mlynek</b> <i class="en">“Meet Tereza”</i> She pours latte art here every day from 7 am. What’s your favourite picture on a coffee? Tell us in the comments and she’ll pour it tomorrow.</div>
+      <div class="why"><b>Why it works</b>People follow people, not products. A familiar face builds trust, and the question at the end drives comments, which boost reach.<i>I measure: comments and saves.</i></div></article>
+    <article class="post"><img src="post3.jpg" alt="Post: plum cake and cappuccino by the window, text The plum cake is back" loading="lazy" width="1080" height="1350">
+      <div class="cap"><b>kavarna.mlynek</b> <i class="en">“The plum cake is back”</i> Baked every morning from local plums, and when it’s gone, it’s gone. Who’s having a slice this afternoon?</div>
+      <div class="why"><b>Why it works</b>Seasonality and “only until sold out” create fear of missing out and pull people in during the afternoon.<i>I measure: slices sold between 2 and 5 pm.</i></div></article>
+  </div>
+  <div class="ainote"><b>How I work with AI</b><p>The café is fictional, so the photos in this sample are AI-generated. With a real client I start from their own photos, spaces and people, and use AI to improve them (light, colour, retouching, formats for social media), not to replace them. I put together the visual style, copy and layouts with the help of AI and fine-tuned them myself.</p></div>
+</div></section>
+
+<section id="skola"><div class="wrap">
+  <div class="sh"><div><small>School</small><h2>Hospitality school projects</h2></div><p>Secondary School Hybešova Boskovice, Hospitality Management. Both papers (in Czech) can be downloaded in full.</p></div>
+  <div class="school">
+    <article class="paper">
+      <div class="y"><span>Final graduation thesis</span><em>2026</em></div>
+      <h3>Film tourism in Czechia: actor Miroslav Táborský and the town of Tábor</h3>
+      <p>How films and TV series bring tourists to specific places, using actor Miroslav Táborský and the town of Tábor as an example. In the practical part I designed a themed weekend stay for a hotel, from the programme to the costing.</p>
+      <ul>
+        <li>Analysis of film tourism and of accommodation and dining in Tábor</li>
+        <li>A 4-course gala menu with Moravian wine pairing</li>
+        <li>Costing of every course: ingredients, 200% markup, 12% VAT</li>
+        <li>Coordination across the hotel: events, F&amp;B, housekeeping, front office, Previo system</li>
+      </ul>
+      <div class="big"><div><b>43</b>pages</div><div><b>2</b>parts: theory and practical design</div></div>
+      <a class="go" href="maturitni-prace-filmovy-turismus.pdf" data-dl="maturitni-prace-filmovy-turismus.pdf" data-name="Taborsky_maturitni_prace_Filmovy_turismus.pdf" download="Taborsky_maturitni_prace_Filmovy_turismus.pdf">Download full paper (PDF) ↓</a>
+    </article>
+    <article class="paper">
+      <div class="y"><span>Year project</span><em>2025</em></div>
+      <h3>Janek Rubeš and his travel projects</h3>
+      <p>An analysis of the work of Janek Rubeš (Honest Guide, Kluci z Prahy) and its impact on tourism in Prague.</p>
+      <ul>
+        <li>A weekend itinerary “Prague according to Janek Rubeš”: no crowds, no tourist traps</li>
+        <li>A timetable and costs for every stop</li>
+        <li>My own email interview with Janek Rubeš himself</li>
+      </ul>
+      <div class="big"><div><b>23</b>pages</div><div><b>1</b>personal interview with Janek Rubeš</div></div>
+      <a class="go" href="rocnikova-prace-janek-rubes.pdf" data-dl="rocnikova-prace-janek-rubes.pdf" data-name="Taborsky_rocnikova_prace_Janek_Rubes.pdf" download="Taborsky_rocnikova_prace_Janek_Rubes.pdf">Download full paper (PDF) ↓</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="ja"><div class="wrap about">
+  <div>
+    <div class="sh" style="margin-bottom:22px"><div><small>About me</small><h2>Used to pressure, excited about AI</h2></div></div>
+    <p>As a waiter I served VIP guests at MotoGP Brno in shifts of up to 18 hours and worked at the Orea Blansko hotel. I know what a happy guest and a met deadline mean.</p>
+    <p>I’ve been into AI from the start, but I don’t see it as a replacement for real work. I like combining real photos, places and people with AI that makes them better and speeds up the work. I always check and fine-tune the result myself.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Experience</b><span>Orea Blansko hotel (waiter, 2025) · MotoGP Brno, VIP hospitality (2025, 2026) · balls and corporate events</span></div>
+    <div class="fact"><b>Education</b><span>Secondary School Hybešova Boskovice, Hospitality, graduated 2026</span></div>
+    <div class="fact"><b>Languages</b><span>Czech (native), English B2 (Cambridge)</span></div>
+    <div class="fact"><b>Tools</b><span>Claude, ChatGPT (images), ElevenLabs (voice), MS Office</span></div>
+    <div class="fact"><b>Other</b><span>Driving licence B, own car</span></div>
+  </div>
+</div></section>
+
+<footer id="kontakt"><div class="wrap">
+  <h2>Looking for someone who isn’t afraid of new things?</h2>
+  <div class="btns"><a class="btn p" href="mailto:taborskykuba7@gmail.com">taborskykuba7@gmail.com</a><a class="btn" href="tel:+420739888921">+420 739 888 921</a><a class="btn" href="Jakub_Taborsky_CV.pdf" data-dl="Jakub_Taborsky_CV.pdf" data-name="Jakub_Taborsky_CV.pdf" download="Jakub_Taborsky_CV.pdf">Download CV (PDF) ↓</a></div>
+  <small>Jakub Táborský · Cetkovice near Boskovice, Czech Republic · 2026</small>
+</div></footer>
+
+<script>
+(function(){
+  let dl=null,ready=false;
+  try{window.claude&&claude.use("downloads").then(n=>{dl=n;ready=true}).catch(()=>{ready=true})}catch(e){}
+  const cache={};
+  function blobOf(p){return cache[p]||(cache[p]=fetch(p).then(r=>{if(!r.ok)throw 0;return r.blob()}))}
+  document.querySelectorAll("[data-dl]").forEach(a=>{
+    a.addEventListener("pointerenter",()=>blobOf(a.dataset.dl).catch(()=>{}),{once:true});
+    a.addEventListener("click",async e=>{
+      if(!dl)return;
+      e.preventDefault();
+      try{const b=await blobOf(a.dataset.dl);await dl.save({filename:a.dataset.name,data:b})}
+      catch(err){if(err&&err.code==="declined")return;if(err&&(err.code==="unavailable"||err.code==="host_unavailable"))location.href=a.getAttribute("href")}
+    });
+  });
+})();
+</script>
+</body>
+</html>
