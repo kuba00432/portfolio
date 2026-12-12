@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakub Táborský – vlastní projekty</title>
+<meta name="description" content="Jakub Táborský z Cetkovic u Boskovic. Vlastní webové aplikace, krátká vysvětlující videa a obsah na sociální sítě.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:D;src:url(DMSans.woff) format("woff");font-weight:100 1000;font-display:swap}
+@font-face{font-family:T;src:url(DMSans.woff) format("woff");font-weight:100 1000;font-display:swap}
+:root{--bg:#F6F6F2;--paper:#FFFFFF;--ink:#131312;--mut:#6C6C66;--line:rgba(19,19,18,.16);--hair:rgba(19,19,18,.09);--acc:#E8541F;--accd:#C2410F;--panel:#ECECE6;
+--teal:#2F5D56;--tealbg:#E4ECE8;--g:#D7E6D3;--y:#F3E7BD;--r:#F0D7D0;--in:clamp(20px,3.4vw,40px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 D,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1320px;margin:0 auto;padding:0 var(--in)}
+.S{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-weight:400;letter-spacing:-.02em}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:500 15px/1 D,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill.acc{background:var(--acc)}.pill.acc:hover{background:var(--accd)}
+.pill.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.pill.sm{height:38px;padding:0 16px;font-size:14px}
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+.ul:hover{background-size:100% 1px}
+.kick{font:500 13px/1 D,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* hlavička */
+.hd{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+.hd.sc{background:rgba(246,246,242,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
+.hd .w{display:flex;align-items:center;gap:28px;height:68px}
+.hd .nm{font:500 17px/1 D,sans-serif;text-decoration:none}
+.hd nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.hd .lng{font:500 13px/1 D,sans-serif;text-decoration:none;padding:8px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:820px){.hd nav{display:none}.hd .lng{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,110px) 0 clamp(48px,5vw,72px)}#projekty{padding-top:0}#projekty>.w{background:linear-gradient(var(--line),var(--line)) var(--in) 0/calc(100% - 2*var(--in)) 1px no-repeat;padding-top:clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(64px,11vw,168px);line-height:.88;letter-spacing:-.045em}
+.hero h1 i{font-style:italic;color:var(--acc)}
+.hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(32px,4vw,56px);align-items:end}
+.hg .st{grid-column:1/8;font-size:clamp(21px,2vw,28px);line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
+.hg .st span{color:var(--mut)}
+.hg .act{grid-column:9/13;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mail{display:inline-flex;align-items:center;gap:10px;font-size:17px}
+.mail button{border:0;background:var(--panel);border-radius:999px;height:30px;padding:0 12px;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,72px)}
+.facts div{padding-top:14px;border-top:1px solid var(--line)}
+.facts b{display:block;font:400 clamp(26px,2.6vw,36px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.facts span{font-size:14.5px;color:var(--mut)}
+@media(max-width:860px){.hg .st,.hg .act{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}}
+
+/* sekce */
+.sec{padding:clamp(72px,9vw,140px) 0 0}
+.sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(28px,3.5vw,48px)}
+.sh h2{grid-column:1/8;font-size:clamp(40px,5.4vw,80px);line-height:.98;letter-spacing:-.035em}
+.sh h2 i{font-style:italic}
+.sh p{grid-column:9/13;color:var(--mut);font-size:16.5px}
+@media(max-width:860px){.sh h2,.sh p{grid-column:1/-1}}
+
+/* aplikace */
+.apps{display:grid;gap:clamp(56px,7vw,110px)}.app{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:center}.app>.tile{grid-column:1/8}.app>.tx{grid-column:9/13}.app.rev>.tile{grid-column:6/13;grid-row:1}.app.rev>.tx{grid-column:1/5;grid-row:1}.tx .cap{margin-top:0}
+.tile{display:block;text-decoration:none}
+.tile .im{position:relative;border-radius:6px;overflow:hidden;background:var(--panel);aspect-ratio:16/10}
+.tile .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.4s var(--ease)}
+.tile:hover .im img{transform:scale(1.04)}
+.tile .go{position:absolute;right:14px;bottom:14px;background:#fff;border-radius:999px;padding:9px 14px;font:500 14px/1 D,sans-serif;opacity:0;transform:translateY(6px);transition:.3s var(--ease)}
+.tile:hover .go{opacity:1;transform:none}
+.cap{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px 0 0;border-top:1px solid var(--ink);margin-top:14px;font-size:14px}
+.cap b{font-weight:500}.cap span{color:var(--mut)}.cap .r{margin-left:auto}
+.app h3{margin-top:14px;font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.03em}
+.app .one{margin-top:8px;font-size:18px;max-width:46ch}
+.app .more{margin-top:14px;border:0;background:none;padding:0;font:500 15.5px/1.4 D,sans-serif;color:var(--accd)}
+.app .more:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.app>.tile,.app>.tx,.app.rev>.tile,.app.rev>.tx{grid-column:1/-1;grid-row:auto}.tx{margin-top:16px}}
+
+/* příběh projektu */
+.dv{position:fixed;inset:0;z-index:90;background:rgba(19,19,18,.32);opacity:0;pointer-events:none;transition:opacity .3s}
+.dv.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(620px,100%);background:var(--bg);overflow:auto;padding:28px clamp(22px,4vw,44px) 48px;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.dr.on{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.dr .x{position:sticky;top:0;float:right;width:42px;height:42px;border:0;border-radius:999px;background:var(--panel);font-size:22px}
+.dr h3{clear:both;padding-top:12px;font-size:clamp(36px,4vw,52px);line-height:1;letter-spacing:-.035em}
+.dr .lead{margin-top:14px;font-size:19px;line-height:1.45}
+.dr img{margin-top:24px;border-radius:6px}
+.dr h4{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font:500 13px/1 D,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.dr p.t{margin-top:10px}
+.dr ul{margin:10px 0 0;padding-left:20px}.dr li{margin:4px 0}
+.dr .ft{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+
+/* kampaň */
+.camp{border-radius:10px}
+
+/* videa */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vid{border:0;background:none;padding:0;text-align:left}
+.vid .pl{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#222}
+.vid video,.vid .pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .pl::after{content:"▶";position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink);font-size:15px;padding-left:3px;transition:transform .3s var(--ease)}
+.vid:hover .pl::after{transform:scale(1.08)}
+.vid .cap{margin-top:12px}
+.vid h3{margin-top:10px;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(36px,4vw,56px)}
+.how div{padding-top:12px;border-top:1px solid var(--line)}
+.how b{display:block;font-weight:500;margin-bottom:4px}.how p{font-size:15px;color:var(--mut)}
+@media(max-width:860px){.vids{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vids{grid-template-columns:1fr;max-width:340px}.how{grid-template-columns:1fr}}
+.vm{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.9);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.vm.on{opacity:1;pointer-events:auto}
+.vm video{max-height:88vh;max-width:92vw;border-radius:10px}
+.vm .x{position:absolute;top:18px;right:18px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
+
+/* školní práce */
+.log{border-top:1px solid var(--ink)}
+.lr{display:grid;grid-template-columns:7fr 5fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.lr:hover{padding-left:14px}
+.lr h3{font-size:clamp(26px,2.6vw,36px);line-height:1.08;letter-spacing:-.025em}
+.lr .m{margin-top:8px;font-size:14px;color:var(--mut)}
+.lr p{font-size:16px}
+.lr ul{margin:10px 0 14px;padding-left:18px;font-size:15px;color:var(--mut)}
+@media(max-width:760px){.lr{grid-template-columns:1fr;gap:10px}}
+
+/* o mně */
+.me{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.me .st{grid-column:1/9;font-size:clamp(24px,2.6vw,36px);line-height:1.25;letter-spacing:-.015em}
+.me .st span{color:var(--mut)}
+.sk{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(28px,3vw,44px)}
+.sk div{padding-top:12px;border-top:1px solid var(--line)}
+.sk b{display:block;font-weight:500;margin-bottom:6px}.sk p{font-size:15.5px;color:var(--mut)}
+@media(max-width:860px){.me .st{grid-column:1/-1}.sk{grid-template-columns:1fr}}
+
+/* kontakt */
+.ct{margin-top:clamp(72px,9vw,140px);background:var(--paper);border-radius:10px;padding:clamp(32px,5vw,72px)}
+.ct h2{font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.04em}
+.ct .big{display:inline-block;margin-top:22px;font:400 clamp(26px,3.4vw,48px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid var(--acc)}
+.ct .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ft2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:28px 0 40px;font-size:14px;color:var(--mut)}
+
+/* odhalování */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14.5px}
+</style>
+<style>.lab{font:500 12.5px/1 D,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.camp{background:var(--tealbg);border-radius:22px;padding:clamp(24px,4vw,56px)}
+.cgrid{margin-bottom:clamp(32px,4vw,52px)}.brief2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.brief2>div{padding-top:16px;border-top:2px solid var(--teal)}
+.brief2 .lab{color:var(--teal);display:block;margin-bottom:8px}
+.brief2 p{margin:0;font-size:clamp(16px,1.25vw,18px);line-height:1.45}
+.phone{background:#fff;border-radius:38px;padding:18px 14px 16px;box-shadow:0 0 0 9px #16140F,0 40px 70px -30px rgba(20,40,36,.6);max-width:340px;justify-self:center;width:100%}
+.pbar{text-align:center;font:700 15px/1 T;padding:6px 0 14px}
+.prow{display:flex;gap:12px;align-items:center;padding:0 4px}
+.pav,.igc .av,.sh2 .av{flex:none;border-radius:50%;background:url(kakabu-avatar.png) center/cover}
+.pav{width:62px;height:62px;box-shadow:0 0 0 2px #fff,0 0 0 4px #D6249F}
+.prow b{display:block;font:700 14.5px/1.2 T}.prow span{font-size:13px;color:#555}
+.hl{display:flex;gap:14px;padding:14px 4px}
+.hl span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:#333}
+.hl i{width:52px;height:52px;border-radius:50%;background:center/cover;box-shadow:0 0 0 2px #fff,0 0 0 3px #ccc}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -14px}
+.pgrid i{aspect-ratio:4/5;background:center/cover;position:relative}
+.pgrid i.new::after{content:"";position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff}
+.pnote{display:flex;align-items:center;gap:8px;margin:12px 4px 0;font-size:12.5px;color:#555}
+.pnote span{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.posts{display:grid;grid-template-columns:1fr 1fr 1fr .78fr;gap:18px;align-items:start}
+.igc{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 40px -26px rgba(20,40,36,.5)}
+.igh{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.igc .av{width:30px;height:30px}
+.igh b{font:700 13.5px/1 T}.igh .pl{font-size:12px;color:#777}.igh .dots{margin-left:auto;font-size:11px;color:#333;letter-spacing:1px}
+.igc .fr{border-radius:0}
+.iga{display:flex;gap:14px;padding:10px 12px 4px;color:#16140F}.iga .sp{flex:1}
+.igcap{margin:0;padding:4px 12px 14px;font-size:13.5px;line-height:1.4}
+.igcap b{font-weight:700}
+.story{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 20px 40px -26px rgba(20,40,36,.5)}
+.story .fr{border-radius:0}
+.sbar{position:absolute;left:10px;right:10px;top:8px;height:3px;border-radius:3px;background:rgba(255,255,255,.4);z-index:2;overflow:hidden}
+.sbar i{display:block;height:100%;width:60%;background:#fff}
+.sh2{position:absolute;left:10px;right:10px;top:18px;z-index:2;display:flex;align-items:center;gap:8px;color:#fff;font-size:12.5px}
+.sh2 .av{width:28px;height:28px;box-shadow:0 0 0 1.5px #fff}.sh2 b{font:700 13px/1 T}.sh2 span{opacity:.75}
+.why{margin:12px 2px 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.why b{color:var(--teal);font-weight:600}
+@media(max-width:1000px){.posts{grid-template-columns:1fr 1fr}.brief2{grid-template-columns:1fr}}
+@media(max-width:560px){.posts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd"><div class="w">
+  <a class="nm" href="#top">Jakub Táborský</a>
+  <nav><a class="ul" href="#projekty">Projekty</a><a class="ul" href="#omne">O mně</a><a class="ul" href="#kontakt">Kontakt</a></nav>
+  <a class="lng" href="https://jakubtaborsky.cz/en" lang="en">EN</a>
+  <a class="pill acc sm" href="Jakub_Taborsky_CV.pdf" download>CV (PDF)</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+  <h1 class="S rv">Jakub<br><i>Táborský</i></h1>
+  <div class="hg">
+    <p class="st rv">Vymýšlím a stavím vlastní webové aplikace, krátká vysvětlující videa a obsah na sociální sítě. <span>Od nápadu po hotovou věc, kterou si můžete hned vyzkoušet.</span></p>
+    <div class="act rv">
+      <span class="mail"><a class="ul" href="mailto:jakub@jakubtaborsky.cz">jakub@jakubtaborsky.cz</a><button type="button" data-copy="jakub@jakubtaborsky.cz">Kopírovat</button></span>
+      <span class="mut" style="font-size:15px">Cetkovice · Brno · řidičák B · k dispozici od února 2027</span>
+      <a class="pill" href="#projekty">Ukázat projekty ↓</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="projekty"><div class="w">
+  <div class="sh"><h2 class="S rv">Vlastní nápady,<br><i>dotažené do konce</i></h2><p class="rv">Obě aplikace začaly jako můj nápad. Všiml jsem si problému, vymyslel řešení a dotáhl ho do aplikace, kterou si můžete otevřít.</p></div>
+  <div class="apps">
+    <article class="app rv">
+      <a class="tile" href="https://jakubtaborsky.cz/najdi-klienti" target="_blank" rel="noopener"><div class="im"><img src="klienti.jpg" alt="Aplikace Najdi klienty"><span class="go">Otevřít ↗</span></div></a>
+      <div class="tx">      <div class="cap"><b>Najdi klienty</b><span>webová aplikace</span><span>2026</span><a class="r ul" href="https://jakubtaborsky.cz/najdi-klienti" target="_blank" rel="noopener">Vyzkoušet ↗</a></div>
+      <h3 class="S">Najde podniky, které potřebují web</h3>
+      <p class="one">Z více než 10 000 podniků v Česku vybere ty, kterým chybí web, e-shop nebo online rezervace, a seřadí je podle šance na zakázku.</p>
+      <button class="more" type="button" data-story="s1">Jak to vzniklo →</button></div>
+    </article>
+    <article class="app rev rv">
+      <a class="tile" href="https://jakubtaborsky.cz/prace-na-miru" target="_blank" rel="noopener"><div class="im"><img src="prace.jpg" alt="Aplikace Práce na míru"><span class="go">Otevřít ↗</span></div></a>
+      <div class="tx">      <div class="cap"><b>Práce na míru</b><span>webová aplikace</span><span>2026</span><a class="r ul" href="https://jakubtaborsky.cz/prace-na-miru" target="_blank" rel="noopener">Vyzkoušet ↗</a></div>
+      <h3 class="S">Seřadí nabídky práce podle člověka</h3>
+      <p class="one">Každé ráno stáhne stovky nabídek z jobs.cz a u každé spočítá, jak moc sedí konkrétnímu člověku.</p>
+      <button class="more" type="button" data-story="s2">Jak to vzniklo →</button></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="kampan"><div class="w">
+  <div class="sh"><h2 class="S rv">Instagram pro<br><i>Kakabu café</i></h2><p class="rv">Ukázkový návrh příspěvků pro skutečnou kavárnu v Boskovicích. Cílová skupina, vizuální styl a hotové příspěvky.</p></div>
+  <div class="camp rv">
+    <div class="cgrid"><div class="brief2">
+      <div><span class="lab">Co jsem viděl</span><p>Profil má vtipná videa ze zákulisí. Chybí ale příspěvky, které novému hostovi řeknou, kdy a proč přijít.</p></div>
+      <div><span class="lab">Cíl</span><p>Doplnit feed o jasné a užitečné příspěvky: snídaně, nápoje, dorty na objednávku.</p></div>
+      <div><span class="lab">Styl</span><p>Barva z jejich loga, dvě písma a hodně klidu. Fotka je vždycky hlavní.</p></div>
+    </div></div>
+    <div class="posts">
+    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-snidane.jpg" alt="Příspěvek: Snídaně v Kakabu"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Snídaně v Kakabu. Přijď si dát klidné ráno, než začne den.</p></div><p class="why"><b>Proč:</b> fotka jídla a otevírací doba v jednom, odpovídá na „kdy můžu přijít“.<br><b>Měřím:</b> uložení a dotazy na rezervaci</p></div>
+    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-espresso.jpg" alt="Příspěvek: Kafe, jak ho ještě neznáš"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Kafe, jak ho ještě neznáš. Zastav se ochutnat něco jiného než klasické latte.</p></div><p class="why"><b>Proč:</b> detail přípravy budí zvědavost.<br><b>Měřím:</b> komentáře a sdílení</p></div>
+    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-dorty.jpg" alt="Příspěvek: Dorty a sweet bar"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Dorty na objednávku i celý sweet bar na oslavu. Stačí zavolat.</p></div><p class="why"><b>Proč:</b> služba, o které se moc neví, telefon je přímo v příspěvku.<br><b>Měřím:</b> telefonáty a objednávky</p></div>
+    <div class="post st"><div class="story"><div class="sbar"><i></i></div><div class="sh2"><span class="av"></span><b>kakabu_cafe</b><span>2 h</span></div><div class="fr"><img src="kakabu-story.jpg" alt="Story: Venku zima, u nás svíčky a kafe"></div></div><p class="why"><b>Story:</b> atmosféra a dnešní otevírací doba.<br><b>Měřím:</b> kliknutí na polohu</p></div>
+  </div>
+  </div>
+</div></section>
+
+<section class="sec" id="videa"><div class="w">
+  <div class="sh"><h2 class="S rv">Vtipná<br><i>naučná videa</i></h2><p class="rv">Krátká videa na výšku. Animovaný doktor s nadsázkou vysvětluje otázky, které lidi opravdu řeší. Fakta jsou ověřená. Klikněte a pusťte si je se zvukem.</p></div>
+  <div class="vids">
+    <button class="vid rv" type="button" data-v="ibuprofen_na_lacno.mp4"><div class="pl"><img src="ibuprofen_na_lacno.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">0:50</span></div><h3 class="S">Proč nebrat ibuprofen nalačno</h3></button>
+    <button class="vid rv" type="button" data-v="paralen_vs_ibalgin.mp4"><div class="pl"><img src="paralen_vs_ibalgin.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">1:02</span></div><h3 class="S">Paralen, nebo Ibalgin?</h3></button>
+    <button class="vid rv" type="button" data-v="antibiotika_chripka.mp4"><div class="pl"><img src="antibiotika_chripka.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">1:01</span></div><h3 class="S">Antibiotika na chřipku nefungují</h3></button>
+  </div>
+  <div class="how rv">
+    <div><b>Nápad a háček</b><p>Otázka, kterou lidi řeší, a úhel, který je chytne v prvních dvou vteřinách.</p></div>
+    <div><b>Rešerše</b><p>Dohledám a ověřím fakta, aby video bylo vtipné, ale pravdivé.</p></div>
+    <div><b>Scénář a rytmus</b><p>Krátké věty, nová scéna každých pár vteřin, kapitoly nahoře.</p></div>
+    <div><b>Výroba</b><p>Hlas, animace postavy, obraz ke každé větě a titulky se zvýrazněnými slovy.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="skola"><div class="w">
+  <div class="sh"><h2 class="S rv">Školní<br><i>práce</i></h2><p class="rv">SŠ Hybešova Boskovice, obor Hotelnictví. Obě práce si můžete stáhnout celé.</p></div>
+  <div class="log">
+    <div class="lr rv"><div><h3 class="S">Filmový turismus po ČR</h3><p class="m num">Maturitní práce · 2026 · 43 stran</p></div><div><p>Jak filmy přivádějí turisty na konkrétní místa. Na příkladu herce Miroslava Táborského a města Tábor.</p><ul><li>tematický víkendový pobyt pro hotel, od programu po kalkulaci</li><li>slavnostní menu o 4 chodech s moravskými víny</li><li>organizace eventu napříč hotelem, systém Previo</li></ul><a class="pill ghost sm" href="maturitni-prace-filmovy-turismus.pdf" download>Stáhnout PDF ↓</a></div></div>
+    <div class="lr rv"><div><h3 class="S">Janek Rubeš a cestování</h3><p class="m num">Ročníková práce · 2025 · 23 stran</p></div><div><p>Jak tvorba Honest Guide ovlivňuje cestovní ruch v Praze.</p><ul><li>víkend „Praha podle Janka Rubeše“ bez davů a pastí</li><li>časový plán a náklady každé zastávky</li><li>vlastní e-mailový rozhovor s Jankem Rubešem</li></ul><a class="pill ghost sm" href="rocnikova-prace-janek-rubes.pdf" download>Stáhnout PDF ↓</a></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="omne"><div class="w">
+  <div class="sh"><h2 class="S rv">O mně</h2></div>
+  <div class="me">
+    <p class="st rv">Jsem Jakub z Cetkovic u Boskovic a vystudoval jsem hotelovou školu. <span>Nejvíc mě ale baví vymýšlet a stavět věci: aplikace, videa a obsah na sítě. AI používám každý den, pořád zkouším, co nového umí, a hned to dávám do vlastních projektů.</span></p>
+    <div class="sk rv">
+      <div><b>Co umím</b><p>Tvorba videí od scénáře po střih, obsah na sociální sítě, tvorba webových aplikací, pokročilá práce s AI nástroji.</p></div>
+      <div><b>Počítače</b><p>Umím sestavit počítač, vyznám se v komponentech a operačních systémech. MS Office: Word, Excel, Outlook.</p></div>
+      <div><b>Jazyky a ostatní</b><p>Angličtina B2 (Cambridge), řidičák B a vlastní auto. Praxi z hotelnictví najdete v životopisu.</p></div>
+    </div>
+  </div>
+  <section class="ct" id="kontakt">
+    <h2 class="S rv">Ozvěte se mi.</h2>
+    <a class="big rv" href="mailto:jakub@jakubtaborsky.cz">jakub@jakubtaborsky.cz</a>
+    <div class="row rv"><a class="pill num" href="tel:+420739888921">+420 739 888 921</a><a class="pill acc" href="Jakub_Taborsky_CV.pdf" download>Stáhnout CV ↓</a><button class="pill ghost" type="button" data-copy="jakub@jakubtaborsky.cz">Kopírovat e-mail</button></div>
+  </section>
+  <footer class="ft2"><span>Jakub Táborský · Cetkovice</span><span class="num">2026</span></footer>
+</div></section>
+</main>
+
+<div class="dv" id="dv"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Příběh projektu"><button class="x" type="button" id="drx" aria-label="Zavřít">×</button><div id="drin"></div></aside>
+<template id="s1">
+  <p class="kick">Webová aplikace · 2026</p>
+  <h3 class="S">Najdi klienty</h3>
+  <p class="lead">Podniků bez webu nebo online rezervací je kolem spousta. Najít je ručně v mapách ale trvá hodiny. Napadlo mě, že to jde poznat automaticky.</p>
+  <img src="klienti.jpg" alt="Aplikace Najdi klienty">
+  <h4>Proč to vzniklo</h4>
+  <p class="t">Kdo nabízí weby, e-shopy nebo správu sociálních sítí, tráví hodiny hledáním, komu by se jeho služba hodila. Chtěl jsem nástroj, který to udělá za něj a rovnou řekne, co danému podniku nabídnout.</p>
+  <h4>Co jsem postavil a jak</h4>
+  <p class="t">Nápad, zadání a všechna rozhodnutí jsou moje: podle čeho poznat, kdo web opravdu potřebuje, jak spočítat šanci na zakázku a jak má aplikace vypadat. Kód jsem psal s pomocí AI. Výsledky jsem průběžně kontroloval, testoval a opravoval, dokud nefungovaly tak, jak jsem chtěl.</p>
+  <h4>Co umí</h4>
+  <ul><li>přes 10 000 podniků z celé republiky na mapě</li><li>u každého zkontroluje web, e-shop, rezervace a sociální sítě</li><li>seřadí je podle šance, že nabídku opravdu potřebují</li><li>ukáže, co podniku chybí a co mu nabídnout</li></ul>
+  <div class="ft"><a class="pill acc" href="https://jakubtaborsky.cz/najdi-klienti" target="_blank" rel="noopener">Vyzkoušet aplikaci ↗</a></div>
+</template>
+<template id="s2">
+  <p class="kick">Webová aplikace · 2026</p>
+  <h3 class="S">Práce na míru</h3>
+  <p class="lead">Vznikla při mém vlastním hledání práce. Procházet stovky inzerátů a u každého zjišťovat, jestli sedí plat, dojíždění a směny, mě zdržovalo.</p>
+  <img src="prace.jpg" alt="Aplikace Práce na míru">
+  <h4>Proč to vzniklo</h4>
+  <p class="t">Pracovní portály ukazují nabídky podle klíčových slov, ne podle člověka. Chtěl jsem vidět hned nahoře ty, na které má smysl se ozvat, a u každé vědět proč.</p>
+  <h4>Co jsem postavil a jak</h4>
+  <p class="t">Vymyslel jsem, jak nabídky hodnotit podle konkrétního člověka: obor, praxe, plat, dojezd a směny. Navrhl jsem, jak má vypadat profil i výsledky. Kód jsem psal s pomocí AI a výsledky jsem testoval na vlastním hledání práce.</p>
+  <h4>Co umí</h4>
+  <ul><li>každé ráno sama stáhne nové nabídky z jobs.cz</li><li>profil jde nastavit klikáním, nebo se popsat vlastními slovy</li><li>u každé nabídky ukáže shodu 0–100 % a co sedí a co ne</li><li>nabídky jde uložit nebo skrýt</li></ul>
+  <div class="ft"><a class="pill acc" href="https://jakubtaborsky.cz/prace-na-miru" target="_blank" rel="noopener">Vyzkoušet aplikaci ↗</a></div>
+</template>
+<div class="vm" id="vm"><button class="x" type="button" id="vmx" aria-label="Zavřít">×</button><video id="vmv" controls playsinline></video></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var hd=$("hd");addEventListener("scroll",function(){hd.classList.toggle("sc",scrollY>8)},{passive:true});
+var rv=document.querySelectorAll(".rv,.post");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)})}else rv.forEach(function(e){e.classList.add("in")});
+function toast(t){var x=$("toast");x.textContent=t;x.hidden=false;clearTimeout(x._t);x._t=setTimeout(function(){x.hidden=true},2200)}
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-copy");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("E-mail zkopírován")},function(){toast(v)})})});
+function openStory(id){$("drin").innerHTML=$(id).innerHTML;$("dr").classList.add("on");$("dv").classList.add("on");$("dr").scrollTop=0;$("drx").focus()}
+function closeStory(){$("dr").classList.remove("on");$("dv").classList.remove("on")}
+document.querySelectorAll("[data-story]").forEach(function(b){b.addEventListener("click",function(){openStory(b.getAttribute("data-story"))})});
+$("drx").onclick=closeStory;$("dv").onclick=closeStory;
+var vm=$("vm"),vv=$("vmv");
+document.querySelectorAll("[data-v]").forEach(function(b){b.addEventListener("click",function(){vv.src=b.getAttribute("data-v");vm.classList.add("on");vv.play().catch(function(){})})});
+function closeV(){vm.classList.remove("on");vv.pause()}
+$("vmx").onclick=closeV;vm.addEventListener("click",function(e){if(e.target===vm)closeV()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeStory();closeV()}});
+var imgs=[].slice.call(document.querySelectorAll(".post .fr img"));
+if(imgs.length){var lb=document.createElement("div");lb.className="vm";lb.innerHTML='<button class="x" type="button" aria-label="Zavřít">×</button><img alt="" style="max-height:88vh;max-width:92vw;border-radius:10px">';document.body.appendChild(lb);
+ imgs.forEach(function(im){im.style.cursor="zoom-in";im.addEventListener("click",function(){lb.querySelector("img").src=im.src;lb.classList.add("on")})});
+ lb.addEventListener("click",function(){lb.classList.remove("on")})}
+})();
+</script>
+</body>
+</html>
