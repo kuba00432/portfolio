@@ -38,7 +38,7 @@ h1,h2,h3{margin:0;font-weight:300}
 .link:hover{border-color:transparent}
 .linkb{border:0;background:none;padding:0;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+.leaflet-tile.osm,.osm{filter:saturate(.55) brightness(1.04) contrast(.96)}</style>
 </head>
 <body>
 
@@ -690,7 +690,7 @@ const Map3D=(()=>{
   map=L.map(el,{preferCanvas:true,minZoom:7,maxZoom:18,maxBoundsViscosity:1,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:90,scrollWheelZoom:true,attributionControl:true,zoomControl:true}).setView([49.4,16.6],8);
   map.zoomControl.setPosition("bottomright");el.addEventListener("wheel",e=>e.preventDefault(),{passive:false});
   let tileFail=0,tileOk=0;
-  base=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  base=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"osm",attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   base.on("tileerror",()=>{tileFail++;if(!tileOk&&tileFail>3)fallbackBase()});base.on("tileload",()=>{tileOk++});
   setTimeout(()=>{if(!tileOk)fallbackBase()},3500);
   let fb=false;
