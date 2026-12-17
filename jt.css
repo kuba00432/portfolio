@@ -28,3 +28,5 @@
 #kampan{--acc:var(--teal);--accd:#20463F}
 #kampan .sh h2{grid-column:1/-1}
 @media(max-width:680px){.hd .nm{width:43px}}
+
+.app h3.S,.app h3,.sh h2.S,h2.S{letter-spacing:.002em;word-spacing:.025em;line-height:1.09;font-variant-ligatures:none}
