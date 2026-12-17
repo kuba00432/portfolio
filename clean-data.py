@@ -32,8 +32,8 @@ for k,vs in byname.items():
    if norm(name) in names:name=name[:-1]+', '+str(round(t[1],3))+'° N)'
   if norm(name) in names:continue
   names.add(norm(name));towns.append([name,t[1],t[2],max(1,round(t[4]/70),[1,3,6,30,300][t[3]])])
-old=j('data.json')
-existing={v[0]:v for v in old['podniky']}
+
+
 chain=re.compile(Path('najdi-klienti.html').read_text(encoding='utf8').split('const CHAIN=/')[1].split('/i;')[0],re.I)
 out=[];seen=collections.defaultdict(list);counts=collections.Counter()
 for row,r in inside(rs,4,5):
@@ -41,7 +41,7 @@ for row,r in inside(rs,4,5):
  key=norm(row[1])
  if any((row[4]-a)**2+(.65*(row[5]-b))**2<.00000004 for a,b in seen[key]):continue
  seen[key].append(row[4:6])
- if row[0] in existing and not row[6]:row[6]=existing[row[0]][6]
+
  if row[13]:row[13]=row[13][:100]
  else:del row[13:]
  if len(row)==13:row=row[:11]
@@ -50,5 +50,6 @@ print(len(out),len(towns),counts)
 print([t for t in towns if t[0] in ['Ostrava','Praha','Olomouc','Brno','České Budějovice','Boskovice','Plzeň','Hradec Králové']])
 data=dict(podniky=out,obce=towns,kraje=counts,source="© OpenStreetMap contributors · Geofabrik · ODbL 1.0",date=__import__("datetime").date.today().isoformat())
 Path("work/czech.json").write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+
 
 

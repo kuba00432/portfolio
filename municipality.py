@@ -31,5 +31,12 @@ print('filled',filled)
 Path("work/czech-towns.json").write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 
 
-if len(d['kraje'])!=14 or len(d['podniky'])<60000 or filled<10000:raise ValueError("Incomplete data")
+rows=d["podniky"]
+located=sum(bool(row[6]) for row in rows)
+print("Assigned municipalities:",located,"of",len(rows))
+if (len(d["kraje"])!=14 or min(d["kraje"].values())<1000 or len(rows)<60000
+    or sum(d["kraje"].values())!=len(rows) or len(d["obce"])<10000
+    or located<len(rows)*0.99 or len(rels)<6000 or len({r[0] for r in rows})!=len(rows)):
+ raise ValueError("Incomplete data")
 Path('work/czech-towns.json').replace('data.json')
+

@@ -28,17 +28,18 @@ for(const slug of slugs){
  const parts=[...card.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m=>text(m[1]));
  const get=k=>parts.find(p=>p.startsWith(k+':'))?.slice(k.length+1).trim()||'';
  const t=text(link[2]),c=get('Název firmy'),l=get('Lokalita'),sTxt=get('Plat');
- if(!t||!c||!l||!id)continue;
+ if(!t||!c||!l||!/^\d+$/.test(id))continue;
  const pay=sTxt.replace(/\s/g,'').match(/^(\d{5,6})[–-](\d{5,6})Kč(?:\/měsíc)?$/);
- rows.set(id,{id,t,c,l,sMin:pay?+pay[1]:null,sMax:pay?+pay[2]:null,sTxt,tags:parts.filter(x=>/domova|úvazek|remote|směn/i.test(x)),u:url.origin+url.pathname,src:'jobs.cz',seen:now});count++
+ rows.set(id,{id,t,c,l,sMin:pay?+pay[1]:null,sMax:pay?+pay[2]:null,sTxt,tags:parts.filter(x=>/domova|úvazek|remote|směn/i.test(x)),u:'https://www.jobs.cz/rpd/'+id+'/',src:'jobs.cz',seen:now});count++
  }
  console.log(slug,count);if(count>=10)ok++
  }catch(e){console.warn(slug,e.message)}
 }
 if(rows.size<350||ok<15)throw Error("Neúplný import, ponechávám poslední výběr: "+rows.size);
 const old=JSON.parse(fs.readFileSync('snapshot.json','utf8'));
-for(const j of old.jobs)if(!rows.has(j.id)&&Date.parse(now)-Date.parse(j.seen)<7*86400000)rows.set(j.id,j);
+for(const j of old.jobs)if(!rows.has(j.id)&&Date.parse(now)-Date.parse(j.seen)<7*86400000)rows.set(j.id,{...j,u:'https://www.jobs.cz/rpd/'+j.id+'/'});
 fs.writeFileSync("snapshot.json",JSON.stringify({updated:now,jobs:[...rows.values()]}));console.log(now,rows.size)
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
+
 
