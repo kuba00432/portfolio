@@ -63,3 +63,26 @@ jobs:
           git commit -m 'Obnova data.json [skip ci] [skip netlify]'
           git pull --rebase origin main
           git push origin HEAD:main
+  jobs_cz:
+    needs: refresh
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Výběr veřejných nabídek Jobs.cz
+        run: node jobs-feed.cjs
+      - name: Uložit snapshot.json
+        run: |
+          git add -- snapshot.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Obnova snapshot.json [skip ci] [skip netlify]'
+          git pull --rebase origin main
+          git push origin HEAD:main
