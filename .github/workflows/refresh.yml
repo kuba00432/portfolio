@@ -1,0 +1,46 @@
+name: Obnova dat portfolia
+on:
+  schedule:
+    - cron: '27 4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/refresh.yml'
+    branches: [main]
+permissions:
+  contents: write
+concurrency: portfolio-data
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Nabídky Úřadu práce
+        run: |
+          mkdir -p work
+          cp refresh-jobs.txt work/refresh.cjs
+          node work/refresh.cjs
+      - name: Podniky z OpenStreetMap
+        run: |
+          if [ "$(date -u +%d)" != "01" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then exit 0; fi
+          python -m pip install osmium 'shapely>=2.1' numpy
+          curl -fsSL --retry 3 https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf -o work/nation.osm.pbf
+          python nation.py
+          python clean-data.py
+          python municipality.py
+      - name: Uložit ověřená data bez nového nasazení webu
+        if: always() && !cancelled()
+        run: |
+          git add -- trh.gz data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Obnova dat portfolia [skip ci] [skip netlify]'
+          git push
