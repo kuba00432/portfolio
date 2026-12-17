@@ -1,0 +1,35 @@
+// Node 22+. Run in the directory containing prace-na-miru.html.
+const fs=require("node:fs"),zlib=require("node:zlib");
+const sources={
+ up:"https://data.mpsv.cz/od/soubory/volna-mista/volna-mista.json",
+ geo:"https://czechdatasets.com/open/obce-cr.json",
+ isco:"https://apl2.czso.cz/iSMS/do_cis_export?kodcis=80149&typdat=0&cisjaz=203&format=2"
+};
+async function read(k){
+ if(process.argv.includes("--local"))return fs.readFileSync("work/"+k+(k==="isco"?".csv":".json"),"utf8");
+ const r=await fetch(sources[k],{signal:AbortSignal.timeout(150000)});
+ if(!r.ok)throw Error(k+" "+r.status);return r.text()
+}
+async function run(){
+ const catalog={},towns={},today=new Date().toISOString().slice(0,10);
+ for(const line of (await read("isco")).split(/\r?\n/).slice(1)){
+ const v=line.match(/"(?:[^"]|"")*"|[^,]+/g)?.map(x=>x.replace(/^"|"$/g,"").replaceAll('""','"'));
+ if(v&&v[4]&&v[6])catalog[v[4]]=v[6]
+ }
+ for(const x of JSON.parse(await read("geo")))towns[x.obec_kod]=[x.obec,x.lat,x.lon,x.okres];
+ const jobs=[],seen=new Set(),rows=JSON.parse(await read("up")).polozky;
+ let stamp="";
+ for(const x of rows){
+ const id=String(x.portalId),c=x.zamestnavatel?.nazev,t=x.pozadovanaProfese?.cs?.trim(),d=x.datumZmeny?.slice(0,10);
+ if(!c||!t||!/^\d+$/.test(id)||seen.has(id)||!x.zverejnovat?.id?.startsWith("ZverejnovatVpm/ano")||x.expirace&&x.expirace<today||x.terminUkonceniPracovnihoPomeru&&x.terminUkonceniPracovnihoPomeru<today)continue;
+ const loc=x.mistoVykonuPrace,place=loc?.obec||loc?.pracoviste?.[0]?.adresa?.obec,city=place?.id?.split("/")[1];
+ const code=x.profeseCzIsco?.id?.split("/")[1],mode=x.typMzdy?.id?.split("/")[1],shift=x.smennost?.id?.split("/")[1];
+ if(d&&d>stamp)stamp=d;
+ seen.add(id);jobs.push([+id,t.slice(0,200),c.slice(0,140),+city||0,code||"",mode==="mesic"?x.mesicniMzdaOd:null,mode==="mesic"?x.mesicniMzdaDo:null,shift,d,x.expirace,mode==="hod"?x.mesicniMzdaOd:null])
+ }
+ if(jobs.length<5000||Object.keys(towns).length<6000||Object.keys(catalog).length<1000)throw Error("Neúplný zdroj");
+ const buffer=zlib.gzipSync(Buffer.from(JSON.stringify({jobs,catalog,towns,stamp,today})),{level:9});
+ fs.writeFileSync(process.argv.includes("--local")?"work/trh.gz":"trh.gz",buffer);
+ console.log({rows:jobs.length,places:jobs.filter(j=>towns[j[3]]).length,stamp,today,professions:Object.keys(catalog).filter(k=>k.length===5).length,labels:Object.keys(catalog).length,bytes:buffer.length})
+}
+run().catch(e=>{console.error(e.message);process.exitCode=1})

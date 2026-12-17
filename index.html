@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jakub Táborský – vlastní projekty</title>
-<meta name="description" content="Jakub Táborský z Cetkovic. Vlastní webové aplikace, krátká vysvětlující videa a obsah na sociální sítě.">
+<meta name="description" content="Jakub Táborský z Cetkovic u Boskovic. Vlastní webové aplikace, krátká vysvětlující videa a obsah na sociální sítě.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+
 <style>
 @font-face{font-family:D;src:url(DMSans.woff) format("woff");font-weight:100 1000;font-display:swap}
 @font-face{font-family:T;src:url(DMSans.woff) format("woff");font-weight:100 1000;font-display:swap}
-:root{--bg:#F6F6F2;--paper:#FFFFFF;--ink:#131312;--mut:#6C6C66;--line:rgba(19,19,18,.16);--hair:rgba(19,19,18,.09);--acc:#E8541F;--accd:#C2410F;--panel:#ECECE6;
+:root{--bg:#F6F6F2;--paper:#FFFFFF;--ink:#131312;--mut:#6C6C66;--line:rgba(19,19,18,.16);--hair:rgba(19,19,18,.09);--acc:#0B5C8E;--accd:#08476D;--panel:#ECECE6;
 --teal:#2F5D56;--tealbg:#E4ECE8;--g:#D7E6D3;--y:#F3E7BD;--r:#F0D7D0;--in:clamp(20px,3.4vw,40px);--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:820px){.hd nav{display:none}.hd .lng{margin-left:auto}}
 
 /* hero */
-.hero{padding:clamp(40px,7vw,110px) 0 clamp(48px,5vw,72px)}#projekty{padding-top:0}#projekty>.w{background:linear-gradient(var(--line),var(--line)) var(--in) 0/calc(100% - 2*var(--in)) 1px no-repeat;padding-top:clamp(40px,5vw,72px)}
+.hero{padding:clamp(40px,7vw,110px) 0 clamp(36px,5vw,64px)}
 .hero h1{font-size:clamp(64px,11vw,168px);line-height:.88;letter-spacing:-.045em}
 .hero h1 i{font-style:italic;color:var(--acc)}
 .hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(32px,4vw,56px);align-items:end}
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.me .st{grid-column:1/-1}.sk{grid-template-columns:1fr}}
 
 /* kontakt */
-.ct{margin-top:clamp(72px,9vw,140px);background:var(--paper);border-radius:10px;padding:clamp(32px,5vw,72px)}
+.ct{background:#e8f3f8}.ct .pill:not(.ghost){background:var(--jt-logo)}.ct{margin-top:clamp(72px,9vw,140px);background:#e8f3f8;border-radius:20px;padding:clamp(32px,5vw,72px)}
 .ct h2{font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.04em}
 .ct .big{display:inline-block;margin-top:22px;font:400 clamp(26px,3.4vw,48px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid var(--acc)}
 .ct .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -188,79 +188,78 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:1000px){.posts{grid-template-columns:1fr 1fr}.brief2{grid-template-columns:1fr}}
 @media(max-width:560px){.posts{grid-template-columns:1fr}}
 </style>
-</head>
+<link rel="stylesheet" href="jt.css"><link rel="icon" type="image/svg+xml" href="jt-icon.svg"><style>.cut{display:block;color:#52585c;line-height:1.55;font-size:16px;margin-top:10px}.vm:not(.on){visibility:hidden}.vm video{max-height:73dvh;display:block;margin:auto}.vbar{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;margin-top:14px;font-size:15px}.vbar button{background:#fff;color:#15232c;border:0;border-radius:22px;padding:10px 16px;font:inherit}.vid .pl img{transition:transform .35s}.vid:hover .pl img{transform:scale(1.03)}</style><style>
+ .introcopy>p{max-width:23em;text-wrap:pretty}
+ .weekplan{margin-top:20px;border:1px solid #c9dcd4;background:#f3f8f5;color:#204e44;border-radius:20px}
+ .weekplan summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:clamp(17px,2vw,24px);font-weight:550;letter-spacing:-.03em;padding:22px 26px;gap:14px;list-style:none}
+ .weekplan summary:after{content:"+";font-size:26px}.weekplan[open] summary:after{content:"−"}
+ .weekbody{display:grid;grid-template-columns:1fr 1.15fr;gap:5%;padding:0 26px 30px}
+ .proline{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:600}.proline img{width:42px;border-radius:50%}
+ .previewFeed{display:flex;gap:3px;margin:12px 0}.previewFeed img{width:calc((100% - 6px)/3);aspect-ratio:3/4;object-fit:cover}
+ .weekbody article{padding:14px 0;border-top:1px solid #b5cfc4}.weekbody p{margin:5px 0 0;font-size:16px;line-height:1.5;color:#304741}
+ .sourcesJT{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:30px;font-size:15px;line-height:1.5}.sourcesJT strong{margin-right:auto}.sourcesJT a{color:#0b5c8e;text-decoration:underline;text-underline-offset:4px}
+ @media(max-width:760px){.weekbody{display:block;padding:0 18px 10px}.weekbody article:first-child{margin-top:20px}.weekplan summary{padding:16px 18px}.sourcesJT span,.sourcesJT strong{width:100%}}
+ </style></head>
 <body>
-<header class="hd" id="hd"><div class="w">
-  <a class="nm" href="#top">Jakub Táborský</a>
-  <nav><a class="ul" href="#projekty">Projekty</a><a class="ul" href="#omne">O mně</a><a class="ul" href="#kontakt">Kontakt</a></nav>
-  <a class="lng" href="https://jakubtaborsky.cz/en" lang="en">EN</a>
-  <a class="pill acc sm" href="Jakub_Taborsky_CV.pdf" download>CV (PDF)</a>
-</div></header>
 
-<main id="top">
-<section class="hero"><div class="w">
-  <h1 class="S rv">Jakub<br><i>Táborský</i></h1>
-  <div class="hg">
-    <p class="st rv">Vymýšlím a stavím vlastní webové aplikace, krátká vysvětlující videa a obsah na sociální sítě. <span>Od nápadu po hotovou věc, kterou si můžete hned vyzkoušet.</span></p>
-    <div class="act rv">
-      <span class="mail"><a class="ul" href="mailto:jakub@jakubtaborsky.cz">jakub@jakubtaborsky.cz</a><button type="button" data-copy="jakub@jakubtaborsky.cz">Kopírovat</button></span>
-      <span class="mut" style="font-size:15px">Cetkovice · Brno · řidičák B · k dispozici od února 2027</span>
-      <a class="pill" href="#projekty">Ukázat projekty ↓</a>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec" id="projekty"><div class="w">
-  <div class="sh"><h2 class="S rv">Vlastní nápady,<br><i>dotažené do konce</i></h2><p class="rv">Obě aplikace začaly jako můj nápad. Všiml jsem si problému, vymyslel řešení a dotáhl ho do aplikace, kterou si můžete otevřít.</p></div>
-  <div class="apps">
+<header class="hd" id="hd"><div class="w"><a class="nm" href="#top" aria-label="Jakub Táborský"><svg aria-hidden="true" viewBox="-4.5 -4.5 116 88" fill="currentColor"><path d="M9 0H107V17H87V79H70V17H50V54A25 25 0 0 1 0 54H17A8 8 0 0 0 33 54V17H9Z"/></svg></a>
+<nav><a class="ul" href="#projekty">Projekty</a><a class="ul" href="#omne">O mně</a><a class="ul" href="Jakub_Taborsky_CV.pdf" target="_blank">Životopis ↗</a></nav>
+<a class="lng" href="en.html">EN</a><a class="pill" href="#kontakt">Kontakt <span>↘</span></a></div></header>
+<main id="top"><section class="hero"><div class="w"><div class="introcopy">
+<h1>Jakub<br>Táborský</h1>
+<p>Je mi 19 a s pomocí AI stavím vlastní webové aplikace. Tvořím i krátká videa a obsah pro sociální sítě.</p>
+<div class="email"><a class="ul" href="mailto:jakub@jakubtaborsky.cz">jakub@jakubtaborsky.cz</a><button type="button" aria-label="Kopírovat e-mail" data-copy="jakub@jakubtaborsky.cz"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M4 12Q2 12 2 10V4Q2 2 4 2H10Q12 2 12 4"/></svg></button></div></div>
+<div class="knot"><img src="knot.png" alt="" width="1200" height="1200" fetchpriority="high"></div></div></section>
+<section class="sec" id="projekty"><div class="w"><div class="tabs"><h2>Projekty</h2><div class="filters"><button aria-pressed="true">Vše</button><button aria-pressed="false">Aplikace</button><button aria-pressed="false">Videa</button><button aria-pressed="false">Instagram</button><button aria-pressed="false">Školní práce</button></div></div>
+<div class="apps">
     <article class="app rv">
-      <a class="tile" href="https://jakubtaborsky.cz/najdi-klienti" target="_blank" rel="noopener"><div class="im"><img src="klienti.jpg" alt="Aplikace Najdi klienty"><span class="go">Otevřít ↗</span></div></a>
-      <div class="tx">      <div class="cap"><b>Najdi klienty</b><span>webová aplikace</span><span>2026</span><a class="r ul" href="https://jakubtaborsky.cz/najdi-klienti" target="_blank" rel="noopener">Vyzkoušet ↗</a></div>
-      <h3 class="S">Najde podniky, které potřebují web</h3>
-      <p class="one">Z více než 10 000 podniků v Česku vybere ty, kterým chybí web, e-shop nebo online rezervace, a seřadí je podle šance na zakázku.</p>
+      <a class="tile" href="najdi-klienti.html" target="_blank" rel="noopener"><div class="im"><img src="klienti.jpg" alt="Aplikace Najdi klienty"><span class="go">Otevřít ↗</span></div></a>
+      <div class="tx">      <div class="cap"><b>Najdi klienty</b><span>webová aplikace</span><span>2026</span><a class="r ul" href="najdi-klienti.html" target="_blank" rel="noopener">Vyzkoušet ↗</a></div>
+      <h3 class="S">Které firmy má smysl oslovit?</h3>
+      <p class="one">Aplikace najde firmy, kterým by se mohla hodit vaše služba. Na mapě uvidíte, koho oslovit, proč a jak ho kontaktovat.</p>
       <button class="more" type="button" data-story="s1">Jak to vzniklo →</button></div>
     </article>
     <article class="app rev rv">
-      <a class="tile" href="https://jakubtaborsky.cz/prace-na-miru" target="_blank" rel="noopener"><div class="im"><img src="prace.jpg" alt="Aplikace Práce na míru"><span class="go">Otevřít ↗</span></div></a>
-      <div class="tx">      <div class="cap"><b>Práce na míru</b><span>webová aplikace</span><span>2026</span><a class="r ul" href="https://jakubtaborsky.cz/prace-na-miru" target="_blank" rel="noopener">Vyzkoušet ↗</a></div>
-      <h3 class="S">Seřadí nabídky práce podle člověka</h3>
-      <p class="one">Každé ráno stáhne stovky nabídek z jobs.cz a u každé spočítá, jak moc sedí konkrétnímu člověku.</p>
+      <a class="tile" href="prace-na-miru.html" target="_blank" rel="noopener"><div class="im"><img src="prace.jpg" alt="Aplikace Práce na míru"><span class="go">Otevřít ↗</span></div></a>
+      <div class="tx">      <div class="cap"><b>Práce na míru</b><span>webová aplikace</span><span>2026</span><a class="r ul" href="prace-na-miru.html" target="_blank" rel="noopener">Vyzkoušet ↗</a></div>
+      <h3 class="S">Která práce stojí za delší cestu?</h3>
+      <p class="one">Stačí nahrát životopis nebo popsat, co hledáte. Aplikace seřadí nabídky podle vašich zkušeností a podmínek a vysvětlí, v čem vám která práce sedí.</p>
       <button class="more" type="button" data-story="s2">Jak to vzniklo →</button></div>
     </article>
   </div>
 </div></section>
 
 <section class="sec" id="kampan"><div class="w">
-  <div class="sh"><h2 class="S rv">Instagram pro<br><i>Kakabu café</i></h2><p class="rv">Ukázkový návrh příspěvků pro skutečnou kavárnu v Boskovicích. Cílová skupina, vizuální styl a hotové příspěvky.</p></div>
+  <div class="sh"><h2 class="S rv">Instagram pro<br><i>Kakabu café</i></h2></div>
   <div class="camp rv">
     <div class="cgrid"><div class="brief2">
       <div><span class="lab">Co jsem viděl</span><p>Profil má vtipná videa ze zákulisí. Chybí ale příspěvky, které novému hostovi řeknou, kdy a proč přijít.</p></div>
-      <div><span class="lab">Cíl</span><p>Doplnit feed o jasné a užitečné příspěvky: snídaně, nápoje, dorty na objednávku.</p></div>
+      <div><span class="lab">Co jsem vytvořil</span><p>Pro sociální sítě kavárny jsem vytvořil příspěvky o snídaních, nápojích a dortech na objednávku.</p></div>
       <div><span class="lab">Styl</span><p>Barva z jejich loga, dvě písma a hodně klidu. Fotka je vždycky hlavní.</p></div>
     </div></div>
     <div class="posts">
-    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-snidane.jpg" alt="Příspěvek: Snídaně v Kakabu"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Snídaně v Kakabu. Přijď si dát klidné ráno, než začne den.</p></div><p class="why"><b>Proč:</b> fotka jídla a otevírací doba v jednom, odpovídá na „kdy můžu přijít“.<br><b>Měřím:</b> uložení a dotazy na rezervaci</p></div>
-    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-espresso.jpg" alt="Příspěvek: Kafe, jak ho ještě neznáš"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Kafe, jak ho ještě neznáš. Zastav se ochutnat něco jiného než klasické latte.</p></div><p class="why"><b>Proč:</b> detail přípravy budí zvědavost.<br><b>Měřím:</b> komentáře a sdílení</p></div>
-    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-dorty.jpg" alt="Příspěvek: Dorty a sweet bar"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Dorty na objednávku i celý sweet bar na oslavu. Stačí zavolat.</p></div><p class="why"><b>Proč:</b> služba, o které se moc neví, telefon je přímo v příspěvku.<br><b>Měřím:</b> telefonáty a objednávky</p></div>
-    <div class="post st"><div class="story"><div class="sbar"><i></i></div><div class="sh2"><span class="av"></span><b>kakabu_cafe</b><span>2 h</span></div><div class="fr"><img src="kakabu-story.jpg" alt="Story: Venku zima, u nás svíčky a kafe"></div></div><p class="why"><b>Story:</b> atmosféra a dnešní otevírací doba.<br><b>Měřím:</b> kliknutí na polohu</p></div>
+    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-snidane.jpg" alt="Příspěvek: Snídaně v Kakabu"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Snídaně v Kakabu. Přijď si dát klidné ráno, než začne den.</p></div><p class="why">Když si s někým domlouvám snídani, zajímá mě, jestli ji stihneme. Proto jsem dal čas rovnou k fotce jídla. Celý plán se dá poslat jedním sdílením.</p></div>
+    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-espresso.jpg" alt="Příspěvek: Kafe, jak ho ještě neznáš"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Kafe, jak ho ještě neznáš. Zastav se ochutnat něco jiného než klasické latte.</p></div><p class="why">Vybral jsem okamžik, kdy do sklenice teče káva. I člověk, který si vždycky dává stejné latte, může dostat chuť zkusit něco jiného.</p></div>
+    <div class="post"><div class="igc"><div class="igh"><span class="av"></span><b>kakabu_cafe</b><span class="pl">Boskovice</span><span class="dots">•••</span></div><div class="fr"><img src="kakabu-dorty.jpg" alt="Příspěvek: Dorty a sweet bar"></div><div class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 11.5zM20 20l-2.3-3.2"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-3-8-8-3z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igcap"><b>kakabu_cafe</b> Dorty na objednávku i celý sweet bar na oslavu. Stačí zavolat.</p></div><p class="why">U dortu na oslavu je potřeba domluvit termín i velikost. Proto jsem k detailu dortu přidal telefon, aby zájemce nemusel hledat kontakt v profilu.</p></div>
+    <div class="post st"><div class="story"><div class="sbar"><i></i></div><div class="sh2"><span class="av"></span><b>kakabu_cafe</b><span>2 h</span></div><div class="fr"><img src="kakabu-story.jpg" alt="Story: Venku zima, u nás svíčky a kafe"></div></div><p class="why">Svíčky a horká káva mají nalákat na zastávku cestou ze zimy. Zvolil jsem Stories, protože pozvání platí právě dnes.</p></div>
   </div>
   </div>
-</div></section>
+<details class="weekplan"><summary>Jak bych naplánoval týden na Instagramu</summary><div class="weekbody"><div><div class="proline"><img src="kakabu-avatar.png" alt="">kakabu_cafe</div><div class="previewFeed"><img loading="lazy" src="kakabu-dorty.jpg" alt="Dorty"><img loading="lazy" src="kakabu-espresso.jpg" alt="Espresso"><img loading="lazy" src="kakabu-snidane.jpg" alt="Snídaně"></div><small>Náhled navržené řady v profilu</small></div><div><article><b>Pondělí · Snídaně</b><p>Čas servírování přímo na fotce. Sledoval bych uložení a sdílení.</p></article><article><b>Středa · Reels o kávě</b><p>Návrh na 12 sekund. Začal bych detailem ledu, pak záběrem na espresso stékající do mléka a nakonec ukázal hotový nápoj. Zajímalo by mě, kolik lidí dokouká video.</p></article><article><b>Pátek · Dort na objednávku</b><p>Detail dortu a kontakt. Počítal bych konkrétní poptávky přes zprávy.</p></article><article><b>Neděle · Stories</b><p>Podle počasí bych pozval lidi na horkou kávu. Sledoval bych reakce na příběh.</p></article></div></div></details></div></section>
 
 <section class="sec" id="videa"><div class="w">
-  <div class="sh"><h2 class="S rv">Vtipná<br><i>naučná videa</i></h2><p class="rv">Krátká videa na výšku. Animovaný doktor s nadsázkou vysvětluje otázky, které lidi opravdu řeší. Fakta jsou ověřená. Klikněte a pusťte si je se zvukem.</p></div>
+  <div class="sh"><h2 class="S rv">Vtipná<br><i>naučná videa</i></h2><p class="rv">Animovaný doktor s humorem vysvětluje, jak se liší Paralen a Ibalgin nebo proč antibiotika nezabírají na chřipku. Připravil jsem scénáře, hlas, animaci, střih i titulky.</p></div>
   <div class="vids">
-    <button class="vid rv" type="button" data-v="ibuprofen_na_lacno.mp4"><div class="pl"><img src="ibuprofen_na_lacno.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">0:50</span></div><h3 class="S">Proč nebrat ibuprofen nalačno</h3></button>
-    <button class="vid rv" type="button" data-v="paralen_vs_ibalgin.mp4"><div class="pl"><img src="paralen_vs_ibalgin.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">1:02</span></div><h3 class="S">Paralen, nebo Ibalgin?</h3></button>
-    <button class="vid rv" type="button" data-v="antibiotika_chripka.mp4"><div class="pl"><img src="antibiotika_chripka.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">1:01</span></div><h3 class="S">Antibiotika na chřipku nefungují</h3></button>
+    <button class="vid rv" type="button" data-v="ibuprofen_na_lacno.mp4"><div class="pl"><img src="ibuprofen_na_lacno.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">0:50</span></div><h3 class="S">Proč nebrat ibuprofen nalačno</h3><span class="cut">Začínám situací, kterou divák zná. Zvýrazněná slova v titulcích drží rytmus vyprávění.</span></button>
+    <button class="vid rv" type="button" data-v="paralen_vs_ibalgin.mp4"><div class="pl"><img src="paralen_vs_ibalgin.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">1:02</span></div><h3 class="S">Paralen, nebo Ibalgin?</h3><span class="cut">Dva známé názvy stavím vedle sebe. Divák hned ví, co bude doktor porovnávat.</span></button>
+    <button class="vid rv" type="button" data-v="antibiotika_chripka.mp4"><div class="pl"><img src="antibiotika_chripka.jpg" alt="" loading="lazy"></div><div class="cap"><b>Video</b><span class="num">1:01</span></div><h3 class="S">Antibiotika na chřipku nefungují</h3><span class="cut">Pointu prozradím už v názvu. Pozornost pak drží výraz postavy a načasování střihů.</span></button>
   </div>
   <div class="how rv">
-    <div><b>Nápad a háček</b><p>Otázka, kterou lidi řeší, a úhel, který je chytne v prvních dvou vteřinách.</p></div>
+    <div><b>Nápad a hook</b><p>Otázka, kterou lidi řeší, a úhel, který je chytne v prvních dvou vteřinách.</p></div>
     <div><b>Rešerše</b><p>Dohledám a ověřím fakta, aby video bylo vtipné, ale pravdivé.</p></div>
     <div><b>Scénář a rytmus</b><p>Krátké věty, nová scéna každých pár vteřin, kapitoly nahoře.</p></div>
     <div><b>Výroba</b><p>Hlas, animace postavy, obraz ke každé větě a titulky se zvýrazněnými slovy.</p></div>
   </div>
-</div></section>
+<div class="sourcesJT"><strong>Střih a titulky v CapCutu</strong><span>Další čtení k tématům videí</span><a href="https://www.nhs.uk/medicines/ibuprofen-for-adults/">NHS · Ibuprofen ↗</a><a href="https://www.nhs.uk/medicines/paracetamol-for-adults/">NHS · Paracetamol ↗</a><a href="https://www.cdc.gov/flu/treatment/index.html">CDC · Chřipka ↗</a></div></div></section>
 
 <section class="sec" id="skola"><div class="w">
   <div class="sh"><h2 class="S rv">Školní<br><i>práce</i></h2><p class="rv">SŠ Hybešova Boskovice, obor Hotelnictví. Obě práce si můžete stáhnout celé.</p></div>
@@ -273,10 +272,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="sec" id="omne"><div class="w">
   <div class="sh"><h2 class="S rv">O mně</h2></div>
   <div class="me">
-    <p class="st rv">Jsem Jakub z Cetkovic a vystudoval jsem hotelovou školu. <span>Nejvíc mě ale baví vymýšlet a stavět věci: aplikace, videa a obsah na sítě. AI používám každý den, pořád zkouším, co nového umí, a hned to dávám do vlastních projektů.</span></p>
+    <p class="st rv">Je mi 19, jsem z Cetkovic u Boskovic a vystudoval jsem hotelnictví. Když jsem si hledal práci, porovnával jsem u každé nabídky plat, dojíždění a směny. <span>Tak vznikla Práce na míru. S pomocí AI jsem aplikaci postavil a na různých profilech ověřoval, jak se mění pořadí nabídek.</span></p>
     <div class="sk rv">
-      <div><b>Co umím</b><p>Tvorba videí od scénáře po střih, obsah na sociální sítě, tvorba webových aplikací, pokročilá práce s AI nástroji.</p></div>
-      <div><b>Počítače</b><p>Umím sestavit počítač, vyznám se v komponentech a operačních systémech. MS Office: Word, Excel, Outlook.</p></div>
+      <div><b>Co umím</b><p>Navrhuju rozhraní, s pomocí AI píšu a testuju kód, propojuju aplikace s daty přes API a hledám chyby v řazení výsledků. Pro sociální sítě píšu scénáře a stříhám videa v CapCutu.</p></div>
+      <div><b>Počítače</b><p>Umím sestavit počítač, vyznám se v komponentech a operačních systémech. MS Office: Word, Excel, PowerPoint, Outlook.</p></div>
       <div><b>Jazyky a ostatní</b><p>Angličtina B2 (Cambridge), řidičák B a vlastní auto. Praxi z hotelnictví najdete v životopisu.</p></div>
     </div>
   </div>
@@ -294,15 +293,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 <template id="s1">
   <p class="kick">Webová aplikace · 2026</p>
   <h3 class="S">Najdi klienty</h3>
-  <p class="lead">Podniků bez webu nebo online rezervací je kolem spousta. Najít je ručně v mapách ale trvá hodiny. Napadlo mě, že to jde poznat automaticky.</p>
+<p class="lead">Když nabízím tvorbu webu, chci vědět, komu moje práce pomůže. Vytvořil jsem mapu, která mi u každé firmy ukáže důvod k oslovení i to, co si musím ověřit.</p>
   <img src="klienti.jpg" alt="Aplikace Najdi klienty">
   <h4>Proč to vzniklo</h4>
-  <p class="t">Kdo nabízí weby, e-shopy nebo správu sociálních sítí, tráví hodiny hledáním, komu by se jeho služba hodila. Chtěl jsem nástroj, který to udělá za něj a rovnou řekne, co danému podniku nabídnout.</p>
-  <h4>Co jsem postavil a jak</h4>
-  <p class="t">Nápad, zadání a všechna rozhodnutí jsou moje: podle čeho poznat, kdo web opravdu potřebuje, jak spočítat šanci na zakázku a jak má aplikace vypadat. Kód jsem psal s pomocí AI. Výsledky jsem průběžně kontroloval, testoval a opravoval, dokud nefungovaly tak, jak jsem chtěl.</p>
+  <p class="t">Když hledáte zákazníky pro tvorbu webů, zajímají vás jiné firmy, než když nabízíte online rezervace. Proto v aplikaci začnete výběrem služby, oboru a místa.</p>
+  <h4>Jak jsem to řešil</h4>
+<p class="t">Při testování jsem zjistil, že chybějící odkaz v mapě ještě neznamená, že firma nemá web. Změnil jsem proto bodování a v rozboru oddělil údaje z databáze od výsledků kontroly webu.</p>
   <h4>Co umí</h4>
-  <ul><li>přes 10 000 podniků z celé republiky na mapě</li><li>u každého zkontroluje web, e-shop, rezervace a sociální sítě</li><li>seřadí je podle šance, že nabídku opravdu potřebují</li><li>ukáže, co podniku chybí a co mu nabídnout</li></ul>
-  <div class="ft"><a class="pill acc" href="https://jakubtaborsky.cz/najdi-klienti" target="_blank" rel="noopener">Vyzkoušet aplikaci ↗</a></div>
+  <ul><li>Na mapě najdete firmy v okolí a dostupné kontakty.</li><li>Výběr zúžíte podle služby, oboru a vzdálenosti.</li><li>U oslovených firem si můžete poznamenat, jak to dopadlo.</li></ul>
+  <div class="ft"><a class="pill acc" href="najdi-klienti.html" target="_blank" rel="noopener">Vyzkoušet aplikaci ↗</a></div>
 </template>
 <template id="s2">
   <p class="kick">Webová aplikace · 2026</p>
@@ -310,14 +309,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="lead">Vznikla při mém vlastním hledání práce. Procházet stovky inzerátů a u každého zjišťovat, jestli sedí plat, dojíždění a směny, mě zdržovalo.</p>
   <img src="prace.jpg" alt="Aplikace Práce na míru">
   <h4>Proč to vzniklo</h4>
-  <p class="t">Pracovní portály ukazují nabídky podle klíčových slov, ne podle člověka. Chtěl jsem vidět hned nahoře ty, na které má smysl se ozvat, a u každé vědět proč.</p>
-  <h4>Co jsem postavil a jak</h4>
-  <p class="t">Vymyslel jsem, jak nabídky hodnotit podle konkrétního člověka: obor, praxe, plat, dojezd a směny. Navrhl jsem, jak má vypadat profil i výsledky. Kód jsem psal s pomocí AI a výsledky jsem testoval na vlastním hledání práce.</p>
+<p class="t">Vyšší plat vypadal dobře, dokud jsem nezapočítal dojíždění. Chtěl jsem vedle sebe vidět, co u každé nabídky sedí a na co se ještě musím zeptat.</p>
+  <h4>Jak jsem to řešil</h4>
+<p class="t">Propojil jsem nabídky z několika zdrojů a porovnal je s profilem uchazeče. Při testování jsem upravil práci s chybějícími údaji. Když firma neuvede směny, aplikace na to upozorní a doporučí otázku k pohovoru.</p>
   <h4>Co umí</h4>
-  <ul><li>každé ráno sama stáhne nové nabídky z jobs.cz</li><li>profil jde nastavit klikáním, nebo se popsat vlastními slovy</li><li>u každé nabídky ukáže shodu 0–100 % a co sedí a co ne</li><li>nabídky jde uložit nebo skrýt</li></ul>
-  <div class="ft"><a class="pill acc" href="https://jakubtaborsky.cz/prace-na-miru" target="_blank" rel="noopener">Vyzkoušet aplikaci ↗</a></div>
+  <ul><li>Porovnává nabídky z Jobs.cz, Úřadu práce a vybraných firemních webů.</li><li>Podmínky zadáte ve filtrech nebo vlastními slovy.</li><li>U vybrané pozice můžete porovnat dovednosti se svým CV.</li></ul>
+  <div class="ft"><a class="pill acc" href="prace-na-miru.html" target="_blank" rel="noopener">Vyzkoušet aplikaci ↗</a></div>
 </template>
-<div class="vm" id="vm"><button class="x" type="button" id="vmx" aria-label="Zavřít">×</button><video id="vmv" controls playsinline></video></div>
+<div class="vm" id="vm"><button class="x" type="button" id="vmx" aria-label="Zavřít">×</button><div><video id="vmv" controls playsinline></video><div class="vbar"><button id="pv">← Předchozí</button><span id="vi" aria-live="polite"></span><button id="nv">Další →</button></div></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
 (function(){
@@ -332,8 +331,11 @@ function closeStory(){$("dr").classList.remove("on");$("dv").classList.remove("o
 document.querySelectorAll("[data-story]").forEach(function(b){b.addEventListener("click",function(){openStory(b.getAttribute("data-story"))})});
 $("drx").onclick=closeStory;$("dv").onclick=closeStory;
 var vm=$("vm"),vv=$("vmv");
-document.querySelectorAll("[data-v]").forEach(function(b){b.addEventListener("click",function(){vv.src=b.getAttribute("data-v");vm.classList.add("on");vv.play().catch(function(){})})});
-function closeV(){vm.classList.remove("on");vv.pause()}
+const clips=[...document.querySelectorAll("[data-v]")];let clip=0,caller;
+ function showClip(n){clip=(n+clips.length)%clips.length;const b=clips[clip];$("vi").textContent=(clip+1)+" / "+clips.length;vv.src=b.dataset.v;vv.setAttribute("aria-label",b.querySelector("h3").textContent);vm.classList.add("on");vv.play().catch(()=>{})}
+ clips.forEach((b,i)=>b.onclick=()=>{caller=b;showClip(i);$("vmx").focus()});$("pv").onclick=()=>showClip(clip-1);$("nv").onclick=()=>showClip(clip+1);
+ function closeV(){if(!vm.classList.contains("on"))return;vm.classList.remove("on");vv.pause();caller?.focus()}
+ vm.addEventListener("keydown",e=>{if(e.target===vv)return;if(e.key==="ArrowLeft")showClip(clip-1);if(e.key==="ArrowRight")showClip(clip+1);if(e.key==="Tab"&&((e.shiftKey&&e.target===$("vmx"))||(!e.shiftKey&&e.target===$("nv")))){e.preventDefault();$(e.shiftKey?"nv":"vmx").focus()}});
 $("vmx").onclick=closeV;vm.addEventListener("click",function(e){if(e.target===vm)closeV()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeStory();closeV()}});
 var imgs=[].slice.call(document.querySelectorAll(".post .fr img"));
@@ -342,5 +344,8 @@ if(imgs.length){var lb=document.createElement("div");lb.className="vm";lb.innerH
  lb.addEventListener("click",function(){lb.classList.remove("on")})}
 })();
 </script>
-</body>
+<script>
+const filters=[...document.querySelectorAll('.filters button')];
+filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));['.apps','#videa','#kampan','#skola'].forEach((q,j)=>document.querySelector(q).hidden=i!==0&&i!==j+1)});
+</script></body>
 </html>
