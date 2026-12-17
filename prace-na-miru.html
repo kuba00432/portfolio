@@ -348,7 +348,22 @@ background-image:linear-gradient(rgba(25,25,25,.045) 1px,transparent 1px),linear
 #cvList{display:none}#cvChoice{display:block;flex:1 1 100%;min-width:0;width:100%;font-size:14px;padding:9px 10px;color:#1535b5;border-radius:10px;border:1px solid #aebafa;background:#edf1ff}
 #compose #upload,#compose #send,.pop #compose #send{font-size:13px;padding:8px;min-height:42px;width:auto;gap:4px;white-space:nowrap}#compose #send span{display:none}
 }
-@media(max-width:365px){#compose #upload svg{display:none}}</style></head>
+@media(max-width:365px){#compose #upload svg{display:none}}</style><style id="sun-nav">
+:root{--sun:#ffda56;--ink:#121933;--bg:#f5f7fc;--mut:#555e73;--hair:#e2e6ef;--line:#cbd2e2;--alt:#edf0f8}
+#nav{background:var(--sun);border:0;transition:background .22s,box-shadow .22s}
+#nav.sc{background:rgba(255,255,255,.96);box-shadow:0 1px 0 #12193312,0 6px 24px #12193309}
+#nav .w{height:74px;gap:clamp(8px,2.4vw,36px)}
+#nav .logo i,#nav .btn{background:var(--blue);color:white}
+#nav .logo i{width:30px;height:30px;border-radius:9px;font-size:17px}
+#nav nav{color:var(--ink);font-weight:600;gap:28px}
+#nav .btn{border:0;border-radius:12px;padding:12px 18px;white-space:nowrap}
+#nav .btn:before{content:"✦";margin-right:6px;color:var(--sun)}
+#nav .btn:hover{background:#1932b9}
+.hero{background:linear-gradient(180deg,var(--sun),#ffd34a)}
+.hero h1{letter-spacing:-.034em;line-height:1.04}
+@media(max-width:540px){#nav .w{height:64px;gap:4px}#nav .logo{font-size:16px;gap:7px}#nav .btn{font-size:13px;padding:10px 12px}}
+@media(max-width:355px){#nav .btn:before{display:none}#nav .logo{font-size:14px}}
+</style></head>
 <body>
 <header class="nav" id="nav"><div class="w">
   <a class="logo" href="#top"><i>P</i>Práce na míru</a>
