@@ -50,7 +50,7 @@ jobs:
         run: |
           mkdir -p work
           python -m pip install osmium 'shapely>=2.1' numpy
-          curl -fSL --retry 2 --connect-timeout 30 --max-time 2400 --speed-limit 10000 --speed-time 90 https://download.geofabrik.de/europe/czech-republic/czech-republic-latest.osm.pbf -o work/nation.osm.pbf
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 30 --retry-max-time 2900 --connect-timeout 30 --max-time 2400 --speed-limit 10000 --speed-time 90 https://download.geofabrik.de/europe/czech-republic/czech-republic-latest.osm.pbf -o work/nation.osm.pbf
           python nation.py
           python clean-data.py
           python municipality.py
