@@ -1,3 +1,6 @@
 [build]
-  publish = "."
-  functions = "."
+  command = "mkdir -p netlify/functions dist && cp prover.mjs nabidky.mjs netlify/functions/ && cp *.html *.jpg *.png *.svg *.woff *.pdf *.mp4 *.css *.json *.gz robots.txt CV-licenses.txt PDFjs-LICENSE.txt dist/"
+  publish = "dist"
+  functions = "netlify/functions"
+[functions]
+  node_bundler = "esbuild"
