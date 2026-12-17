@@ -1,7 +1,8 @@
 name: Obnova dat portfolia
 on:
   schedule:
-    - cron: '27 4 * * *'
+    - cron: '27 4 2-31 * *'
+    - cron: '27 4 1 * *'
   workflow_dispatch:
   push:
     paths:
@@ -9,7 +10,7 @@ on:
     branches: [main]
 permissions:
   contents: write
-concurrency: portfolio-data
+concurrency: portfolio-refresh-v2
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -27,20 +28,38 @@ jobs:
           mkdir -p work
           cp refresh-jobs.txt work/refresh.cjs
           node work/refresh.cjs
-      - name: Podniky z OpenStreetMap
+      - name: Uložit trh.gz
         run: |
-          if [ "$(date -u +%d)" != "01" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then exit 0; fi
-          python -m pip install osmium 'shapely>=2.1' numpy
-          curl -fsSL --retry 3 https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf -o work/nation.osm.pbf
-          python nation.py
-          python clean-data.py
-          python municipality.py
-      - name: Uložit ověřená data bez nového nasazení webu
-        if: always() && !cancelled()
-        run: |
-          git add -- trh.gz data.json
+          git add -- trh.gz
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Obnova dat portfolia [skip ci] [skip netlify]'
-          git push
+          git commit -m 'Obnova trh.gz [skip ci] [skip netlify]'
+          git pull --rebase origin main
+          git push origin HEAD:main
+  businesses:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '27 4 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Podniky z OpenStreetMap
+        run: |
+          mkdir -p work
+          python -m pip install osmium 'shapely>=2.1' numpy
+          curl -fSL --retry 2 --connect-timeout 30 --max-time 2400 --speed-limit 10000 --speed-time 90 https://download.geofabrik.de/europe/czech-republic/czech-republic-latest.osm.pbf -o work/nation.osm.pbf
+          python nation.py
+          python clean-data.py
+          python municipality.py
+      - name: Uložit data.json
+        run: |
+          git add -- data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Obnova data.json [skip ci] [skip netlify]'
+          git pull --rebase origin main
+          git push origin HEAD:main
